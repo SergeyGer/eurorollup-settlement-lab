@@ -75,3 +75,6 @@ tmp-s19/
 
 # TRACE-01 lane and verifier working directories
 tmp-s28/
+
+# S30 benchmark working directory
+tmp-s30/
