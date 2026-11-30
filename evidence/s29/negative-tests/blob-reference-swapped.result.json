@@ -1,0 +1,19 @@
+{
+  "id": "blob-reference-swapped",
+  "description": "swap the batch/blob reference for an unrelated blob and recompute the manifest",
+  "expectedFirstField": "rollup.beacon.versionedHash ↔ commitment",
+  "checksumRejected": true,
+  "checksumFirstField": "pack.sha256",
+  "semanticFirstFailure": "rollup.beacon.versionedHash ↔ commitment",
+  "firstFailingField": "rollup.beacon.versionedHash ↔ commitment",
+  "exitCode": 1,
+  "rejected": true,
+  "online": {
+    "field": "rollup.selectedBlob.versionedHashes",
+    "rejected": true,
+    "observedBlobHashes": [
+      "0x01ace65f1ffa3e7b01c7513d05722ba466688fbbe519ece724ca81e317fa78a4"
+    ]
+  },
+  "copyDigest": "f024a976c518cff7d155865ce140e9b44450579753dbd02f781cd59d41e3e8f7"
+}

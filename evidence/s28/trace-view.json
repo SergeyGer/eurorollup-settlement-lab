@@ -2,11 +2,11 @@
   "schemaVersion": "1.0.0",
   "reportId": "S28-TRACE-01-view",
   "generatedBy": "pnpm s28:capture",
-  "generatedAt": "2026-11-30T12:40:33.500Z",
-  "commit": "e5446fd3d0cbc15a32f0c65a1e6cbf66ccc1923d",
-  "packDigest": "e28992eba2f74f0ac260781fcb4cf2f6207532002fa46b9fbc007bbacfb96e25",
-  "runId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
-  "url": "http://127.0.0.1:38187/?view=trace",
+  "generatedAt": "2026-11-30T12:56:02.299Z",
+  "commit": "3814d61449f119a1a181187d49e674c1ee934fd0",
+  "packDigest": "4f48a2a4e37ceecb5f083583e27f5b5b14c71f097f6fc5604c84af89770f3209",
+  "runId": "order_20e96718-d575-469e-b0ff-05206158a52f",
+  "url": "http://127.0.0.1:36861/?view=trace",
   "checks": [
     {
       "id": "view",
@@ -68,16 +68,16 @@
   "screenshots": [
     {
       "file": "docs/media/s28-trace-view.png",
-      "sha256": "44ea3f1de757c9c58412145dfa3fec267f8b9706661160657fa97e7535fa4fe9"
+      "sha256": "d631d95b6213eff8f3059322e11185ab79e4ebb91268ff33e2d53df789c63374"
     },
     {
       "file": "docs/media/s28-trace-view-phone.png",
-      "sha256": "10f30292375047304dde8458c3294a8e67e092f6c3082fc4c5e19d0e4f4a454a"
+      "sha256": "f1bef9e853c531921556d0f45661e95c3441fe3b8608f685860971ba6d41cd65"
     }
   ],
   "download": {
     "file": "docs/media/s28-trace-download.json",
-    "sha256": "d9407fe1f3d7edd265cec849cfa003e05a82986103af1071ebc27a7580d3c60b",
-    "runId": "order_c64b57dc-2150-4c63-9364-7814163bd20d"
+    "sha256": "2039223cf593481c7e70f8716aa6d640b936d3d99d08df23bcb6c2361f757174",
+    "runId": "order_20e96718-d575-469e-b0ff-05206158a52f"
   }
 }

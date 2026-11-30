@@ -127,6 +127,9 @@ jobs:
       - name: Verify the TRACE-01 sponsored order trace pack
         run: pnpm s28:verify
 
+      - name: Verify the platform-acceptance record (T1–T6, recovery, costs)
+        run: pnpm s29:verify
+
       - name: Verify the committed release-check matrix
         run: pnpm release:verify
 

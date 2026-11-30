@@ -1,0 +1,18 @@
+{
+  "id": "semantic-fee-plus-one-base-unit",
+  "description": "change the credited fee by one base unit and recompute all local manifest hashes",
+  "expectedFirstField": "verification.balancesAtBlockHash.balances.fee.dEUR",
+  "checksumRejected": true,
+  "checksumFirstField": "pack.sha256",
+  "semanticFirstFailure": "verification.balancesAtBlockHash.balances.fee.dEUR",
+  "firstFailingField": "verification.balancesAtBlockHash.balances.fee.dEUR",
+  "exitCode": 1,
+  "rejected": true,
+  "online": {
+    "field": "verification.balancesAtBlockHash.balances.fee.dEUR",
+    "expectedOnchain": "0",
+    "tampered": "50001",
+    "rejected": true
+  },
+  "copyDigest": "e7ed5fb3aff2d12eaf39df36006c3e6f24c8b6b5a44c3bb6fb3cb99f75f6957a"
+}

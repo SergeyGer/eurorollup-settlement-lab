@@ -1,0 +1,17 @@
+{
+  "id": "operation-hash-replaced",
+  "description": "replace the EntryPoint operation hash and recompute the manifest",
+  "expectedFirstField": "execution.operationHash ↔ execution.userOperationEvent.userOpHash",
+  "checksumRejected": true,
+  "checksumFirstField": "pack.sha256",
+  "semanticFirstFailure": "execution.operationHash ↔ execution.userOperationEvent.userOpHash",
+  "firstFailingField": "execution.operationHash ↔ execution.userOperationEvent.userOpHash",
+  "exitCode": 1,
+  "rejected": true,
+  "online": {
+    "field": "execution.operationHash",
+    "rejected": true,
+    "observedInReceipt": false
+  },
+  "copyDigest": "8e66e151c0366bc003225c85e28e7f7de6b327c7ab1161e91c51710a669293b1"
+}

@@ -89,6 +89,8 @@
     "s28:capture": "tsx scripts/s28-trace-view-evidence.ts",
     "s28:trace": "tsx scripts/s28-trace-pack.ts",
     "s28:verify": "tsx scripts/verify-s28-trace.ts",
+    "s29:acceptance": "tsx scripts/s29-acceptance.ts",
+    "s29:verify": "tsx scripts/verify-s29-acceptance.ts",
     "scenario:api": "tsx apps/api/scripts/run-evidence.ts",
     "scenario:boundary": "tsx packages/dealing/src/cli.ts boundary",
     "scenario:golden": "tsx packages/dealing/src/cli.ts golden",
