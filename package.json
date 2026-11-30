@@ -78,6 +78,8 @@
     "s21:verify": "tsx scripts/verify-s21-evidence.ts",
     "s22:accept": "tsx scripts/s22-independent-acceptance.ts",
     "s22:verify": "tsx scripts/verify-s22-acceptance.ts",
+    "s24:capture": "tsx scripts/s24-public-navigation-evidence.ts",
+    "s24:verify": "tsx scripts/verify-s24-navigation-evidence.ts",
     "scenario:api": "tsx apps/api/scripts/run-evidence.ts",
     "scenario:boundary": "tsx packages/dealing/src/cli.ts boundary",
     "scenario:golden": "tsx packages/dealing/src/cli.ts golden",

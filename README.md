@@ -7,7 +7,7 @@ dealing-rule question into a confirmed, replayable comparison.
 [Watch the 60-second film](https://sergeyger.github.io/eurorollup-settlement-lab/?view=film) ·
 [Try the G01 portfolio](https://sergeyger.github.io/eurorollup-settlement-lab/?view=portfolio&fixture=G01) ·
 [Run the P01 cutoff experiment](https://sergeyger.github.io/eurorollup-settlement-lab/?view=policy&fixture=P01) ·
-[Verify a receipt](docs/verification/s02-settlement-core.md) ·
+[Verify a receipt](https://sergeyger.github.io/eurorollup-settlement-lab/?view=receipt&order=G01-SPOT-01) ·
 [Wiki](https://github.com/SergeyGer/eurorollup-settlement-lab/wiki)
 
 [![Owner-approved social preview: a fund order moves through euro clearing to an OP Stack Layer 2 settlement record, with an AI-proposed rule kept for human review](media/social-preview/approved-1280x640.png)](https://sergeyger.github.io/eurorollup-settlement-lab/?view=film)

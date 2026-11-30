@@ -112,6 +112,9 @@ jobs:
       - name: Check the README stays the intended-journey page
         run: pnpm check:readme
 
+      - name: Verify the PUB-02 public navigation evidence
+        run: pnpm s24:verify
+
       - name: Verify the committed release-check matrix
         run: pnpm release:verify
 
