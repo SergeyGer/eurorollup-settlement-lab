@@ -109,6 +109,9 @@ jobs:
       - name: Verify the committed S22 acceptance record
         run: pnpm s22:verify
 
+      - name: Check the README stays the intended-journey page
+        run: pnpm check:readme
+
       - name: Verify the committed release-check matrix
         run: pnpm release:verify
 
