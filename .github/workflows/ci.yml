@@ -130,6 +130,9 @@ jobs:
       - name: Verify the platform-acceptance record (T1–T6, recovery, costs)
         run: pnpm s29:verify
 
+      - name: Verify the contract-backed per-order benchmark
+        run: pnpm s30:verify
+
       - name: Verify the committed release-check matrix
         run: pnpm release:verify
 

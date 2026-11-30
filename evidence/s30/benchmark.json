@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S30-BENCH-01-contract-backed-per-order-latency",
+  "packId": "S30",
+  "generatedBy": "pnpm s30:run",
+  "generatedAt": "2026-11-30T13:32:39.726Z",
+  "commit": "175f8e9a73335055a14627ad5640c59a3b549e5e",
+  "lane": {
+    "mode": "local-op-stack-devnet",
+    "l2ChainId": 16584,
+    "l1": "http://127.0.0.1:8545",
+    "l2": "http://127.0.0.1:9545",
+    "node": "http://127.0.0.1:9547",
+    "daMode": "calldata",
+    "batcherImage": "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-batcher:v1.16.11",
+    "deployment": [
+      {
+        "name": "Token",
+        "address": "0x9d4454B023096f34B160D6B654540c56A1F81688",
+        "txHash": "0x26d95e6915958cfeb89d6e939b2ceb5c518f4146db17a33e40d8236f5a50ab22",
+        "blockNumber": 542,
+        "abiDigest": "131b89cd491e00cb9279bdec434fa773af0ec910f4ad376ecb5f29b692dbaaf6"
+      },
+      {
+        "name": "Token",
+        "address": "0x5eb3Bc0a489C5A8288765d2336659EbCA68FCd00",
+        "txHash": "0xbb2ab79111c951a19896b016ae8435d0372232bfc1a7261078ca573cd37218be",
+        "blockNumber": 544,
+        "abiDigest": "131b89cd491e00cb9279bdec434fa773af0ec910f4ad376ecb5f29b692dbaaf6"
+      },
+      {
+        "name": "RestrictedShare",
+        "address": "0x36C02dA8a0983159322a80FFE9F24b1acfF8B570",
+        "txHash": "0x54c70b16da1b58bd57dc214b70d141a8f0877378720e4bba21303991b31429e3",
+        "blockNumber": 546,
+        "abiDigest": "9d6b7b9315a91bf0d576a911392881dc8d1d65d0cc1048ad0073f5cfb1736b1f"
+      },
+      {
+        "name": "Escrow",
+        "address": "0x809d550fca64d94Bd9F66E60752A544199cfAC3D",
+        "txHash": "0xef1dd27f90d76bd865750757498ba6da2aa890e4120ce85045d84b86c0f44528",
+        "blockNumber": 548,
+        "abiDigest": "bb706f9b9beaa46fc9642f8e4e2419b79105e504f03fababa62dee6d65154362"
+      },
+      {
+        "name": "DvPSettlement",
+        "address": "0x4c5859f0F772848b2D91F1D83E2Fe57935348029",
+        "txHash": "0xe4783bd6514d35503d5f5bf1c57482f2f83e85c351fcc8f7ba8815d3cb9762b6",
+        "blockNumber": 550,
+        "abiDigest": "df47ee5667fd9e4ebda77396cc184c2357389cafddc5cc5255a1dee578953fa6"
+      },
+      {
+        "name": "RetailOrderEntry",
+        "address": "0x1291Be112d480055DaFd8a610b7d1e203891C274",
+        "txHash": "0x13bbbba0ed0b316e5484eb6db799f7b9225babd6ad33f5f55870e41b64e00883",
+        "blockNumber": 552,
+        "abiDigest": "c772aa15b6226a6f37158a2d5b143a09a8fdb0ebc781dfad2351975a87d67b28"
+      }
+    ]
+  },
+  "controls": {
+    "orderCount": 200,
+    "runsPerSetting": 3,
+    "settingsBlocks": [
+      4,
+      12
+    ],
+    "seedSchedule": {
+      "4": [
+        3000401,
+        3000402,
+        3000403
+      ],
+      "12": [
+        3001201,
+        3001202,
+        3001203
+      ]
+    },
+    "logicalOrderPayload": "RetailOrderEntry.submitSpotOrder €200 dEUR / €0.05 fee / 0.1 tWETH",
+    "arrivalSchedule": {
+      "waves": 10,
+      "waveSize": 20,
+      "intendedDelayBetweenWavesMs": 100
+    },
+    "feeInputs": {
+      "maxFeePerGasWei": "2000000000",
+      "maxPriorityFeePerGasWei": "1000000000"
+    },
+    "latencyTargetMs": 240000,
+    "percentileMethod": "nearest-rank per setting over successful eligible samples; rank = ceil(p/100 * n); denominator disclosed"
+  },
+  "aggregate": [
+    {
+      "settingBlocks": 4,
+      "runs": 3,
+      "samples": 600,
+      "denominator": 600,
+      "p50Ms": 25723,
+      "p95Ms": 29878,
+      "percentileMethod": "nearest-rank over successful eligible samples within the setting (rank = ceil(p/100 * n))",
+      "meetsTarget": true,
+      "meanPerSuccessCostWei": "20995400029393",
+      "perRun": [
+        {
+          "runId": "D4-R1",
+          "eligible": 200,
+          "p50Ms": 23739,
+          "p95Ms": 29699,
+          "perSuccessCostWei": "20292700028409"
+        },
+        {
+          "runId": "D4-R2",
+          "eligible": 200,
+          "p50Ms": 25743,
+          "p95Ms": 29878,
+          "perSuccessCostWei": "21404600029966"
+        },
+        {
+          "runId": "D4-R3",
+          "eligible": 200,
+          "p50Ms": 25728,
+          "p95Ms": 29888,
+          "perSuccessCostWei": "21288900029804"
+        }
+      ]
+    },
+    {
+      "settingBlocks": 12,
+      "runs": 3,
+      "samples": 600,
+      "denominator": 600,
+      "p50Ms": 25681,
+      "p95Ms": 29911,
+      "percentileMethod": "nearest-rank over successful eligible samples within the setting (rank = ceil(p/100 * n))",
+      "meetsTarget": true,
+      "meanPerSuccessCostWei": "15109900021153",
+      "perRun": [
+        {
+          "runId": "D12-R1",
+          "eligible": 200,
+          "p50Ms": 23920,
+          "p95Ms": 29655,
+          "perSuccessCostWei": "20287200028402"
+        },
+        {
+          "runId": "D12-R2",
+          "eligible": 200,
+          "p50Ms": 25802,
+          "p95Ms": 29948,
+          "perSuccessCostWei": "12522400017531"
+        },
+        {
+          "runId": "D12-R3",
+          "eligible": 200,
+          "p50Ms": 25760,
+          "p95Ms": 29847,
+          "perSuccessCostWei": "12520100017528"
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "baselineTagSelectionBlocks": 4,
+    "baselineNote": "the v1.2.0 tag reported four L1 blocks from the historical 68.544 s / 68.513 s simple-transfer measurements; those are retained only as historical measurements and this corrected contract-backed decision may differ",
+    "qualifyingSettings": [
+      4,
+      12
+    ],
+    "selectedSettingBlocks": 12,
+    "miss": false,
+    "missReason": null,
+    "chosenTradeoffSettingBlocks": 12,
+    "chosenTradeoffReason": "lowest mean per-success cost among settings whose verified p95 <= 240000 ms",
+    "decisionChangedFromBaseline": true
+  },
+  "passed": true,
+  "limitations": [
+    "The workload runs on the controlled local OP Stack devnet; latency values are test-lane values, not production latency.",
+    "Each order is a settlement-contract call through RetailOrderEntry with identical logical payloads; the contract path and calldata posting are exercised, while L1 fee-market variability and unrelated traffic are not modelled.",
+    "Batch fill uses blob-equivalent bytes; calldata lane cost includes execution gas and calldata gas only, not blob gas.",
+    "Orders that were never successfully correlated by block hash on both chains remain visible with their non-success status and are excluded from the latency denominator."
+  ],
+  "notes": [
+    "Six raw run files are stored under evidence/s30/raw/ and the machine-readable per-order table in evidence/s30/samples.jsonl; the summary can be rebuilt from them.",
+    "Latency uses one monotonic clock per run plus UTC timestamps; observation resolution is 200 ms and the raw poll history is retained in every raw run."
+  ]
+}

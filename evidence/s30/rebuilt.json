@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S30-BENCH-01-rebuild",
+  "generatedBy": "pnpm s30:rebuild",
+  "rawDigests": {
+    "D12-R1.json": "3aee118771fe8c49f6e7454c45a21631b935c53a2e16ede3879915c3c4536736",
+    "D12-R2.json": "bbcd0ca54cccb3585f9031d951536b04979aa4bcb8a5f9bec6e1995269b9950d",
+    "D12-R3.json": "a56b3ba205dc2ac2eb21b0736f5f5fc9d8924ec1ab27996f3a06018ce4251716",
+    "D4-R1.json": "8b2edccccda4d70c9e11eab2ecdaed37caf108eacab9fe17db0753400c0556ed",
+    "D4-R2.json": "3754ba2bf62142d4dbf2effb5520e08a2dd2ff405daa8e203440ed50449a1263",
+    "D4-R3.json": "6ae0777f27b1e6397e32632c7bb4690c25fd77cd1080b461976bf22d3f68d087"
+  },
+  "perSetting": [
+    {
+      "settingBlocks": 4,
+      "runs": 3,
+      "samples": 600,
+      "denominator": 600,
+      "p50Ms": 25723,
+      "p95Ms": 29878,
+      "percentileMethod": "nearest-rank over successful eligible samples within the setting (rank = ceil(p/100 * n))",
+      "meetsTarget": true,
+      "meanPerSuccessCostWei": "20995400029393",
+      "perRun": [
+        {
+          "runId": "D4-R1",
+          "eligible": 200,
+          "p50Ms": 23739,
+          "p95Ms": 29699,
+          "perSuccessCostWei": "20292700028409"
+        },
+        {
+          "runId": "D4-R2",
+          "eligible": 200,
+          "p50Ms": 25743,
+          "p95Ms": 29878,
+          "perSuccessCostWei": "21404600029966"
+        },
+        {
+          "runId": "D4-R3",
+          "eligible": 200,
+          "p50Ms": 25728,
+          "p95Ms": 29888,
+          "perSuccessCostWei": "21288900029804"
+        }
+      ]
+    },
+    {
+      "settingBlocks": 12,
+      "runs": 3,
+      "samples": 600,
+      "denominator": 600,
+      "p50Ms": 25681,
+      "p95Ms": 29911,
+      "percentileMethod": "nearest-rank over successful eligible samples within the setting (rank = ceil(p/100 * n))",
+      "meetsTarget": true,
+      "meanPerSuccessCostWei": "15109900021153",
+      "perRun": [
+        {
+          "runId": "D12-R1",
+          "eligible": 200,
+          "p50Ms": 23920,
+          "p95Ms": 29655,
+          "perSuccessCostWei": "20287200028402"
+        },
+        {
+          "runId": "D12-R2",
+          "eligible": 200,
+          "p50Ms": 25802,
+          "p95Ms": 29948,
+          "perSuccessCostWei": "12522400017531"
+        },
+        {
+          "runId": "D12-R3",
+          "eligible": 200,
+          "p50Ms": 25760,
+          "p95Ms": 29847,
+          "perSuccessCostWei": "12520100017528"
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "baselineTagSelectionBlocks": 4,
+    "baselineNote": "the v1.2.0 tag reported four L1 blocks from the historical 68.544 s / 68.513 s simple-transfer measurements; those are retained only as historical measurements and this corrected contract-backed decision may differ",
+    "qualifyingSettings": [
+      4,
+      12
+    ],
+    "selectedSettingBlocks": 12,
+    "miss": false,
+    "missReason": null,
+    "chosenTradeoffSettingBlocks": 12,
+    "chosenTradeoffReason": "lowest mean per-success cost among settings whose verified p95 <= 240000 ms",
+    "decisionChangedFromBaseline": true
+  },
+  "comparisons": {
+    "aggregateMatches": true,
+    "selectionMatches": false,
+    "samplesTableMatches": true,
+    "rawRunCount": 6
+  },
+  "passed": true
+}
