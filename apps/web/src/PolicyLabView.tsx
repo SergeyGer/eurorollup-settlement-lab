@@ -100,7 +100,7 @@ function downloadText(fileName: string, text: string): void {
   URL.revokeObjectURL(url);
 }
 
-export function PolicyLabView(): JSX.Element {
+export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } = {}): JSX.Element {
   const [mode, setMode] = useState<"recorded" | "manual" | "live">("recorded");
   const [manualWeekday, setManualWeekday] = useState("FRI");
   const [manualTime, setManualTime] = useState("15:00");
@@ -216,6 +216,7 @@ export function PolicyLabView(): JSX.Element {
     <section className="live policy-lab">
       <div className="panel lab-head">
         <div className="panel-head">
+          <span className="fixture-tag" data-testid="policy-fixture">Fixture {fixture} selected</span>
           <h2>AI Policy Lab</h2>
           <span className="fixture-tag">
             {p01Fixture.fixtureId} v{p01Fixture.fixtureVersion} · LAB-UTC-1 · asset eFUND

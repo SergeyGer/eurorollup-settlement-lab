@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S24-PUB-02-public-navigation",
+  "packId": "S24",
+  "generatedBy": "pnpm s24:capture",
+  "generatedAt": "2026-11-30T10:29:46.510Z",
+  "commit": "e7a86166e45052f97e5c249d2e581b593d900ef7",
+  "baseUrl": "http://127.0.0.1:4181",
+  "publicReplayUrl": "https://sergeyger.github.io/eurorollup-settlement-lab/",
+  "wikiRevision": "5e758cd",
+  "destinations": [
+    {
+      "action": "Watch film",
+      "url": "http://127.0.0.1:4181/?view=film",
+      "view": "film",
+      "reload": true
+    },
+    {
+      "action": "Try G01 portfolio",
+      "url": "http://127.0.0.1:4181/?view=portfolio&fixture=G01#replay/g01/0",
+      "view": "portfolio",
+      "fixture": "G01",
+      "reload": true
+    },
+    {
+      "action": "Run P01 cutoff experiment",
+      "url": "http://127.0.0.1:4181/?view=policy&fixture=P01",
+      "view": "policy",
+      "fixture": "P01",
+      "reload": true
+    },
+    {
+      "action": "Verify a receipt",
+      "url": "http://127.0.0.1:4181/?view=receipt&order=G01-SPOT-01",
+      "view": "receipt",
+      "order": "G01-SPOT-01",
+      "reload": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "film-view",
+      "description": "the film destination opens the replay player",
+      "expected": "film view with the release MP4 element",
+      "observed": "film view visible; video src https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.1.0/eurollup-release-film-1.1.0.mp4",
+      "passed": true
+    },
+    {
+      "id": "portfolio-seeded",
+      "description": "the seeded G01 portfolio is a direct reloadable view",
+      "expected": "portfolio replay at the seed after reload",
+      "observed": "visible=true; reloaded URL http://127.0.0.1:4181/?view=portfolio&fixture=G01#replay/g01/0",
+      "passed": true
+    },
+    {
+      "id": "policy-p01",
+      "description": "the cutoff experiment lands in the Policy Lab with P01 selected",
+      "expected": "Policy Lab with the P01 fixture tag",
+      "observed": "visible=true; fixture \"Fixture P01 selected\"",
+      "passed": true
+    },
+    {
+      "id": "receipt-spot",
+      "description": "the example receipt displays business outcome and verification status",
+      "expected": "FILLED outcome, VERIFIED status and the pack digest",
+      "observed": "outcome=\"Spot order filled\"; status=\"VERIFIED\"; digest visible=true",
+      "passed": true
+    },
+    {
+      "id": "receipt-switch",
+      "description": "another example receipt is independently addressable",
+      "expected": "allocated fund receipt with VERIFIED status",
+      "observed": "outcome=\"Fund units allocated\"",
+      "passed": true
+    },
+    {
+      "id": "history-back",
+      "description": "view navigation uses History and Back returns to the previous view",
+      "expected": "film after click, portfolio after Back",
+      "observed": "after click http://127.0.0.1:4181/?view=film; after Back http://127.0.0.1:4181/?view=portfolio&fixture=G01#replay/g01/0",
+      "passed": true
+    },
+    {
+      "id": "phone-390",
+      "description": "every direct view opens at a 390 px viewport without horizontal overflow",
+      "expected": "film, portfolio, policy and receipt visible with no horizontal scroll",
+      "observed": "{\"film\":true,\"portfolio\":true,\"policy\":true,\"receipt\":true}",
+      "passed": true
+    },
+    {
+      "id": "console-errors",
+      "description": "direct views render without page/console errors",
+      "expected": "no page errors",
+      "observed": "no errors",
+      "passed": true
+    },
+    {
+      "id": "external-revisions",
+      "description": "README first screen and Wiki film page captured from the public repository",
+      "expected": "both public pages reachable",
+      "observed": "captured",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "docs/media/s24-film-view-desktop.png",
+      "sha256": "3da961dcf79e2a05d32c67060b942910a0f5af6399e470c183b5c034c13604a5",
+      "bytes": 435417,
+      "description": "Film view opened from the direct link"
+    },
+    {
+      "name": "docs/media/s24-portfolio-g01.png",
+      "sha256": "e64ee263a1de9bcf0591305318cfd49397db8b7cff1861a5dc0da39f66bc8c81",
+      "bytes": 270438,
+      "description": "Seeded G01 portfolio from the direct link"
+    },
+    {
+      "name": "docs/media/s24-policy-p01.png",
+      "sha256": "af8b2924b5dfde5eff0a4ec9990403423475572104185f81bcb79dcf3770e857",
+      "bytes": 192147,
+      "description": "Policy Lab opened with the P01 experiment selected"
+    },
+    {
+      "name": "docs/media/s24-receipt-spot.png",
+      "sha256": "66ce0dcf376a9fafff60101d8d1e5f730ada4ded9b5e947f3dfb9becca378265",
+      "bytes": 211835,
+      "description": "Example G01 spot receipt with verification status"
+    },
+    {
+      "name": "docs/media/s24-receipt-phone.png",
+      "sha256": "dd5252657601a02ae8422335fa2a12b5b446eeb02006c72e220e53ca2b47a4cf",
+      "bytes": 303335,
+      "description": "Example receipt at a 390 px phone viewport"
+    },
+    {
+      "name": "docs/media/s24-readme-first-screen.png",
+      "sha256": "ccf3512daf7f1350e03f85f0ad608e3cec6c6c0d85413e46d9090742cf1e1921",
+      "bytes": 202345,
+      "description": "Reviewed README first screen (public GitHub page)"
+    },
+    {
+      "name": "docs/media/s24-wiki-release-film.png",
+      "sha256": "7df2fde6ac8c3c289c290c2d0fa1949006c5bdc96a8cc590cb6c2324a11bcf7e",
+      "bytes": 299992,
+      "description": "Tested Wiki Release Film revision"
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "The browser check runs against the static build served locally; the published GitHub Pages deployment is verified separately by A08 public checks.",
+    "External README/Wiki screenshots depend on the public GitHub pages; the local route evidence does not depend on the network."
+  ],
+  "notes": [
+    "View changes push one History entry; replay step changes replace the hash inside the portfolio entry, so Back returns to the previous view.",
+    "The receipt view compares the engine-computed receipt with the committed evidence/g01/golden-run.json pack and shows the pack digest and per-field match."
+  ]
+}

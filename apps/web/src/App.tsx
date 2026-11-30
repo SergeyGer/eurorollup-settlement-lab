@@ -10,10 +10,18 @@ import {
 import {
   buildReplayHash,
   clampReplayIndex,
-  isReplayMode,
   parseReplayHash,
   type ReplayMode,
 } from "./replay-state.js";
+import {
+  buildAppUrl,
+  parseAppLocation,
+  type AppLocation,
+  type AppView,
+  type ReceiptOrderId,
+  RECEIPT_ORDER_IDS,
+} from "./navigation.js";
+import { ReceiptView } from "./ReceiptView.js";
 import {
   fixtureInfo,
   g01Replay,
@@ -457,33 +465,37 @@ function Timeline({
 }
 
 export function App(): JSX.Element {
-  const initialLocation = typeof window === "undefined" ? null : parseReplayHash(window.location.hash);
-  const [mode, setMode] = useState<ReplayMode>(
-    initialLocation !== null && isReplayMode(initialLocation.mode) ? initialLocation.mode : "g01",
-  );
+  const initialAppLocation: AppLocation =
+    typeof window === "undefined" ? parseAppLocation("", "") : parseAppLocation(window.location.search, window.location.hash);
+  const [mode, setMode] = useState<ReplayMode>(initialAppLocation.mode);
   const steps = useMemo(
     () => (mode === "g01" ? g01Replay : [...g01Replay, ...redemptionReplay]),
     [mode],
   );
   const [index, setIndex] = useState(() =>
     clampReplayIndex(
-      initialLocation?.index ?? 0,
-      initialLocation?.mode === "redemption" ? g01Replay.length + redemptionReplay.length : g01Replay.length,
+      initialAppLocation.replayIndex ?? 0,
+      initialAppLocation.mode === "redemption" ? g01Replay.length + redemptionReplay.length : g01Replay.length,
     ),
   );
   const [playing, setPlaying] = useState(false);
-  const [view, setView] = useState<"replay" | "live" | "policy" | "eligibility" | "economics" | "film">("replay");
+  const [view, setView] = useState<AppView>(initialAppLocation.view);
+  const [receiptOrderId, setReceiptOrderId] = useState<ReceiptOrderId>(
+    (initialAppLocation.receiptOrderId as ReceiptOrderId | null) ?? (RECEIPT_ORDER_IDS[0] as ReceiptOrderId),
+  );
+  const [fixture] = useState<"G01" | "P01">(initialAppLocation.fixture);
 
   const currentStep = steps[index] ?? steps[steps.length - 1];
 
   // Addressable replay state: every control writes the same hash, and the browser
   // Back/Forward buttons and shared links restore the same mode and event.
   useEffect(() => {
+    if (view !== "portfolio") return;
     const hash = buildReplayHash(mode, clampReplayIndex(index, steps.length));
     if (window.location.hash !== hash) {
-      window.history.replaceState(null, "", hash);
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
     }
-  }, [mode, index, steps.length]);
+  }, [mode, index, steps.length, view]);
 
   useEffect(() => {
     const onHashChange = (): void => {
@@ -497,8 +509,45 @@ export function App(): JSX.Element {
       setIndex(clampReplayIndex(location.index, nextSteps.length));
     };
     window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    const onPopState = (): void => {
+      const location = parseAppLocation(window.location.search, window.location.hash);
+      setPlaying(false);
+      setView(location.view);
+      setMode(location.mode);
+      setReceiptOrderId((location.receiptOrderId as ReceiptOrderId | null) ?? (RECEIPT_ORDER_IDS[0] as ReceiptOrderId));
+      const nextSteps = location.mode === "g01" ? g01Replay : [...g01Replay, ...redemptionReplay];
+      setIndex(clampReplayIndex(location.replayIndex ?? 0, nextSteps.length));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, []);
+
+  /** Navigate between public views, pushing one History entry so Back returns. */
+  const navigate = useCallback(
+    (nextView: AppView) => {
+      setView(nextView);
+      setPlaying(false);
+      if (nextView === "portfolio") {
+        setMode("g01");
+        setIndex(0);
+      }
+      const location: AppLocation = {
+        view: nextView,
+        fixture: nextView === "policy" ? "P01" : fixture,
+        mode: nextView === "portfolio" ? "g01" : mode,
+        replayIndex: nextView === "portfolio" ? 0 : null,
+        receiptOrderId: nextView === "receipt" ? receiptOrderId : null,
+      };
+      const url = buildAppUrl(location);
+      if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== url) {
+        window.history.pushState(null, "", url);
+      }
+    },
+    [fixture, mode, receiptOrderId],
+  );
 
   const selectMode = useCallback(
     (nextMode: ReplayMode) => {
@@ -601,42 +650,35 @@ export function App(): JSX.Element {
       </header>
 
       <nav className="view-switch" aria-label="View">
-        <button type="button" className={view === "replay" ? "active" : ""} onClick={() => setView("replay")}>
+        <button type="button" className={view === "portfolio" ? "active" : ""} onClick={() => navigate("portfolio")}>
           Recorded replay
         </button>
-        <button type="button" className={view === "live" ? "active" : ""} onClick={() => setView("live")}>
+        <button type="button" className={view === "live" ? "active" : ""} onClick={() => navigate("live")}>
           Local API lab
         </button>
-        <button
-          type="button"
-          className={view === "policy" ? "active" : ""}
-          onClick={() => setView("policy")}
-        >
+        <button type="button" className={view === "policy" ? "active" : ""} onClick={() => navigate("policy")}>
           AI Policy Lab
         </button>
-        <button
-          type="button"
-          className={view === "eligibility" ? "active" : ""}
-          onClick={() => setView("eligibility")}
-        >
+        <button type="button" className={view === "eligibility" ? "active" : ""} onClick={() => navigate("eligibility")}>
           Eligibility &amp; sponsorship
         </button>
-        <button
-          type="button"
-          className={view === "economics" ? "active" : ""}
-          onClick={() => setView("economics")}
-        >
+        <button type="button" className={view === "economics" ? "active" : ""} onClick={() => navigate("economics")}>
           Economics &amp; operations
         </button>
-        <button type="button" className={view === "film" ? "active" : ""} onClick={() => setView("film")}>
+        <button type="button" className={view === "film" ? "active" : ""} onClick={() => navigate("film")}>
           Release film
         </button>
+        <a className="badge badge-link" href="?view=receipt&order=G01-SPOT-01" onClick={(event) => { event.preventDefault(); navigate("receipt"); }}>
+          Example receipt
+        </a>
       </nav>
 
-      {view === "live" ? (
+      {view === "receipt" ? (
+        <ReceiptView orderId={receiptOrderId} />
+      ) : view === "live" ? (
         <LiveLab />
       ) : view === "policy" ? (
-        <PolicyLabView />
+        <PolicyLabView fixture={fixture} />
       ) : view === "eligibility" ? (
         <EligibilityView />
       ) : view === "economics" ? (

@@ -1510,3 +1510,52 @@ body {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* --- Direct public views (S24 / PUB-02) --- */
+
+.badge-ok {
+  color: #38d0b0;
+  border-color: rgba(56, 208, 176, 0.45);
+  background: rgba(56, 208, 176, 0.12);
+}
+
+.badge-error {
+  color: #ff8a8a;
+  border-color: rgba(255, 138, 138, 0.45);
+  background: rgba(255, 138, 138, 0.12);
+}
+
+.receipt-view {
+  display: grid;
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px clamp(12px, 3vw, 32px) 48px;
+}
+
+.receipt-view .panel {
+  margin: 0;
+}
+
+.receipt-view-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.view-switch .badge-link {
+  align-self: center;
+}
+
+@media (max-width: 520px) {
+  .receipt-view {
+    padding: 12px 12px 32px;
+  }
+
+  .receipt-view table.holdings {
+    display: block;
+    overflow-x: auto;
+  }
+}
