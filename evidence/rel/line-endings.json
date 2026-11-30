@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "reportId": "REL-02-line-endings",
   "generatedBy": "pnpm check:line-endings",
-  "generatedAt": "2026-11-30T11:50:41.774Z",
-  "commit": "000163ff0f044c5aa9e47f361030a19b4ed50d4a",
+  "generatedAt": "2026-11-30T11:54:20.278Z",
+  "commit": "438968b342f3132ca40e570b18cd6632968b2316",
   "attributes": {
     "path": ".gitattributes",
     "sha256": "df918e7fe3c65875aa0818bdbd87f338d0a8a7e58b53bbf1eaa5e94ffbd3ab11"

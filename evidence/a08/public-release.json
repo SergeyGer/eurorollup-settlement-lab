@@ -3,8 +3,8 @@
   "reportId": "A08-public-release",
   "packId": "A08-release",
   "generatedBy": "pnpm a08:public-check",
-  "generatedAt": "2026-11-30T11:49:27.638Z",
-  "commit": "000163ff0f044c5aa9e47f361030a19b4ed50d4a",
+  "generatedAt": "2026-11-30T11:53:07.074Z",
+  "commit": "438968b342f3132ca40e570b18cd6632968b2316",
   "version": "1.2.1",
   "publicReplay": {
     "url": "https://sergeyger.github.io/eurorollup-settlement-lab/",
@@ -76,12 +76,12 @@
       {
         "command": "pnpm verify",
         "exitCode": 0,
-        "durationMs": 1058
+        "durationMs": 985
       },
       {
         "command": "pnpm demo:partner",
         "exitCode": 0,
-        "durationMs": 2272
+        "durationMs": 2182
       }
     ],
     "note": "Representative documented commands were run locally; the complete documented quickstart command set is exercised by pnpm release:checks."
@@ -107,13 +107,13 @@
     }
   ],
   "releasePackage": {
-    "fileName": "eurollup-settlement-lab-1.2.0.tar.gz",
+    "fileName": "eurollup-settlement-lab-1.2.1.tar.gz",
     "downloadMode": "local-build",
     "downloadUrl": null,
-    "sha256": "2c4cdf43f785881fc2ec75b4a46649edc4c7bf1e41c8770608c92b13c7151f54",
-    "bytes": 13758287,
-    "manifestDigest": "b996fb139536ac5dbf6b322f902250c7a1cb32e6f5134596c63cb283aa06812c",
-    "manifestFileCount": 451,
+    "sha256": "c11ceb989e21fefdb77217ac06422ed235478cfae5fcdfaa6921a2922d603151",
+    "bytes": 19029389,
+    "manifestDigest": "3611c3621efced64eac0bb5965307c9f9c3906f520ba0fae40d48a03e2a3363c",
+    "manifestFileCount": 525,
     "verified": {
       "downloaded": true,
       "extracted": true,
