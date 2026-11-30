@@ -7,7 +7,10 @@ under the product settings. The failed attempts are retained rather than hidden.
 
 ## Frozen dataset and review
 
-- `fixtures/policy-lab/ai01-held-out.json` version `1.1.0`: 40 previously unused prompts
+- `fixtures/policy-lab/ai01-held-out.json` is now the fresh `2.0.0` set (40 previously unused
+  prompts), with the earlier `1.1.0` pilot retained as regression data in
+  `fixtures/policy-lab/ai01-regression-pilot-1.1.0.json` and `evidence/s31/pilot/`. The
+  original 1.1.0 text was: 40 previously unused prompts
   (20 valid, 10 incomplete, 10 unsupported), separate from the existing 40-prompt regression
   suite. The valid set varies syntax/weekday/supported whole-minute UTC values, includes the
   Friday 16:00 → 15:00 case and times written in words.
@@ -33,6 +36,7 @@ recorded answers were used for the held-out evaluation.
 | qwen2.5:7b | 180 s | 19/20 | 6/10 | 9/10 | failed thresholds |
 | gemma2:2b | 60 s | 20/20 | 1/10 | 3/10 | failed thresholds |
 | qwen3:1.7b | 60 s | 19/20 | 3/10 | 3/10 | failed thresholds |
+| qwen2.5:7b (fresh 2.0.0 set) | 180 s | 19/20 | 6/10 | 8/10 | failed thresholds |
 
 Raw attempt logs and the best complete report are in `evidence/s31/attempts/`; the status
 record with the blocking condition and user actions is `evidence/s31/status.json`.
@@ -61,5 +65,7 @@ Requested actions:
    or approve a documented operator deadline/model substitution for the AI-01 gate.
 2. Optionally review the frozen labels as an independent human reviewer.
 
-The frozen set is retained as regression data; no prompt tuning against the measured answers is
-claimed for a future generalisation claim. The AI-01 issue remains open.
+The 1.1.0 pilot set is retained as regression data; the fresh 2.0.0 set was authored and frozen
+before its own evaluation as a new generalisation claim, with the disclosed caveat that its
+category patterns were informed by the specification and the pilot experience. The AI-01 issue
+remains open; no gate is marked as passed.

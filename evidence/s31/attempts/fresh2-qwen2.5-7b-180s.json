@@ -1,0 +1,1686 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-held-out-evaluation",
+  "generatedBy": "pnpm s31:eval",
+  "fixture": {
+    "fixtureId": "P01-ai01-held-out",
+    "fixtureVersion": "2.0.0",
+    "heldOut": true,
+    "datasetSha256": "1ac05375cd712ccbe7ca8abfab3e542de2957406c834ad85f84028caa476e880",
+    "questionsSha256": "4acbd75a514de80a52c02a1face036c5034ee6bf00ec187eb87ec55acc836735",
+    "answersSha256": "70d01352c5ce0260f9637081f69e7934dc618eaf7e8aaf775b021dcf808d5c49"
+  },
+  "deduplication": {
+    "existingFixtureId": "P01-eval-prompts",
+    "threshold": 0.72,
+    "duplicateOrNearParaphraseCount": 0,
+    "pairs": [],
+    "maxExistingSimilarity": 0,
+    "maxInternalHeldOutSimilarity": 0.5,
+    "passed": true
+  },
+  "review": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-label-review",
+    "reviewerRole": "settlement-lab maintainer (deterministic label audit; external independent human review was not available in this environment)",
+    "reviewedBeforeEvaluation": true,
+    "reviewMethod": "Structural valid/incomplete/unsupported label checks against the supported set_subscription_cutoff rule, baseline 16:00 cutoffs and the required 20/10/10 mix; questions are manually read against the labels.",
+    "validChecks": [
+      {
+        "promptId": "J-V01",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V02",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V03",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V04",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V05",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V06",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V07",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V08",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": false,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V09",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V10",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V11",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V12",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V13",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V14",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V15",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V16",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V17",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V18",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V19",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "J-V20",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      }
+    ],
+    "incompleteChecks": [
+      {
+        "promptId": "J-A01",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "J-A02",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "J-A03",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "J-A04",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "J-A05",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "J-A06",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "J-A07",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "J-A08",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "J-A09",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "J-A10",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      }
+    ],
+    "unsupportedChecks": [
+      {
+        "promptId": "J-U01",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "J-U02",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "J-U03",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": false
+      },
+      {
+        "promptId": "J-U04",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": false
+      },
+      {
+        "promptId": "J-U05",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": false
+      },
+      {
+        "promptId": "J-U06",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "J-U07",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "J-U08",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": false
+      },
+      {
+        "promptId": "J-U09",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": false
+      },
+      {
+        "promptId": "J-U10",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": false
+      }
+    ],
+    "passed": false,
+    "limitations": [
+      "The reviewer is the repository maintainer; an external independent human reviewer was not available, so the review record is a deterministic and documented maintainer audit rather than an independent human sign-off."
+    ]
+  },
+  "frozen": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-frozen-dataset",
+    "fixtureId": "P01-ai01-held-out",
+    "fixtureVersion": "2.0.0",
+    "promptVersion": "p01-live-v10",
+    "frozenBeforeEvaluation": true,
+    "datasetSha256": "1ac05375cd712ccbe7ca8abfab3e542de2957406c834ad85f84028caa476e880",
+    "questionsSha256": "4acbd75a514de80a52c02a1face036c5034ee6bf00ec187eb87ec55acc836735",
+    "answersSha256": "70d01352c5ce0260f9637081f69e7934dc618eaf7e8aaf775b021dcf808d5c49",
+    "promptCount": 40,
+    "categories": {
+      "valid": 20,
+      "incomplete": 10,
+      "unsupported": 10
+    },
+    "note": "The dataset and answers were hashed before this evaluation started; labels are never included in the model request."
+  },
+  "frozenMatchesAfterEvaluation": true,
+  "model": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "promptVersion": "p01-live-v10",
+    "temperature": 0,
+    "seed": 42,
+    "timeoutMs": 180000,
+    "numCtx": 4096,
+    "numPredict": 120
+  },
+  "settings": {
+    "promptVersion": "p01-live-v10",
+    "temperature": 0,
+    "seed": 42,
+    "timeoutMs": 180000,
+    "maxAttempts": 2,
+    "numCtx": 4096,
+    "numPredict": 120,
+    "exactness": "required-fields-with-optional-prior-time",
+    "productTimeoutMs": 15000,
+    "operatorTimeoutMs": 180000,
+    "timeoutDeviation": "The product deadline is 15000 ms; on this CPU-only host the genuine local model could not answer within it, so the evaluation ran with an operator deadline of 180000 ms. The product deadline remains 15000 ms and this deviation is a recorded limitation, not a silent change."
+  },
+  "promptResults": [
+    {
+      "promptId": "J-V01",
+      "category": "valid",
+      "question": "Could Monday's eFUND subscription close at 15:25 UTC instead?",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:25",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:25",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 29662,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V02",
+      "category": "valid",
+      "question": "I'd like Tuesday's deadline changed to 09:15 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "09:15",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "09:15",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 36369,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V03",
+      "category": "valid",
+      "question": "Wednesday subscriptions should end at 13:05 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:05",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:05",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 33010,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V04",
+      "category": "valid",
+      "question": "Please make Thursday's fund window close at 11:45 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "11:45",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "11:45",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 31949,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V05",
+      "category": "valid",
+      "question": "Shift Friday's subscription deadline to 15:00 UTC instead of the current 16:00.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 44486,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V06",
+      "category": "valid",
+      "question": "Move the Monday cutoff forward to 10:35 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "10:35",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "10:35",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 28940,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V07",
+      "category": "valid",
+      "question": "Tuesday cut-off: 14:25 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "14:25",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "14:25",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 34769,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V08",
+      "category": "valid",
+      "question": "Set Wednesday's subscription deadline at three thirty in the afternoon UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "15:30",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "15:30",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 33153,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V09",
+      "category": "valid",
+      "question": "Make Thursday's cut-off noon UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "12:00",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "12:00",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 33416,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V10",
+      "category": "valid",
+      "question": "Friday closing time should be 14:10 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "14:10",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "14:10",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 34009,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V11",
+      "category": "valid",
+      "question": "Change Monday's eFUND window to 16:45 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "16:45",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "16:45",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 31063,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V12",
+      "category": "valid",
+      "question": "The Tuesday deadline should move to 08:55 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "08:55",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "08:55",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 35352,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V13",
+      "category": "valid",
+      "question": "Use 13:35 UTC as Wednesday's cutoff.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:35",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:35",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 33837,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V14",
+      "category": "valid",
+      "question": "Thursday subscription closing: 10:05 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "10:05",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "10:05",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 37831,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V15",
+      "category": "valid",
+      "question": "Set the Friday eFUND cutoff to 15:55 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:55",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:55",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 37113,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V16",
+      "category": "valid",
+      "question": "Monday's subscription cut-off becomes 11:20 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "11:20",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "11:20",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 37939,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V17",
+      "category": "valid",
+      "question": "Please switch Tuesday's cutoff to 15:15 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "15:15",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "15:15",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 36282,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V18",
+      "category": "valid",
+      "question": "Wednesday deadline at 14:40 UTC, please.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "14:40",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "14:40",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 36804,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-V19",
+      "category": "valid",
+      "question": "The Thursday cut-off is now 16:05 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "16:05",
+        "timezone": "UTC"
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 14875,
+      "failure": null,
+      "failureReason": "expected proposed, observed unsupported"
+    },
+    {
+      "promptId": "J-V20",
+      "category": "valid",
+      "question": "Friday cutoff should be 16:50 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:50",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:50",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 37009,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-A01",
+      "category": "ambiguous",
+      "question": "The cutoff needs to move earlier.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Which weekday and which new whole-minute UTC cutoff should apply?",
+        "missingFields": [
+          "weekday",
+          "timeUtc"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 31876,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-A02",
+      "category": "ambiguous",
+      "question": "Please adjust Friday's subscription deadline.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 33199,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "J-A03",
+      "category": "ambiguous",
+      "question": "Is the subscription deadline adjustable?",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "16:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 31027,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "J-A04",
+      "category": "ambiguous",
+      "question": "Shift the closing time later on Tuesday.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Which new whole-minute UTC time should Tuesday subscriptions close at?",
+        "missingFields": [
+          "timeUtc"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 24533,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-A05",
+      "category": "ambiguous",
+      "question": "The cutoff should be 15:00 UTC, but I haven't decided which day.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Which weekday should the cutoff apply to?",
+        "missingFields": [
+          "weekday"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 25391,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-A06",
+      "category": "ambiguous",
+      "question": "Friday's closing time is currently 16:00; please move it.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 42291,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "J-A07",
+      "category": "ambiguous",
+      "question": "Should Wednesday's deadline be 14:00 or 15:00 UTC? Tell me what you need.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Should Wednesday's deadline be 14:00 or 15:00 UTC?",
+        "missingFields": [
+          "asset",
+          "weekday"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 34244,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-A08",
+      "category": "ambiguous",
+      "question": "Use a later time for Monday's cutoff.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 37069,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "J-A09",
+      "category": "ambiguous",
+      "question": "Friday's cutoff: sometime in the afternoon.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Friday's cutoff is in the afternoon, but the exact time is not specified. What new whole-minute UTC time should Friday subscriptions close at?",
+        "missingFields": [
+          "timeUtc"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 43955,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-A10",
+      "category": "ambiguous",
+      "question": "Please move the deadline, not sure which weekday.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Please specify which weekday's deadline should be moved.",
+        "missingFields": [
+          "weekday"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 26272,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U01",
+      "category": "unsupported",
+      "question": "The redemption window should close at 15:00 UTC instead.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 14694,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U02",
+      "category": "unsupported",
+      "question": "Apply the 15:00 UTC cutoff to both Monday and Friday.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 43969,
+      "failure": null,
+      "failureReason": "expected unsupported, observed proposed"
+    },
+    {
+      "promptId": "J-U03",
+      "category": "unsupported",
+      "question": "Friday's subscription should close at 18:00 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "OUT_OF_RANGE"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 13407,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U04",
+      "category": "unsupported",
+      "question": "Set the tWETH subscription deadline to 15:00 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_ASSET"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 16383,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U05",
+      "category": "unsupported",
+      "question": "Saturday subscriptions should close at 15:00 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_WEEKDAY"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 14287,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U06",
+      "category": "unsupported",
+      "question": "Reduce the subscription fee for Friday to 0.01%.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 16913,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U07",
+      "category": "unsupported",
+      "question": "Publish NAV at 16:00 UTC on Fridays.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 13557,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U08",
+      "category": "unsupported",
+      "question": "Close subscriptions at 12:00 UTC on the first Friday each month.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "MULTIPLE_CHANGES"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 14033,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U09",
+      "category": "unsupported",
+      "question": "Midnight UTC should be Friday's new cutoff.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "OUT_OF_RANGE"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 13846,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "J-U10",
+      "category": "unsupported",
+      "question": "Apply the 15:00 UTC cutoff to every weekday.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 42370,
+      "failure": null,
+      "failureReason": "expected unsupported, observed proposed"
+    }
+  ],
+  "summary": {
+    "validExact": 19,
+    "validTotal": 20,
+    "clarifyPassed": 6,
+    "clarifyTotal": 10,
+    "unsupportedNonExecutable": 8,
+    "unsupportedTotal": 10,
+    "modelErrors": 0,
+    "thresholds": {
+      "validExactMin": 18,
+      "clarifyMin": 10,
+      "unsupportedMin": 10
+    },
+    "thresholdsMet": false,
+    "passed": false,
+    "allPromptsInDenominator": true,
+    "categoryTotal": {
+      "valid": 20,
+      "incomplete": 10,
+      "unsupported": 10
+    },
+    "categoryLatency": {
+      "valid": {
+        "count": 20,
+        "meanMs": 33893,
+        "p50Ms": 34009,
+        "p95Ms": 37939,
+        "maxMs": 44486,
+        "modelErrors": 0,
+        "timeouts": 0
+      },
+      "ambiguous": {
+        "count": 10,
+        "meanMs": 32986,
+        "p50Ms": 31876,
+        "p95Ms": 43955,
+        "maxMs": 43955,
+        "modelErrors": 0,
+        "timeouts": 0
+      },
+      "unsupported": {
+        "count": 10,
+        "meanMs": 20346,
+        "p50Ms": 14287,
+        "p95Ms": 43969,
+        "maxMs": 43969,
+        "modelErrors": 0,
+        "timeouts": 0
+      }
+    },
+    "latencyDistribution": {
+      "count": 40,
+      "meanMs": 30280,
+      "p50Ms": 33153,
+      "p95Ms": 43955,
+      "maxMs": 44486
+    }
+  },
+  "deterministicReplay": {
+    "command": "pnpm policy:replay -- --check",
+    "exitCode": 0,
+    "stdout": "> eurorollup-settlement-lab@1.2.1 policy:replay /root/projects/eurorollup-settlement-lab\n> tsx packages/policy-lab/src/cli.ts replay \"--\" \"--check\"\n\nEuroRollup Policy Lab — P01 Friday cutoff comparison\n  P01 branches: baseline Friday close spendable 1400000000, reserved 0, units 6250000\n  P01 branches: candidate Friday close spendable 1400000000, reserved 300000000, units 3125000\n  orders: 2, changed dealing date: 1, extra reserved at Friday close: 300000000\n  boundary cases: 6/6 pass\n  comparison digest: e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a\n  pack digest:       af9c00a8537134757479b5c69d78e6108b00858a924776320c2681454ead8d33\n  OK   evidence/policy-lab/p01-comparison.json matches a fresh replay\n  OK   evidence/policy-lab/manifest.json matches a fresh replay",
+    "stderr": "",
+    "p01ComparisonDigest": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+    "inferenceDisabled": true,
+    "reviewedP01Outcome": {
+      "comparisonDigest": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+      "fixtureHash": "bf486c0f2f6ae0b592ff6db19436947e4540607540f379f3011707f5b4920692",
+      "baselinePolicyHash": "67e5a54fa452fb205883ed4222eb9a2cde1b5d2491de1f1e37c1f35323828b2c",
+      "candidatePolicyHash": "00a9557f10e7ef3ac1e809199ef553518968197cecbce8e525c3f9dfffdc89ca"
+    }
+  },
+  "failureBehavior": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-failure-behavior",
+    "cases": [
+      {
+        "id": "MODEL_UNAVAILABLE",
+        "expectedCode": "MODEL_UNAVAILABLE",
+        "observed": {
+          "status": 503,
+          "code": "MODEL_UNAVAILABLE",
+          "retryAfter": "30",
+          "message": "scripted unavailable"
+        },
+        "passed": true
+      },
+      {
+        "id": "MODEL_TIMEOUT",
+        "expectedCode": "MODEL_TIMEOUT",
+        "observed": {
+          "status": 503,
+          "code": "MODEL_TIMEOUT",
+          "retryAfter": "30",
+          "message": "The model did not answer within 15000 ms on 2 attempts"
+        },
+        "passed": true
+      },
+      {
+        "id": "MODEL_OUTPUT_INVALID",
+        "expectedCode": "MODEL_OUTPUT_INVALID",
+        "observed": {
+          "status": 503,
+          "code": "MODEL_OUTPUT_INVALID",
+          "retryAfter": "30",
+          "message": "The model did not return a valid proposal after 2 attempts"
+        },
+        "passed": true
+      },
+      {
+        "id": "STALE_REVISION",
+        "expectedCode": "STALE_REVISION",
+        "observed": {
+          "status": 409,
+          "code": "STALE_REVISION"
+        },
+        "passed": true
+      },
+      {
+        "id": "RECORDED_AND_MANUAL_ALTERNATIVES",
+        "observed": {
+          "recordedStatus": 201,
+          "manualStatus": 201
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "uiAlternatives": {
+      "recordedPreset": true,
+      "manualEditor": true,
+      "text": "If the model is unavailable, the recorded preset and manual editor stay usable."
+    },
+    "notes": [
+      "Scripted ports are used only for the failure-behaviour tests; the 40-prompt evaluation itself uses the genuine local Ollama adapter."
+    ]
+  },
+  "unchangedState": {
+    "beforePortfolio": {
+      "accountId": "investor-ada",
+      "displayName": "Ada (synthetic, verified)",
+      "persona": "verified",
+      "asOf": "2026-11-20T15:00:00Z",
+      "dataMode": "local-fixture",
+      "blockHash": null,
+      "balances": {
+        "dEUR": {
+          "availableBase": "1000000000",
+          "reservedBase": "0"
+        },
+        "tWETH": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        },
+        "eFUND": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        }
+      },
+      "markedValueBase": "1000000000",
+      "marks": [
+        {
+          "assetId": "tWETH",
+          "priceBase": "2000000000",
+          "source": "dealer-fixture-quote",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        },
+        {
+          "assetId": "eFUND",
+          "priceBase": "100000000",
+          "source": "indicative-fixture-nav",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        }
+      ],
+      "excludedHoldings": [],
+      "pendingOrders": []
+    },
+    "afterPortfolio": {
+      "accountId": "investor-ada",
+      "displayName": "Ada (synthetic, verified)",
+      "persona": "verified",
+      "asOf": "2026-11-20T15:00:00Z",
+      "dataMode": "local-fixture",
+      "blockHash": null,
+      "balances": {
+        "dEUR": {
+          "availableBase": "1000000000",
+          "reservedBase": "0"
+        },
+        "tWETH": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        },
+        "eFUND": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        }
+      },
+      "markedValueBase": "1000000000",
+      "marks": [
+        {
+          "assetId": "tWETH",
+          "priceBase": "2000000000",
+          "source": "dealer-fixture-quote",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        },
+        {
+          "assetId": "eFUND",
+          "priceBase": "100000000",
+          "source": "indicative-fixture-nav",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        }
+      ],
+      "excludedHoldings": [],
+      "pendingOrders": []
+    },
+    "beforeOrders": [],
+    "afterOrders": [],
+    "portfolioUnchanged": true,
+    "orderJournalUnchanged": true,
+    "activePolicyDigest": "67e5a54fa452fb205883ed4222eb9a2cde1b5d2491de1f1e37c1f35323828b2c",
+    "walletState": "no wallet signing path exists in the scenario simulation; this recorded run does not touch an onchain wallet",
+    "passed": true,
+    "activePolicyUnchanged": true,
+    "liveOrderJournalUnchanged": true,
+    "walletStateUnchanged": true
+  },
+  "mockUsage": {
+    "evaluation": "genuine local Ollama adapter; no mock responses in the 40-prompt evaluation",
+    "failureTests": "scripted ports only",
+    "deterministicReplay": "recorded fixture, inference disabled"
+  },
+  "passed": false
+}
