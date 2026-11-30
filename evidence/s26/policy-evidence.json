@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S26-UI-01-policy-evidence-summary",
+  "packId": "S26",
+  "generatedBy": "pnpm s26:capture",
+  "generatedAt": "2026-11-30T10:45:33.085Z",
+  "commit": "7b709b24c1f19fe9e1474d9362aab005e956a10f",
+  "scenario": {
+    "fixture": "P01",
+    "input": "recorded proposal",
+    "referenceAffectedOrder": "P01-F-1530"
+  },
+  "comparisonId": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+  "summary": {
+    "affectedOrder": "P01-F-1530",
+    "baseline": {
+      "dealingDate": "2026-11-20",
+      "unitsBase": "3.125000"
+    },
+    "candidate": {
+      "dealingDate": "2026-11-23",
+      "unitsBase": "3.000000"
+    },
+    "verification": "VERIFIED",
+    "download": {
+      "comparisonId": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+      "packDigest": "af9c00a8537134757479b5c69d78e6108b00858a924776320c2681454ead8d33",
+      "committedPackDigest": "af9c00a8537134757479b5c69d78e6108b00858a924776320c2681454ead8d33",
+      "verification": "VERIFIED",
+      "fixture": {
+        "id": "P01",
+        "version": "1.0.0",
+        "hash": "bf486c0f2f6ae0b592ff6db19436947e4540607540f379f3011707f5b4920692"
+      },
+      "source": {
+        "origin": "Recorded proposal",
+        "revision": 1
+      },
+      "order": {
+        "orderId": "P01-F-1530",
+        "baselineDealingDate": "2026-11-20",
+        "baselineUnitsBase": "3125000",
+        "candidateDealingDate": "2026-11-23",
+        "candidateUnitsBase": "3000000",
+        "reservedAtFridayCloseBase": "300000000",
+        "reason": "Misses the proposed 15:00 UTC Friday cutoff; moves to 2026-11-23"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "summary-open",
+      "description": "the inline evidence summary opens from the comparison",
+      "expected": "trigger visible and panel with the comparison evidence",
+      "observed": "trigger=true; panel=true",
+      "passed": true
+    },
+    {
+      "id": "comparison-id",
+      "description": "the deterministic comparison identifier is shown in offline replay",
+      "expected": "a deterministic comparison ID",
+      "observed": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+      "passed": true
+    },
+    {
+      "id": "affected-order",
+      "description": "F-1530 is selected as the affected order on the reference run",
+      "expected": "F-1530 in the summary",
+      "observed": "P01-F-1530 present",
+      "passed": true
+    },
+    {
+      "id": "both-quantities",
+      "description": "both baseline and candidate quantities are legible in the summary",
+      "expected": "3.125000 Friday and 3.000000 Monday",
+      "observed": "2026-11-20 3.125000 → 2026-11-23 3.000000",
+      "passed": true
+    },
+    {
+      "id": "verification",
+      "description": "the actual verification result is displayed",
+      "expected": "VERIFIED against the committed CLI pack",
+      "observed": "VERIFIED",
+      "passed": true
+    },
+    {
+      "id": "source",
+      "description": "the summary names the fixture, source and revision",
+      "expected": "P01 fixture and recorded source",
+      "observed": "P01 / recorded source present",
+      "passed": true
+    },
+    {
+      "id": "download-json",
+      "description": "Download JSON inside the summary exports the focused evidence",
+      "expected": "a JSON file with the order, quantities, digest and verification",
+      "observed": "file=p01-comparison-evidence.json; order=P01-F-1530; verification=VERIFIED",
+      "passed": true
+    },
+    {
+      "id": "keyboard",
+      "description": "keyboard activation opens the summary and Escape closes it with focus return",
+      "expected": "Enter opens, Escape closes, focus returns to the trigger",
+      "observed": "panelFocused=true; focusReturned=true",
+      "passed": true
+    },
+    {
+      "id": "order-selection",
+      "description": "another order row opens its own focused evidence",
+      "expected": "summary shows P01-F-1450 after selecting its row",
+      "observed": "P01-F-1450 selected=true",
+      "passed": true
+    },
+    {
+      "id": "phone-390",
+      "description": "the evidence summary is readable at a 390 px viewport",
+      "expected": "no horizontal overflow and both quantities visible",
+      "observed": "overflow=0; quantitiesVisible=true",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "docs/media/s26-policy-evidence.png",
+      "sha256": "cc8024b9bdde469d7865fcf78793c272d22e67efc9b9b0f6887d1be6b9f6ca00",
+      "bytes": 249640,
+      "description": "Inline comparison evidence summary (desktop)"
+    },
+    {
+      "name": "docs/media/s26-policy-evidence-phone.png",
+      "sha256": "29f64ca841bf2029af9686c3aae9b7e40f6334a40b38391a6fa766980ef4c078",
+      "bytes": 337268,
+      "description": "Inline comparison evidence summary at 390 px"
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "The browser evidence runs against the local static build; the public replay deployment is covered by A08 public checks.",
+    "The summary exposes the deterministic comparison identifier; it does not claim to be a server run id in offline replay mode."
+  ],
+  "notes": [
+    "The affected row is derived from the computed comparison (changed order ids first), not hard-coded; the reference recorded run derives F-1530.",
+    "The download is a secondary action inside the summary and exports exactly the values the summary displays."
+  ]
+}

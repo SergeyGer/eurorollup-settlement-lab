@@ -121,6 +121,9 @@ jobs:
       - name: Verify the PUB-03 version-consistency evidence
         run: pnpm s25:verify
 
+      - name: Verify the UI-01 inline policy evidence summary
+        run: pnpm s26:verify
+
       - name: Verify the committed release-check matrix
         run: pnpm release:verify
 

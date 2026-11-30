@@ -74,6 +74,7 @@ const COMMANDS: readonly CommandSpec[] = [
   { id: "s22-verify", command: "pnpm s22:verify", timeoutMs: 300_000 },
   { id: "s24-verify", command: "pnpm s24:verify", timeoutMs: 300_000 },
   { id: "s25-verify", command: "pnpm s25:verify", timeoutMs: 300_000 },
+  { id: "s26-verify", command: "pnpm s26:verify", timeoutMs: 300_000 },
   { id: "openapi", command: "pnpm api:openapi -- --check", timeoutMs: 300_000 },
   { id: "pack-verify", command: "pnpm verify", timeoutMs: 300_000 },
   { id: "partner-demo", command: "pnpm demo:partner", timeoutMs: 300_000 },

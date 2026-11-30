@@ -3,8 +3,8 @@
   "reportId": "S25-PUB-03-public-version-consistency",
   "packId": "S25",
   "generatedBy": "pnpm check:public-versions",
-  "generatedAt": "2026-11-30T10:37:29.207Z",
-  "commit": "21d58ce5ffaa90b8e443588375ded82852d84e8f",
+  "generatedAt": "2026-11-30T10:47:00.490Z",
+  "commit": "7b709b24c1f19fe9e1474d9362aab005e956a10f",
   "current": {
     "tag": "v1.2.0",
     "version": "1.2.0",
@@ -13,7 +13,7 @@
   },
   "wiki": {
     "method": "git-clone",
-    "revision": "a48823ee59cb2a25db69fe976fd603591b68ced9",
+    "revision": "b7b066a9f8529ff02db6bd26dfcfdc8f386ec53e",
     "pages": [
       "Home",
       "Status",
@@ -106,25 +106,25 @@
       "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film.mp4",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/75f09977-72cc-4720-8e17-4ebf924c9b20?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-30T11%3A37%3A06Z&rscd=attachment%3B+filename%3Drelease-film.mp4&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-30T10%3A36%3A27Z&ske=2026-11-30T11%3A37%3A06Z&sks=b&skv=2018-11-09&sig=EOgK2tNVED6dQHN5T5xpV1h9mJEvdAvMFoSEO403z%2Fo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjAzNTM0OCwibmJmIjoxNzk2MDM1MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.6-3aUe-X8MhudQ3C4MNQARRyNrcti3KsqSrSy-VwvBk&response-content-disposition=attachment%3B%20filename%3Drelease-film.mp4&response-content-type=application%2Foctet-stream"
+      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/75f09977-72cc-4720-8e17-4ebf924c9b20"
     },
     {
       "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film.vtt",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/b8096bdc-7074-445b-9c2a-27ec8962bdc8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-30T11%3A23%3A13Z&rscd=attachment%3B+filename%3Drelease-film.vtt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-30T10%3A22%3A52Z&ske=2026-11-30T11%3A23%3A13Z&sks=b&skv=2018-11-09&sig=kgYegLyDoaoINBG7SkI1Fsm%2BVlksjlxkksLYLJGgBN0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjAzNTM0OCwibmJmIjoxNzk2MDM1MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.6-3aUe-X8MhudQ3C4MNQARRyNrcti3KsqSrSy-VwvBk&response-content-disposition=attachment%3B%20filename%3Drelease-film.vtt&response-content-type=application%2Foctet-stream"
+      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/b8096bdc-7074-445b-9c2a-27ec8962bdc8"
     },
     {
       "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film-transcript.md",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/25725bb4-8c6b-4cea-aff2-40795a6a273a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-30T11%3A13%3A39Z&rscd=attachment%3B+filename%3Drelease-film-transcript.md&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-30T10%3A12%3A43Z&ske=2026-11-30T11%3A13%3A39Z&sks=b&skv=2018-11-09&sig=NlGAkOiF6I8yfwQv90PaxYXxfoQvKnmGf8CzAX%2FtvCU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjAzNTM0OCwibmJmIjoxNzk2MDM1MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.6-3aUe-X8MhudQ3C4MNQARRyNrcti3KsqSrSy-VwvBk&response-content-disposition=attachment%3B%20filename%3Drelease-film-transcript.md&response-content-type=application%2Foctet-stream"
+      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/25725bb4-8c6b-4cea-aff2-40795a6a273a"
     },
     {
       "url": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=film",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=film"
+      "finalUrl": "https://sergeyger.github.io/eurorollup-settlement-lab/"
     },
     {
       "url": "https://sergeyger.github.io/eurorollup-settlement-lab/",
