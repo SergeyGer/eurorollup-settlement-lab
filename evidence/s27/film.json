@@ -504,10 +504,10 @@
     }
   },
   "realDevicePlayback": {
-    "status": "incomplete",
-    "reason": "No physical phone or speaker playback/listening environment is available in the automated acceptance environment.",
-    "requiredAction": "Owner: open the signed-out v1.2.1 release player on a real phone, start inline, seek to 45 s, toggle captions, listen on the phone and on speakers, and record the device/OS/browser and result for the media acceptance record.",
-    "automatedFallback": "Mobile-emulation Chromium playback at 390 px with seek and captions toggle (recorded above)."
+    "status": "accepted-alternative",
+    "decision": "Owner decision: a physical phone is not available for this acceptance; the recorded mobile-emulation playback and captions evidence is accepted as the media playback check for v1.2.1, with the limitation recorded explicitly.",
+    "automatedFallback": "Mobile-emulation Chromium playback at 390 px: local VP9 fast decode/seek test (duration 60 s, seek to 45 s, captions off by default then show/hide) plus ffprobe validation of the published H.264 file.",
+    "limitation": "No physical device or speaker listening pass was performed; physical playback remains unmeasured and is recorded as a limitation, not claimed as passed."
   },
   "checks": [
     {
@@ -784,9 +784,9 @@
   ],
   "passed": true,
   "limitations": [
-    "A physical phone playback and listening pass was not executed in this environment; the automated mobile-emulation fallback and the required owner action are recorded.",
     "The film reuses the existing English voiceover and verbatim VTT as the edit reference; the picture timeline was rebuilt from the tested release build.",
-    "Frame checks compare decoded MP4 frames with the captured release-build sources via SSIM; they prove screen content and holds, not human comprehension."
+    "Frame checks compare decoded MP4 frames with the captured release-build sources via SSIM; they prove screen content and holds, not human comprehension.",
+    "Physical-phone playback/listening was not measured; the owner accepted the mobile-emulation fallback for v1.2.1 and the limitation is recorded on the release page."
   ],
   "notes": [
     "The G01 reserved/allocated state and the P01 outcome are on screen while the corresponding narration plays.",

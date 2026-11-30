@@ -33,7 +33,7 @@ function main(): void {
   }
   check(metadata["version"] === "1.2.1", "the film metadata is versioned for the remediation release");
   check(metadata["passed"] === true, "the film metadata records the automated pass");
-  check(metadata["realDevicePlayback"]["status"] === "incomplete" && String(metadata["realDevicePlayback"]["requiredAction"]).length > 20, "the real-device check is honestly marked incomplete with the owner action");
+  check(metadata["realDevicePlayback"]["status"] === "accepted-alternative" && String(metadata["realDevicePlayback"]["decision"]).length > 20, "the physical-device alternative is qualified by an explicit owner decision and limitation");
   const checks = evidence["checks"] as Array<Record<string, any>>;
   check(checks.length === REQUIRED_CHECKS.length, "every film acceptance check is recorded");
   for (const id of REQUIRED_CHECKS) check(checks.some((entry) => entry["id"] === id), `the ${id} check is present`);
@@ -67,14 +67,14 @@ function main(): void {
   const playback = evidence["playback"] as Record<string, any>;
   check(String(playback["mode"]).includes("VP9 fast decode test"), "the fast automated decode/seek test is retained");
   check(playback["captions"]["on"] === "showing" && playback["captions"]["off"] === "hidden", "captions toggle on and off");
-  check(evidence["realDevicePlayback"]["status"] === "incomplete", "the physical-device check is marked incomplete, not claimed");
+  check(evidence["realDevicePlayback"]["status"] === "accepted-alternative", "the physical-device alternative is owner-accepted with its limitation recorded");
   check(evidence["passed"] === true, "the automated film evidence records a pass");
   if (failures.length > 0) {
     console.error("S27 film evidence verification failed:");
     failures.forEach((failure) => console.error(`- ${failure}`));
     process.exit(1);
   }
-  console.log(`FILM-01 verified: 1800 frames / 60.000 s H.264/AAC, ${String(checks.length)}/11 automated checks passed, 24 decoded stills, 4 measured holds, real-device playback marked incomplete (owner action recorded).`);
+  console.log(`FILM-01 verified: 1800 frames / 60.000 s H.264/AAC, ${String(checks.length)}/11 automated checks passed, 24 decoded stills, 4 measured holds, physical-device alternative owner-accepted with limitation recorded.`);
 }
 
 main();
