@@ -45,7 +45,7 @@ jobs:
           GITHUB_PAGES_BASE: /eurorollup-settlement-lab/
 
       - name: Upload the site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: apps/web/dist
 
