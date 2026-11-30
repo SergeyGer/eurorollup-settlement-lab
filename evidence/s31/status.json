@@ -4,9 +4,10 @@
   "status": "incomplete",
   "fixture": {
     "fixtureId": "P01-ai01-held-out",
-    "fixtureVersion": "1.1.0",
+    "fixtureVersion": "2.0.0",
     "frozen": "evidence/s31/frozen.json",
-    "datasetSha256": "207fc2b6a547e8066f79b6a7ef9a1a38ff2b858c32d5f86e6d2a748eafb95196"
+    "datasetSha256": "1ac05375cd712ccbe7ca8abfab3e542de2957406c834ad85f84028caa476e880",
+    "note": "The 1.1.0 pilot set was retained as regression data and a fresh 2.0.0 set was authored and frozen before this evaluation, as a new generalisation claim."
   },
   "productSettings": {
     "promptVersion": "p01-live-v10",
@@ -70,6 +71,17 @@
       "incomplete": 3,
       "unsupported": 9,
       "reason": "category thresholds not met"
+    },
+    {
+      "model": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "operatorTimeoutMs": 180000,
+      "maxAttempts": 2,
+      "result": "complete on fresh set 2.0.0",
+      "valid": 19,
+      "incomplete": 6,
+      "unsupported": 8,
+      "reason": "category thresholds still not met"
     }
   ],
   "requiredThresholds": {
@@ -81,15 +93,17 @@
     "model": "qwen2.5:7b",
     "valid": 19,
     "incomplete": 6,
-    "unsupported": 9,
-    "meets": false
+    "unsupported": 8,
+    "meets": false,
+    "fixtureVersion": "2.0.0"
   },
-  "blockingCondition": "The genuine local Ollama models available on this CPU-only host either exceed the product 15 s deadline (qwen3:4b cannot complete a prompt) or miss the strict incomplete/unsupported category thresholds when run with an operator deadline. No mock or recorded answer is accepted for AI-01, so the gate is not claimed as passed.",
+  "blockingCondition": "Two frozen held-out sets were evaluated with genuine local Ollama models. The product model qwen3:4b cannot complete within the product 15 s deadline on this CPU-only host; models and operator deadlines that complete still miss the strict incomplete/unsupported category thresholds. No mock or recorded answer is accepted for AI-01, so the gate is not claimed as passed.",
   "honestLimitations": [
     "All 40 held-out prompts were run through the genuine local Ollama adapter; no mock responses were used for the evaluation.",
     "Operator deadlines above the product 15 s and model substitutions are recorded explicitly; they are not silent changes.",
     "The failed held-out set remains frozen and is retained as regression data; no prompt tuning against the measured answers is claimed for a future generalisation claim.",
-    "An external independent human reviewer for the labels was not available; the maintained review audit is recorded."
+    "An external independent human reviewer for the labels was not available; the maintained review audit is recorded.",
+    "The 1.1.0 pilot set is retained as regression data; the fresh 2.0.0 set was authored and frozen before its own evaluation, but its category patterns were informed by the specification and the pilot experience, so the generalisation claim is weaker than a fully untouched set and is disclosed as such."
   ],
   "userActions": [
     "Provide a faster local model host/GPU so qwen3:4b can complete within the product 15 s deadline, or approve a documented operator deadline/model substitution for the AI-01 acceptance gate.",
