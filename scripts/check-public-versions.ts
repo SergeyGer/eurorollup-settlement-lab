@@ -36,7 +36,11 @@ interface Check {
 async function probe(url: string): Promise<{ url: string; status: number; finalUrl: string; ok: boolean }> {
   try {
     const response = await fetch(url, { redirect: "follow", headers: { "user-agent": "eurorollup-pub03-check" } });
-    return { url, status: response.status, finalUrl: response.url, ok: response.ok };
+    // Release assets redirect to short-lived signed CDN URLs; keep only the stable origin and
+    // path so the evidence does not store expiring tokens.
+    const final = new URL(response.url);
+    const finalUrl = final.search.length > 0 ? `${final.origin}${final.pathname}` : response.url;
+    return { url, status: response.status, finalUrl, ok: response.ok };
   } catch (error) {
     return { url, status: 0, finalUrl: url, ok: false };
   }

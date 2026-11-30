@@ -134,5 +134,22 @@ export function computeComparison(draft: ReplayDraft): LocalComparisonResult {
   };
 }
 
+/** Deterministic affected-order selection for the inline evidence summary (UI-01). */
+export function deriveAffectedOrderId(pack: P01ComparisonPack): string | null {
+  return (
+    pack.deltas.changedOrderIds[0] ??
+    pack.orderChanges.find((change) => change.changesDealingDate)?.orderId ??
+    pack.orderChanges[0]?.orderId ??
+    null
+  );
+}
+
+/** Orders that may be selected in the summary, most affected first. */
+export function comparableOrderIds(pack: P01ComparisonPack): string[] {
+  const changed = [...pack.deltas.changedOrderIds];
+  for (const change of pack.orderChanges) if (!changed.includes(change.orderId)) changed.push(change.orderId);
+  return changed;
+}
+
 export const baselineCutoff = baselinePolicy.weekdayCutoffs.FRI;
 export const baselinePolicyVersion = baselinePolicy.version;

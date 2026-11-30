@@ -7,7 +7,7 @@
  * shared Policy Lab package; the comparison digest is checked against the
  * committed CLI evidence to prove cross-runtime equality.
  */
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { formatDisplayAmount, parseBaseUnits } from "@eurorollup/dealing";
 import type { ReplayDraft } from "@eurorollup/policy-lab";
 import {
@@ -29,9 +29,11 @@ import {
   baselineCutoff,
   baselinePolicyVersion,
   committedP01Pack,
+  comparableOrderIds,
   computeComparison,
   createManualDraft,
   createRecordedDraft,
+  deriveAffectedOrderId,
   p01Fixture,
   recordedProposal,
   type LocalComparisonResult,
@@ -114,12 +116,18 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
   const [error, setError] = useState<string | null>(null);
   const [editWeekday, setEditWeekday] = useState("FRI");
   const [editTime, setEditTime] = useState("15:00");
+  const [evidenceOpen, setEvidenceOpen] = useState(false);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const evidenceTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const evidencePanelRef = useRef<HTMLDivElement | null>(null);
 
   const selectDraft = useCallback(
     (next: ReplayDraft | null): void => {
       setDraft(next);
       setResult(null);
       setError(null);
+      setEvidenceOpen(false);
+      setSelectedOrderId(null);
       if (next === null) {
         setModelInfo(null);
       }
@@ -193,7 +201,9 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
     setError(null);
     window.setTimeout(() => {
       try {
-        setResult(computeComparison(draft));
+        const comparison = computeComparison(draft);
+        setResult(comparison);
+        setSelectedOrderId(deriveAffectedOrderId(comparison.pack));
       } catch (comparisonError) {
         setError(describeError(comparisonError));
       } finally {
@@ -207,8 +217,22 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
     setResult(null);
     setError(null);
     setRunning(false);
+    setEvidenceOpen(false);
+    setSelectedOrderId(null);
   }, []);
 
+  const openEvidence = useCallback((): void => {
+    setEvidenceOpen(true);
+    window.requestAnimationFrame(() => evidencePanelRef.current?.focus());
+  }, []);
+
+  const closeEvidence = useCallback((): void => {
+    setEvidenceOpen(false);
+    evidenceTriggerRef.current?.focus();
+  }, []);
+
+  const activeOrderId = selectedOrderId ?? (result === null ? null : deriveAffectedOrderId(result.pack));
+  const activeOrder = result === null || activeOrderId === null ? null : result.pack.orderChanges.find((change) => change.orderId === activeOrderId) ?? null;
   const proposed = draft !== null && draft.status === "proposed" && draft.diff !== null;
   const committedMatches = result === null ? null : result.matchesCommitted;
 
@@ -519,6 +543,17 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
               <span className="fixture-tag">
                 computed simulation · {committedMatches ? "matches committed CLI evidence" : "digest mismatch"}
               </span>
+              <button
+                type="button"
+                className="evidence-trigger"
+                ref={evidenceTriggerRef}
+                aria-expanded={evidenceOpen}
+                aria-controls="comparison-evidence"
+                onClick={openEvidence}
+                data-testid="comparison-evidence-trigger"
+              >
+                {evidenceOpen ? "Evidence summary open" : "Open evidence summary"}
+              </button>
             </div>
             <div className="impact-grid">
               <div className="impact-card">
@@ -542,6 +577,129 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
               </div>
             </div>
 
+            {evidenceOpen && activeOrder !== null ? (
+              <div
+                className="panel comparison-evidence"
+                id="comparison-evidence"
+                role="region"
+                aria-labelledby="comparison-evidence-title"
+                tabIndex={-1}
+                ref={evidencePanelRef}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.stopPropagation();
+                    closeEvidence();
+                  }
+                }}
+                data-testid="comparison-evidence"
+              >
+                <div className="panel-head">
+                  <h2 id="comparison-evidence-title">Comparison evidence · {activeOrder.orderId}</h2>
+                  <button type="button" onClick={closeEvidence} data-testid="comparison-evidence-close">Close</button>
+                </div>
+                <div className="evidence-order-switch" role="group" aria-label="Select the affected order">
+                  <span>Affected order:</span>
+                  {comparableOrderIds(result.pack).map((orderId) => (
+                    <button
+                      key={orderId}
+                      type="button"
+                      className={orderId === activeOrder.orderId ? "chip active" : "chip"}
+                      aria-pressed={orderId === activeOrder.orderId}
+                      onClick={() => setSelectedOrderId(orderId)}
+                    >
+                      {orderId}
+                    </button>
+                  ))}
+                </div>
+                <dl className="receipt-grid evidence-grid">
+                  <div className="receipt-row">
+                    <dt>Comparison ID (offline deterministic run)</dt>
+                    <dd className="mono" data-testid="evidence-comparison-id">{result.pack.comparisonDigest}</dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Source</dt>
+                    <dd>
+                      {p01Fixture.fixtureId} v{p01Fixture.fixtureVersion} · {draft === null ? "unknown" : originLabel(draft)} · revision{" "}
+                      {draft === null ? "?" : draft.revision} · fixture digest {shortHash(result.pack.fixtureHash)}
+                    </dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Verification</dt>
+                    <dd>
+                      <span className={`badge ${committedMatches ? "badge-ok" : "badge-error"}`} data-testid="evidence-verification">
+                        {committedMatches ? "VERIFIED" : "MISMATCH"}
+                      </span>{" "}
+                      browser comparison digest vs committed CLI pack ({shortHash(result.committedPackDigest)})
+                    </dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Baseline quantity</dt>
+                    <dd>
+                      <span className="mono" data-testid="evidence-baseline-date">{activeOrder.baselineDealingDate}</span> ·{" "}
+                      <span className="mono" data-testid="evidence-baseline-units">{units(activeOrder.baselineUnitsBase)}</span> eFUND
+                    </dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Candidate quantity</dt>
+                    <dd>
+                      <span className="mono" data-testid="evidence-candidate-date">{activeOrder.candidateDealingDate}</span> ·{" "}
+                      <span className="mono" data-testid="evidence-candidate-units">{units(activeOrder.candidateUnitsBase)}</span> eFUND
+                    </dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Reserved at Friday close</dt>
+                    <dd>€{eur(activeOrder.reservedAtFridayCloseBase)}</dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Comparison digest</dt>
+                    <dd className="mono">{result.pack.comparisonDigest}</dd>
+                  </div>
+                  <div className="receipt-row">
+                    <dt>Pack digest</dt>
+                    <dd className="mono">{result.pack.packDigest}</dd>
+                  </div>
+                </dl>
+                <div className="lab-actions">
+                  <button
+                    type="button"
+                    data-testid="evidence-download"
+                    onClick={() =>
+                      downloadText(
+                        "p01-comparison-evidence.json",
+                        JSON.stringify(
+                          {
+                            comparisonId: result.pack.comparisonDigest,
+                            packDigest: result.pack.packDigest,
+                            committedPackDigest: result.committedPackDigest,
+                            verification: result.matchesCommitted ? "VERIFIED" : "MISMATCH",
+                            fixture: { id: p01Fixture.fixtureId, version: p01Fixture.fixtureVersion, hash: result.pack.fixtureHash },
+                            source: { origin: draft === null ? "unknown" : originLabel(draft), revision: draft === null ? null : draft.revision },
+                            order: {
+                              orderId: activeOrder.orderId,
+                              baselineDealingDate: activeOrder.baselineDealingDate,
+                              baselineUnitsBase: activeOrder.baselineUnitsBase,
+                              candidateDealingDate: activeOrder.candidateDealingDate,
+                              candidateUnitsBase: activeOrder.candidateUnitsBase,
+                              reservedAtFridayCloseBase: activeOrder.reservedAtFridayCloseBase,
+                              reason: activeOrder.reason,
+                            },
+                          },
+                          null,
+                          2,
+                        ),
+                      )
+                    }
+                  >
+                    Download JSON
+                  </button>
+                </div>
+                <p className="notes-small">
+                  Computed simulation only. The model drafts the typed change; every quantity and
+                  digest is produced by the deterministic engine after confirmation.
+                </p>
+              </div>
+            ) : null}
+
             <table className="holdings order-table">
               <thead>
                 <tr>
@@ -553,6 +711,7 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
                   <th className="numeric">Candidate units</th>
                   <th className="numeric">Reserved at Fri close</th>
                   <th>Reason</th>
+                  <th>Evidence</th>
                 </tr>
               </thead>
               <tbody>
@@ -566,6 +725,19 @@ export function PolicyLabView({ fixture = "P01" }: { fixture?: "G01" | "P01" } =
                     <td className="numeric mono">{units(change.candidateUnitsBase)}</td>
                     <td className="numeric mono">€{eur(change.reservedAtFridayCloseBase)}</td>
                     <td>{change.reason}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="row-evidence"
+                        onClick={() => {
+                          setSelectedOrderId(change.orderId);
+                          openEvidence();
+                        }}
+                        aria-label={`Open the comparison evidence for ${change.orderId}`}
+                      >
+                        Evidence
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
