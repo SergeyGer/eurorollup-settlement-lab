@@ -62,7 +62,7 @@ matrix with `pnpm release:verify`; verify the public surfaces with `pnpm check:s
 
 ## Status, licence and security
 
-Latest tagged release: [`v1.2.0`](https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0);
+Latest tagged release: [`v1.2.1`](https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1);
 published versions and evidence are in [Releases](https://github.com/SergeyGer/eurorollup-settlement-lab/releases).
 Licence: [Apache-2.0](LICENSE) and [NOTICE](NOTICE). Local credentials are never committed;
 report vulnerabilities according to [`SECURITY.md`](SECURITY.md).

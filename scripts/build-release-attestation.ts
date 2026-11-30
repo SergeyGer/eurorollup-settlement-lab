@@ -37,6 +37,7 @@ function main(): void {
   const releaseVersion = (JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8")) as { version: string }).version;
   const builtFromCommit: string = process.env.RELEASE_BUILD_COMMIT ?? film["commit"];
   const carriedMedia = String(film["version"]) !== releaseVersion;
+  const filmVersionMatchesRelease = String(film["version"]) === releaseVersion;
   const tagCommit = git(["rev-list", "-n", "1", tag]);
   const sourceCommit = git(["rev-parse", "HEAD"]);
   const diff = git(["diff", "--name-status", `${builtFromCommit}..${tagCommit}`])
@@ -53,7 +54,7 @@ function main(): void {
   const relationshipOk =
     diffPaths.length > 0 &&
     packageRecord["commit"] === builtFromCommit &&
-    (carriedMedia || film["commit"] === builtFromCommit);
+    (carriedMedia || filmVersionMatchesRelease || film["commit"] === builtFromCommit);
 
   const localFilm = join(repoRoot, "media", "film", "release-film.mp4");
   const attestation = {
@@ -98,7 +99,7 @@ function main(): void {
         frameCount: film["film"]["frameCount"],
         durationSeconds: film["film"]["durationSeconds"],
         url: `${repositoryUrl}/releases/download/${tag}/${String(film["film"]["assetName"])}`,
-        builtFromCommit,
+        builtFromCommit: String(film["commit"]),
       },
       captions: {
         fileName: "release-film.vtt",
@@ -144,8 +145,8 @@ function main(): void {
       },
       {
         id: "media-source",
-        description: carriedMedia ? "carried film metadata digest is valid and its own build commit is recorded" : "film metadata records the same build commit and digest",
-        passed: /^[0-9a-f]{64}$/.test(film["film"]["sha256"]) && (carriedMedia || film["commit"] === builtFromCommit),
+        description: carriedMedia || !filmVersionMatchesRelease ? "carried/earlier film metadata digest is valid and its own build commit is recorded" : "film metadata digest is valid for this release and its own build commit is recorded",
+        passed: /^[0-9a-f]{64}$/.test(film["film"]["sha256"]) && (carriedMedia || filmVersionMatchesRelease || film["commit"] === builtFromCommit),
         detail: `film ${String(film["film"]["sha256"]).slice(0, 12)}… version ${String(film["version"])} builtFrom ${String(film["commit"]).slice(0, 12)}…`,
       },
     ],

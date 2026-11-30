@@ -29,13 +29,15 @@ const sources = [
   join(repoRoot, "evidence/a08/release-package.json"),
   join(repoRoot, "evidence/release-checks.json"),
   join(repoRoot, "evidence/s22/acceptance.json"),
+  join(repoRoot, "evidence/s27/film.json"),
+  join(repoRoot, "media/film/frame-index.json"),
   join(repoRoot, `evidence/release-attestation-${tag}.json`),
 ];
 for (const source of sources) if (!existsSync(source)) throw new Error(`missing release asset source: ${source}`);
 mkdirSync(assetsDir, { recursive: true });
 // The film metadata asset name carries the presentation release version; keep the carried
 // file name verbatim so the v1.1.0 checksum record remains meaningful.
-const renamed: Record<string, string> = { "approved-1280x640.png": "social-preview-1280x640.png" };
+const renamed: Record<string, string> = { "approved-1280x640.png": "social-preview-1280x640.png", "film.json": "s27-film-evidence.json", "frame-index.json": "film-frame-index.json" };
 const files: Array<{ name: string; sha256: string; bytes: number; source: string }> = [];
 for (const source of sources) {
   const name = renamed[basename(source)] ?? basename(source);
