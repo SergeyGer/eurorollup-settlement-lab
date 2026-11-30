@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-failure-behavior",
+  "cases": [
+    {
+      "id": "MODEL_UNAVAILABLE",
+      "expectedCode": "MODEL_UNAVAILABLE",
+      "observed": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE",
+        "retryAfter": "30",
+        "message": "scripted unavailable"
+      },
+      "passed": true
+    },
+    {
+      "id": "MODEL_TIMEOUT",
+      "expectedCode": "MODEL_TIMEOUT",
+      "observed": {
+        "status": 503,
+        "code": "MODEL_TIMEOUT",
+        "retryAfter": "30",
+        "message": "The model did not answer within 15000 ms on 2 attempts"
+      },
+      "passed": true
+    },
+    {
+      "id": "MODEL_OUTPUT_INVALID",
+      "expectedCode": "MODEL_OUTPUT_INVALID",
+      "observed": {
+        "status": 503,
+        "code": "MODEL_OUTPUT_INVALID",
+        "retryAfter": "30",
+        "message": "The model did not return a valid proposal after 2 attempts"
+      },
+      "passed": true
+    },
+    {
+      "id": "STALE_REVISION",
+      "expectedCode": "STALE_REVISION",
+      "observed": {
+        "status": 409,
+        "code": "STALE_REVISION"
+      },
+      "passed": true
+    },
+    {
+      "id": "RECORDED_AND_MANUAL_ALTERNATIVES",
+      "observed": {
+        "recordedStatus": 201,
+        "manualStatus": 201
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "uiAlternatives": {
+    "recordedPreset": true,
+    "manualEditor": true,
+    "text": "If the model is unavailable, the recorded preset and manual editor stay usable."
+  },
+  "notes": [
+    "Scripted ports are used only for the failure-behaviour tests; the 40-prompt evaluation itself uses the genuine local Ollama adapter."
+  ]
+}

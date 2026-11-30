@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-frozen-dataset",
+  "fixtureId": "P01-ai01-held-out",
+  "fixtureVersion": "1.1.0",
+  "promptVersion": "p01-live-v10",
+  "frozenBeforeEvaluation": true,
+  "datasetSha256": "207fc2b6a547e8066f79b6a7ef9a1a38ff2b858c32d5f86e6d2a748eafb95196",
+  "questionsSha256": "9ede4bc4fb2df3169fff6b161abea11314b7e70979b23854773588b716f9ef9d",
+  "answersSha256": "b68ce9e4b498996782ef39d381d7088acb03e31041c99f968193a5216f3b6132",
+  "promptCount": 40,
+  "categories": {
+    "valid": 20,
+    "incomplete": 10,
+    "unsupported": 10
+  },
+  "note": "The dataset and answers were hashed before this evaluation started; labels are never included in the model request."
+}
