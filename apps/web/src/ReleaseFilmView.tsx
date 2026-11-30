@@ -7,12 +7,11 @@
  * beside the player. Nothing is burned into the video frames.
  */
 import { useEffect, useRef, useState } from "react";
+import currentRelease from "../../../docs/release/current.json";
 
 const REPOSITORY_URL = "https://github.com/SergeyGer/eurorollup-settlement-lab";
 const RELEASES_URL = `${REPOSITORY_URL}/releases`;
-const FILM_URL =
-  (import.meta.env.VITE_FILM_URL as string | undefined) ??
-  `${RELEASES_URL}/download/v1.1.0/eurollup-release-film-1.1.0.mp4`;
+const FILM_URL = (import.meta.env.VITE_FILM_URL as string | undefined) ?? currentRelease.media.mp4;
 const baseUrl = import.meta.env.BASE_URL;
 const CAPTIONS_URL = `${baseUrl}release-film.vtt`;
 const TRANSCRIPT_URL = `${baseUrl}release-film-transcript.md`;
