@@ -3,12 +3,13 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
+import { isAbsolute } from "node:path";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (path: string): Record<string, any> => JSON.parse(readFileSync(join(repoRoot, path), "utf8")) as Record<string, any>;
-const sha256File = (path: string): string => createHash("sha256").update(readFileSync(path.startsWith("/") ? path : join(repoRoot, path))).digest("hex");
+const sha256File = (path: string): string => createHash("sha256").update(readFileSync(isAbsolute(path) ? path : join(repoRoot, path))).digest("hex");
 const failures: string[] = [];
 function check(condition: boolean, message: string): void { if (!condition) failures.push(message); }
 const REQUIRED_CHECKS = ["frames", "duration", "resolution-codec", "frame-holds", "g01-allocated-hold", "f1530-legible-hold", "evidence-before-end", "opening-closing", "audio-loudness", "captions-vtt", "phone-playback"];
