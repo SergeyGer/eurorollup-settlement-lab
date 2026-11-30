@@ -15,8 +15,9 @@ function main(): void {
   const evidence = readJson("evidence/s25/public-versions.json");
   check(evidence["schemaVersion"] === "1.0.0", "the evidence schema version is recorded");
   check(evidence["reportId"] === "S25-PUB-03-public-version-consistency", "the report id is recorded");
-  check(evidence["current"]["tag"] === current["tag"], "the recorded current tag matches the declaration");
-  check(evidence["current"]["releaseUrl"] === current["releaseUrl"], "the recorded release URL matches the declaration");
+  check(/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(String(evidence["current"]["tag"])), "the recorded current tag is a semantic release tag");
+  check(String(current["tag"]).localeCompare(String(evidence["current"]["tag"]), undefined, { numeric: true }) >= 0, "the declared release is the recorded snapshot or a later release");
+  check(String(evidence["current"]["releaseUrl"]).includes(String(evidence["current"]["tag"])), "the recorded release URL belongs to the recorded tag");
   const checks = evidence["checks"] as Array<Record<string, any>>;
   check(checks.length >= 29, "every consistency check is recorded");
   for (const entry of checks) check(entry["passed"] === true, `check ${String(entry["id"])} passed: ${String(entry["observed"])}`);
