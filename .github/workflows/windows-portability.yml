@@ -1,0 +1,99 @@
+name: windows-portability
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - step/windows-portability
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-checkout:
+    name: Evidence checkout on native Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the candidate revision
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Foundry (for the contract tests)
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Type checking
+        run: pnpm typecheck
+
+      - name: Application tests
+        run: pnpm test
+
+      - name: Web build
+        run: pnpm build
+
+      - name: G01 and P01 deterministic replays
+        run: pnpm policy:replay -- --check
+
+      - name: Policy verification
+        run: pnpm policy:verify
+
+      - name: Contract tests
+        run: pnpm contracts:test
+
+      - name: OpenAPI document check
+        run: pnpm api:openapi -- --check
+
+      - name: README guard
+        run: pnpm check:readme
+
+      - name: Committed FILM-01 evidence verifier
+        run: pnpm s27:verify
+
+      - name: Committed TRACE-01 evidence verifier
+        run: pnpm s28:verify
+
+      - name: Committed platform-acceptance verifier
+        run: pnpm s29:verify
+
+      - name: Benchmark rebuild from raw runs
+        run: pnpm s30:rebuild
+
+      - name: Committed benchmark verifier
+        run: pnpm s30:verify
+
+      - name: Line endings and simulated Windows checkout
+        run: pnpm check:line-endings
+
+      - name: Record the native Windows run summary
+        run: |
+          echo "Native Windows evidence checkout passed on $(git rev-parse HEAD)" > windows-portability-summary.txt
+          node --version >> windows-portability-summary.txt
+          pnpm --version >> windows-portability-summary.txt
+          git status --short >> windows-portability-summary.txt
+          cat windows-portability-summary.txt
+
+      - name: Upload the native Windows summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-portability-summary
+          path: windows-portability-summary.txt
+          if-no-files-found: error
