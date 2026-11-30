@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.2.1",
+  "fps": 30,
+  "totalFrames": 1800,
+  "durationSeconds": 60,
+  "intervals": [
+    {
+      "interval": "intro",
+      "startFrame": 0,
+      "endFrame": 149,
+      "startSeconds": 0,
+      "endSeconds": 4.967,
+      "frames": 150,
+      "description": "approved C2 artwork opening",
+      "source": "media/film/intro-frame-1920x1080.png"
+    },
+    {
+      "interval": "g01-filled",
+      "startFrame": 150,
+      "endFrame": 419,
+      "startSeconds": 5,
+      "endSeconds": 13.967,
+      "frames": 270,
+      "description": "€1,000 seed, €200 buy, €0.05 fee, €799.95 spendable",
+      "source": "evidence/s27/sources/filled-composite.png"
+    },
+    {
+      "interval": "g01-reserved",
+      "startFrame": 420,
+      "endFrame": 539,
+      "startSeconds": 14,
+      "endSeconds": 17.967,
+      "frames": 120,
+      "description": "€300 pending and €499.95 spendable",
+      "source": "evidence/s27/sources/reserved.png"
+    },
+    {
+      "interval": "g01-allocated",
+      "startFrame": 540,
+      "endFrame": 659,
+      "startSeconds": 18,
+      "endSeconds": 21.967,
+      "frames": 120,
+      "description": "3.125000 eFUND, €0 reserved, €499.95 spendable",
+      "source": "evidence/s27/sources/allocated.png"
+    },
+    {
+      "interval": "policy-question",
+      "startFrame": 660,
+      "endFrame": 829,
+      "startSeconds": 22,
+      "endSeconds": 27.633,
+      "frames": 170,
+      "description": "English question and source of the recorded proposal",
+      "source": "evidence/s27/sources/policy-question.png"
+    },
+    {
+      "interval": "policy-change",
+      "startFrame": 830,
+      "endFrame": 989,
+      "startSeconds": 27.667,
+      "endSeconds": 32.967,
+      "frames": 160,
+      "description": "single typed 16:00 → 15:00 UTC change with its source",
+      "source": "evidence/s27/sources/policy-review.png"
+    },
+    {
+      "interval": "policy-confirmed",
+      "startFrame": 990,
+      "endFrame": 1119,
+      "startSeconds": 33,
+      "endSeconds": 37.3,
+      "frames": 130,
+      "description": "human confirmation once on the visible revision",
+      "source": "evidence/s27/sources/policy-confirmation.png"
+    },
+    {
+      "interval": "policy-rows",
+      "startFrame": 1120,
+      "endFrame": 1319,
+      "startSeconds": 37.333,
+      "endSeconds": 43.967,
+      "frames": 200,
+      "description": "both order rows, F-1530 visually selected",
+      "source": "evidence/s27/sources/policy-selected.png"
+    },
+    {
+      "interval": "policy-impact",
+      "startFrame": 1320,
+      "endFrame": 1449,
+      "startSeconds": 44,
+      "endSeconds": 48.3,
+      "frames": 130,
+      "description": "1 of 2, €300 extra reserved, 72 h, F-1530 quantities",
+      "source": "evidence/s27/sources/policy-impact.png"
+    },
+    {
+      "interval": "policy-evidence",
+      "startFrame": 1450,
+      "endFrame": 1649,
+      "startSeconds": 48.333,
+      "endSeconds": 54.967,
+      "frames": 200,
+      "description": "inline comparison evidence summary",
+      "source": "evidence/s27/sources/policy-evidence-view.png"
+    },
+    {
+      "interval": "end-card",
+      "startFrame": 1650,
+      "endFrame": 1799,
+      "startSeconds": 55,
+      "endSeconds": 59.967,
+      "frames": 150,
+      "description": "full-frame end card with the repository address",
+      "source": "media/film/end-card-1920x1080.png"
+    }
+  ],
+  "requiredFrames": [
+    {
+      "frame": 0,
+      "segment": "intro",
+      "source": "media/film/intro-frame-1920x1080.png",
+      "ssim": 0.97124,
+      "passed": true
+    },
+    {
+      "frame": 149,
+      "segment": "intro",
+      "source": "media/film/intro-frame-1920x1080.png",
+      "ssim": 0.97113,
+      "passed": true
+    },
+    {
+      "frame": 150,
+      "segment": "g01-filled",
+      "source": "evidence/s27/sources/filled-composite.png",
+      "ssim": 0.99153,
+      "passed": true
+    },
+    {
+      "frame": 419,
+      "segment": "g01-filled",
+      "source": "evidence/s27/sources/filled-composite.png",
+      "ssim": 0.99189,
+      "passed": true
+    },
+    {
+      "frame": 420,
+      "segment": "g01-reserved",
+      "source": "evidence/s27/sources/reserved.png",
+      "ssim": 0.9867,
+      "passed": true
+    },
+    {
+      "frame": 539,
+      "segment": "g01-reserved",
+      "source": "evidence/s27/sources/reserved.png",
+      "ssim": 0.98676,
+      "passed": true
+    },
+    {
+      "frame": 540,
+      "segment": "g01-allocated",
+      "source": "evidence/s27/sources/allocated.png",
+      "ssim": 0.98809,
+      "passed": true
+    },
+    {
+      "frame": 600,
+      "segment": "g01-allocated",
+      "source": "evidence/s27/sources/allocated.png",
+      "ssim": 0.98814,
+      "passed": true
+    },
+    {
+      "frame": 659,
+      "segment": "g01-allocated",
+      "source": "evidence/s27/sources/allocated.png",
+      "ssim": 0.98798,
+      "passed": true
+    },
+    {
+      "frame": 660,
+      "segment": "policy-question",
+      "source": "evidence/s27/sources/policy-question.png",
+      "ssim": 0.99084,
+      "passed": true
+    },
+    {
+      "frame": 829,
+      "segment": "policy-question",
+      "source": "evidence/s27/sources/policy-question.png",
+      "ssim": 0.99088,
+      "passed": true
+    },
+    {
+      "frame": 830,
+      "segment": "policy-change",
+      "source": "evidence/s27/sources/policy-review.png",
+      "ssim": 0.99085,
+      "passed": true
+    },
+    {
+      "frame": 989,
+      "segment": "policy-change",
+      "source": "evidence/s27/sources/policy-review.png",
+      "ssim": 0.99087,
+      "passed": true
+    },
+    {
+      "frame": 990,
+      "segment": "policy-confirmed",
+      "source": "evidence/s27/sources/policy-confirmation.png",
+      "ssim": 0.99168,
+      "passed": true
+    },
+    {
+      "frame": 1119,
+      "segment": "policy-confirmed",
+      "source": "evidence/s27/sources/policy-confirmation.png",
+      "ssim": 0.99171,
+      "passed": true
+    },
+    {
+      "frame": 1120,
+      "segment": "policy-rows",
+      "source": "evidence/s27/sources/policy-selected.png",
+      "ssim": 0.99051,
+      "passed": true
+    },
+    {
+      "frame": 1319,
+      "segment": "policy-rows",
+      "source": "evidence/s27/sources/policy-selected.png",
+      "ssim": 0.99057,
+      "passed": true
+    },
+    {
+      "frame": 1320,
+      "segment": "policy-impact",
+      "source": "evidence/s27/sources/policy-impact.png",
+      "ssim": 0.99289,
+      "passed": true
+    },
+    {
+      "frame": 1409,
+      "segment": "policy-impact",
+      "source": "evidence/s27/sources/policy-impact.png",
+      "ssim": 0.99291,
+      "passed": true
+    },
+    {
+      "frame": 1449,
+      "segment": "policy-impact",
+      "source": "evidence/s27/sources/policy-impact.png",
+      "ssim": 0.99291,
+      "passed": true
+    },
+    {
+      "frame": 1450,
+      "segment": "policy-evidence",
+      "source": "evidence/s27/sources/policy-evidence-view.png",
+      "ssim": 0.9886,
+      "passed": true
+    },
+    {
+      "frame": 1649,
+      "segment": "policy-evidence",
+      "source": "evidence/s27/sources/policy-evidence-view.png",
+      "ssim": 0.98869,
+      "passed": true
+    },
+    {
+      "frame": 1650,
+      "segment": "end-card",
+      "source": "media/film/end-card-1920x1080.png",
+      "ssim": 0.9771,
+      "passed": true
+    },
+    {
+      "frame": 1799,
+      "segment": "end-card",
+      "source": "media/film/end-card-1920x1080.png",
+      "ssim": 0.97715,
+      "passed": true
+    }
+  ],
+  "holds": [
+    {
+      "state": "g01-allocated",
+      "startFrame": 540,
+      "endFrame": 659,
+      "frames": 120,
+      "samples": [
+        540,
+        600,
+        659
+      ],
+      "scores": [
+        0.98809,
+        0.98814,
+        0.98798
+      ],
+      "passed": true
+    },
+    {
+      "state": "policy-selected",
+      "startFrame": 1120,
+      "endFrame": 1319,
+      "frames": 200,
+      "samples": [
+        1120,
+        1220,
+        1319
+      ],
+      "scores": [
+        0.99051,
+        0.99057,
+        0.99057
+      ],
+      "passed": true
+    },
+    {
+      "state": "policy-impact",
+      "startFrame": 1320,
+      "endFrame": 1449,
+      "frames": 130,
+      "samples": [
+        1320,
+        1385,
+        1449
+      ],
+      "scores": [
+        0.99289,
+        0.99291,
+        0.99291
+      ],
+      "passed": true
+    },
+    {
+      "state": "policy-evidence",
+      "startFrame": 1450,
+      "endFrame": 1649,
+      "frames": 200,
+      "samples": [
+        1450,
+        1550,
+        1649
+      ],
+      "scores": [
+        0.9886,
+        0.98867,
+        0.98869
+      ],
+      "passed": true
+    }
+  ]
+}

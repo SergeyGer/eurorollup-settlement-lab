@@ -84,6 +84,8 @@
     "s25:verify": "tsx scripts/verify-s25-public-versions.ts",
     "s26:capture": "tsx scripts/s26-policy-evidence.ts",
     "s26:verify": "tsx scripts/verify-s26-policy-evidence.ts",
+    "s27:build": "tsx scripts/build-release-film-remediation.ts",
+    "s27:verify": "tsx scripts/verify-s27-film-evidence.ts",
     "scenario:api": "tsx apps/api/scripts/run-evidence.ts",
     "scenario:boundary": "tsx packages/dealing/src/cli.ts boundary",
     "scenario:golden": "tsx packages/dealing/src/cli.ts golden",

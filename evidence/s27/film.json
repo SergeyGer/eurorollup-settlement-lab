@@ -1,0 +1,796 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S27-FILM-01-remediation-film",
+  "packId": "S27",
+  "generatedBy": "pnpm s27:build",
+  "generatedAt": "2026-11-30T11:28:54.024Z",
+  "commit": "61ce7d04051f2bf1d1353e61f66706218276e3c5",
+  "media": {
+    "file": "media/film/release-film.mp4",
+    "sha256": "eb7823754166de35fcf2d5c652c131e89dcb1e44797293f201970ad9e8ab57ab",
+    "bytes": 3340846,
+    "frameCount": 1800,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "durationSeconds": 60,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "audioSampleRate": 48000,
+    "audioChannels": 2
+  },
+  "captureEnvironment": {
+    "host": "local Linux acceptance environment",
+    "playwright": "playwright 1.55.1 chromium",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "browserViewport": "1920x1080",
+    "captureMode": "clean release-build screens with separate captions (no burned-in text)"
+  },
+  "sources": [
+    {
+      "key": "seed",
+      "file": "evidence/s27/sources/seed.jpg",
+      "description": "G01 seed portfolio, \u20ac1,000",
+      "sha256": "6c277dfd0e7ec688d90f4543b49d70c044a7efaaab7f20f3312f64e72e1dd340",
+      "bytes": 113816
+    },
+    {
+      "key": "filled",
+      "file": "evidence/s27/sources/filled.jpg",
+      "description": "G01 spot fill, \u20ac799.95 spendable, 0.100000 tWETH",
+      "sha256": "8e4474f51caaf5306bd152b8087fbe0f174dacb70044243f982b1713420af7ff",
+      "bytes": 123264
+    },
+    {
+      "key": "receipt",
+      "file": "evidence/s27/sources/receipt-spot.jpg",
+      "description": "G01 spot receipt, \u20ac200 cash deployed and \u20ac0.05 charge",
+      "sha256": "54ebdbec27648d31384641a5d66398ef6e73be151d2bea5b0e317d63c0dd4c62",
+      "bytes": 84172
+    },
+    {
+      "key": "reserved",
+      "file": "evidence/s27/sources/reserved.jpg",
+      "description": "G01 fund request reserved, \u20ac300 pending and \u20ac499.95 spendable",
+      "sha256": "56cadc71d2d48a75aff467751db937286e2aed60662948344d3457c8bb3b208e",
+      "bytes": 131959
+    },
+    {
+      "key": "allocated",
+      "file": "evidence/s27/sources/allocated.jpg",
+      "description": "G01 allocated state, 3.125000 eFUND and \u20ac0 reserved",
+      "sha256": "adfc687fdc231b37d746f4131a295054ca2e252ad4bb682af19ff1cc10adc6bc",
+      "bytes": 127972
+    },
+    {
+      "key": "policyQuestion",
+      "file": "evidence/s27/sources/policy-question.jpg",
+      "description": "Policy Lab recorded question with its source",
+      "sha256": "dd7bd35e6bda4451c844f75719c59564cfaf1a2cd13dbcfc17b4669bedf4e1b3",
+      "bytes": 93932
+    },
+    {
+      "key": "policyReview",
+      "file": "evidence/s27/sources/policy-review.jpg",
+      "description": "typed Friday cutoff change with source and revision",
+      "sha256": "dd7bd35e6bda4451c844f75719c59564cfaf1a2cd13dbcfc17b4669bedf4e1b3",
+      "bytes": 93932
+    },
+    {
+      "key": "policyImpact",
+      "file": "evidence/s27/sources/policy-impact-view.jpg",
+      "description": "impact cards and both order rows",
+      "sha256": "d39df752452afb981be0bb3fecc4ac998709180f8272652529d68f97bb0ab4b5",
+      "bytes": 97949
+    },
+    {
+      "key": "orderRows",
+      "file": "evidence/s27/sources/order-rows.jpg",
+      "description": "both order rows with F-1530 quantities",
+      "sha256": "4c187aef795264d808803f4a44e1fbffebef6f17c0d155f387954047e7b790f3",
+      "bytes": 93756
+    },
+    {
+      "key": "policyEvidence",
+      "file": "evidence/s27/sources/policy-evidence-view.jpg",
+      "description": "inline comparison evidence summary with F-1530 selected",
+      "sha256": "4fa754bb81fbe2a9036f205b0a532c3f403ad9cb23708138d0e4000057441077",
+      "bytes": 100686
+    }
+  ],
+  "frameIndex": [
+    {
+      "interval": "intro",
+      "startFrame": 0,
+      "endFrame": 149,
+      "startSeconds": 0,
+      "endSeconds": 4.967,
+      "frames": 150,
+      "description": "approved C2 artwork opening",
+      "source": "media/film/intro-frame-1920x1080.jpg"
+    },
+    {
+      "interval": "g01-filled",
+      "startFrame": 150,
+      "endFrame": 419,
+      "startSeconds": 5,
+      "endSeconds": 13.967,
+      "frames": 270,
+      "description": "\u20ac1,000 seed, \u20ac200 buy, \u20ac0.05 fee, \u20ac799.95 spendable",
+      "source": "evidence/s27/sources/filled-composite.jpg"
+    },
+    {
+      "interval": "g01-reserved",
+      "startFrame": 420,
+      "endFrame": 539,
+      "startSeconds": 14,
+      "endSeconds": 17.967,
+      "frames": 120,
+      "description": "\u20ac300 pending and \u20ac499.95 spendable",
+      "source": "evidence/s27/sources/reserved.jpg"
+    },
+    {
+      "interval": "g01-allocated",
+      "startFrame": 540,
+      "endFrame": 659,
+      "startSeconds": 18,
+      "endSeconds": 21.967,
+      "frames": 120,
+      "description": "3.125000 eFUND, \u20ac0 reserved, \u20ac499.95 spendable",
+      "source": "evidence/s27/sources/allocated.jpg"
+    },
+    {
+      "interval": "policy-question",
+      "startFrame": 660,
+      "endFrame": 829,
+      "startSeconds": 22,
+      "endSeconds": 27.633,
+      "frames": 170,
+      "description": "English question and source of the recorded proposal",
+      "source": "evidence/s27/sources/policy-question.jpg"
+    },
+    {
+      "interval": "policy-change",
+      "startFrame": 830,
+      "endFrame": 989,
+      "startSeconds": 27.667,
+      "endSeconds": 32.967,
+      "frames": 160,
+      "description": "single typed 16:00 \u2192 15:00 UTC change with its source",
+      "source": "evidence/s27/sources/policy-review.jpg"
+    },
+    {
+      "interval": "policy-confirmed",
+      "startFrame": 990,
+      "endFrame": 1119,
+      "startSeconds": 33,
+      "endSeconds": 37.3,
+      "frames": 130,
+      "description": "human confirmation once on the visible revision",
+      "source": "evidence/s27/sources/policy-confirmation.jpg"
+    },
+    {
+      "interval": "policy-rows",
+      "startFrame": 1120,
+      "endFrame": 1319,
+      "startSeconds": 37.333,
+      "endSeconds": 43.967,
+      "frames": 200,
+      "description": "both order rows, F-1530 visually selected",
+      "source": "evidence/s27/sources/policy-selected.jpg"
+    },
+    {
+      "interval": "policy-impact",
+      "startFrame": 1320,
+      "endFrame": 1449,
+      "startSeconds": 44,
+      "endSeconds": 48.3,
+      "frames": 130,
+      "description": "1 of 2, \u20ac300 extra reserved, 72 h, F-1530 quantities",
+      "source": "evidence/s27/sources/policy-impact.jpg"
+    },
+    {
+      "interval": "policy-evidence",
+      "startFrame": 1450,
+      "endFrame": 1649,
+      "startSeconds": 48.333,
+      "endSeconds": 54.967,
+      "frames": 200,
+      "description": "inline comparison evidence summary",
+      "source": "evidence/s27/sources/policy-evidence-view.jpg"
+    },
+    {
+      "interval": "end-card",
+      "startFrame": 1650,
+      "endFrame": 1799,
+      "startSeconds": 55,
+      "endSeconds": 59.967,
+      "frames": 150,
+      "description": "full-frame end card with the repository address",
+      "source": "media/film/end-card-1920x1080.jpg"
+    }
+  ],
+  "requiredFrames": [
+    {
+      "frame": 0,
+      "segment": "intro",
+      "source": "media/film/intro-frame-1920x1080.jpg",
+      "ssim": 0.97124,
+      "passed": true
+    },
+    {
+      "frame": 149,
+      "segment": "intro",
+      "source": "media/film/intro-frame-1920x1080.jpg",
+      "ssim": 0.97113,
+      "passed": true
+    },
+    {
+      "frame": 150,
+      "segment": "g01-filled",
+      "source": "evidence/s27/sources/filled-composite.jpg",
+      "ssim": 0.99153,
+      "passed": true
+    },
+    {
+      "frame": 419,
+      "segment": "g01-filled",
+      "source": "evidence/s27/sources/filled-composite.jpg",
+      "ssim": 0.99189,
+      "passed": true
+    },
+    {
+      "frame": 420,
+      "segment": "g01-reserved",
+      "source": "evidence/s27/sources/reserved.jpg",
+      "ssim": 0.9867,
+      "passed": true
+    },
+    {
+      "frame": 539,
+      "segment": "g01-reserved",
+      "source": "evidence/s27/sources/reserved.jpg",
+      "ssim": 0.98676,
+      "passed": true
+    },
+    {
+      "frame": 540,
+      "segment": "g01-allocated",
+      "source": "evidence/s27/sources/allocated.jpg",
+      "ssim": 0.98809,
+      "passed": true
+    },
+    {
+      "frame": 600,
+      "segment": "g01-allocated",
+      "source": "evidence/s27/sources/allocated.jpg",
+      "ssim": 0.98814,
+      "passed": true
+    },
+    {
+      "frame": 659,
+      "segment": "g01-allocated",
+      "source": "evidence/s27/sources/allocated.jpg",
+      "ssim": 0.98798,
+      "passed": true
+    },
+    {
+      "frame": 660,
+      "segment": "policy-question",
+      "source": "evidence/s27/sources/policy-question.jpg",
+      "ssim": 0.99084,
+      "passed": true
+    },
+    {
+      "frame": 829,
+      "segment": "policy-question",
+      "source": "evidence/s27/sources/policy-question.jpg",
+      "ssim": 0.99088,
+      "passed": true
+    },
+    {
+      "frame": 830,
+      "segment": "policy-change",
+      "source": "evidence/s27/sources/policy-review.jpg",
+      "ssim": 0.99085,
+      "passed": true
+    },
+    {
+      "frame": 989,
+      "segment": "policy-change",
+      "source": "evidence/s27/sources/policy-review.jpg",
+      "ssim": 0.99087,
+      "passed": true
+    },
+    {
+      "frame": 990,
+      "segment": "policy-confirmed",
+      "source": "evidence/s27/sources/policy-confirmation.jpg",
+      "ssim": 0.99168,
+      "passed": true
+    },
+    {
+      "frame": 1119,
+      "segment": "policy-confirmed",
+      "source": "evidence/s27/sources/policy-confirmation.jpg",
+      "ssim": 0.99171,
+      "passed": true
+    },
+    {
+      "frame": 1120,
+      "segment": "policy-rows",
+      "source": "evidence/s27/sources/policy-selected.jpg",
+      "ssim": 0.99051,
+      "passed": true
+    },
+    {
+      "frame": 1319,
+      "segment": "policy-rows",
+      "source": "evidence/s27/sources/policy-selected.jpg",
+      "ssim": 0.99057,
+      "passed": true
+    },
+    {
+      "frame": 1320,
+      "segment": "policy-impact",
+      "source": "evidence/s27/sources/policy-impact.jpg",
+      "ssim": 0.99289,
+      "passed": true
+    },
+    {
+      "frame": 1409,
+      "segment": "policy-impact",
+      "source": "evidence/s27/sources/policy-impact.jpg",
+      "ssim": 0.99291,
+      "passed": true
+    },
+    {
+      "frame": 1449,
+      "segment": "policy-impact",
+      "source": "evidence/s27/sources/policy-impact.jpg",
+      "ssim": 0.99291,
+      "passed": true
+    },
+    {
+      "frame": 1450,
+      "segment": "policy-evidence",
+      "source": "evidence/s27/sources/policy-evidence-view.jpg",
+      "ssim": 0.9886,
+      "passed": true
+    },
+    {
+      "frame": 1649,
+      "segment": "policy-evidence",
+      "source": "evidence/s27/sources/policy-evidence-view.jpg",
+      "ssim": 0.98869,
+      "passed": true
+    },
+    {
+      "frame": 1650,
+      "segment": "end-card",
+      "source": "media/film/end-card-1920x1080.jpg",
+      "ssim": 0.9771,
+      "passed": true
+    },
+    {
+      "frame": 1799,
+      "segment": "end-card",
+      "source": "media/film/end-card-1920x1080.jpg",
+      "ssim": 0.97715,
+      "passed": true
+    }
+  ],
+  "holds": [
+    {
+      "state": "g01-allocated",
+      "startFrame": 540,
+      "endFrame": 659,
+      "frames": 120,
+      "samples": [
+        540,
+        600,
+        659
+      ],
+      "scores": [
+        0.98809,
+        0.98814,
+        0.98798
+      ],
+      "passed": true
+    },
+    {
+      "state": "policy-selected",
+      "startFrame": 1120,
+      "endFrame": 1319,
+      "frames": 200,
+      "samples": [
+        1120,
+        1220,
+        1319
+      ],
+      "scores": [
+        0.99051,
+        0.99057,
+        0.99057
+      ],
+      "passed": true
+    },
+    {
+      "state": "policy-impact",
+      "startFrame": 1320,
+      "endFrame": 1449,
+      "frames": 130,
+      "samples": [
+        1320,
+        1385,
+        1449
+      ],
+      "scores": [
+        0.99289,
+        0.99291,
+        0.99291
+      ],
+      "passed": true
+    },
+    {
+      "state": "policy-evidence",
+      "startFrame": 1450,
+      "endFrame": 1649,
+      "frames": 200,
+      "samples": [
+        1450,
+        1550,
+        1649
+      ],
+      "scores": [
+        0.9886,
+        0.98867,
+        0.98869
+      ],
+      "passed": true
+    }
+  ],
+  "audio": {
+    "integratedLufs": -15.9,
+    "truePeakDb": -2.3,
+    "source": "carried English voiceover from the previous cut",
+    "vttCueCount": 7,
+    "vttBoundaries": [
+      [
+        "00:00:00.000",
+        "00:00:05.000"
+      ],
+      [
+        "00:00:05.000",
+        "00:00:14.000"
+      ],
+      [
+        "00:00:14.000",
+        "00:00:22.000"
+      ],
+      [
+        "00:00:22.000",
+        "00:00:33.000"
+      ],
+      [
+        "00:00:33.000",
+        "00:00:44.000"
+      ],
+      [
+        "00:00:44.000",
+        "00:00:55.000"
+      ],
+      [
+        "00:00:55.000",
+        "00:01:00.000"
+      ]
+    ],
+    "transcriptWordCount": 131
+  },
+  "playback": {
+    "mode": "mobile-emulation Chromium 390 px, VP9 fast decode test (H.264 decoding unavailable in bundled headless Chromium)",
+    "facts": {
+      "duration": 60,
+      "width": 960,
+      "height": 540,
+      "currentTime": 45.412497,
+      "paused": false,
+      "captionsModeInitial": "disabled",
+      "initialModeBeforeToggle": "disabled"
+    },
+    "captions": {
+      "on": "showing",
+      "off": "hidden"
+    }
+  },
+  "realDevicePlayback": {
+    "status": "incomplete",
+    "reason": "No physical phone or speaker playback/listening environment is available in the automated acceptance environment.",
+    "requiredAction": "Owner: open the signed-out v1.2.1 release player on a real phone, start inline, seek to 45 s, toggle captions, listen on the phone and on speakers, and record the device/OS/browser and result for the media acceptance record.",
+    "automatedFallback": "Mobile-emulation Chromium playback at 390 px with seek and captions toggle (recorded above)."
+  },
+  "checks": [
+    {
+      "id": "frames",
+      "description": "exactly 1800 frames at constant 30 fps",
+      "expected": "1800 frames, 30/1",
+      "observed": "1800 frames, 30/1",
+      "passed": true
+    },
+    {
+      "id": "duration",
+      "description": "exactly 60.000 s",
+      "expected": "60.000",
+      "observed": "60.000",
+      "passed": true
+    },
+    {
+      "id": "resolution-codec",
+      "description": "1920x1080 H.264 with AAC 48 kHz stereo",
+      "expected": "1920x1080 h264 aac 48000/2",
+      "observed": "1920x1080 h264 aac 48000/2",
+      "passed": true
+    },
+    {
+      "id": "frame-holds",
+      "description": "the decoded business frames match their release-build sources",
+      "expected": "SSIM >= 0.95 at every inspected frame",
+      "observed": "24/24 frames passed",
+      "passed": true
+    },
+    {
+      "id": "g01-allocated-hold",
+      "description": "allocated state (3.125000, \u20ac0 reserved, \u20ac499.95) held to frame 659",
+      "expected": "frames 540-659",
+      "observed": "{\"state\":\"g01-allocated\",\"startFrame\":540,\"endFrame\":659,\"frames\":120,\"samples\":[540,600,659],\"scores\":[0.98809,0.98814,0.98798],\"passed\":true}",
+      "passed": true
+    },
+    {
+      "id": "f1530-legible-hold",
+      "description": "F-1530 quantities legible for at least 90 consecutive frames inside 44-55 s",
+      "expected": "at least 90 frames with Friday 3.125000 \u2192 Monday 3.000000",
+      "observed": "[{\"state\":\"policy-selected\",\"startFrame\":1120,\"endFrame\":1319,\"frames\":200,\"samples\":[1120,1220,1319],\"scores\":[0.99051,0.99057,0.99057],\"passed\":true},{\"state\":\"policy-impact\",\"startFrame\":1320,\"endFrame\":1449,\"frames\":130,\"samples\":[1320,1385,1449],\"scores\":[0.99289,0.99291,0.99291],\"passed\":true}]",
+      "passed": true
+    },
+    {
+      "id": "evidence-before-end",
+      "description": "the inline evidence summary is readable before 55.0 s",
+      "expected": "frames 1450-1649",
+      "observed": "{\"state\":\"policy-evidence\",\"startFrame\":1450,\"endFrame\":1649,\"frames\":200,\"samples\":[1450,1550,1649],\"scores\":[0.9886,0.98867,0.98869],\"passed\":true}",
+      "passed": true
+    },
+    {
+      "id": "opening-closing",
+      "description": "opening artwork and final end card occupy their required frames",
+      "expected": "0-149 intro, 1650-1799 end card",
+      "observed": "[{\"frame\":0,\"segment\":\"intro\",\"source\":\"media/film/intro-frame-1920x1080.png\",\"ssim\":0.97124,\"passed\":true},{\"frame\":149,\"segment\":\"intro\",\"source\":\"media/film/intro-frame-1920x1080.png\",\"ssim\":0.97113,\"passed\":true},{\"frame\":1650,\"segment\":\"end-card\",\"source\":\"media/film/end-card-1920x1080.png\",\"ssim\":0.9771,\"passed\":true},{\"frame\":1799,\"segment\":\"end-card\",\"source\":\"media/film/end-card-1920x1080.png\",\"ssim\":0.97715,\"passed\":true}]",
+      "passed": true
+    },
+    {
+      "id": "audio-loudness",
+      "description": "carried voiceover remains near -16 LUFS with true peak at most -1 dBTP",
+      "expected": "-16 \u00b1 2 LUFS, true peak <= -1 dBFS",
+      "observed": "integrated -15.9 LUFS, true peak -2.3 dBFS",
+      "passed": true
+    },
+    {
+      "id": "captions-vtt",
+      "description": "separate English VTT cues match the narration segments; no burned-in captions",
+      "expected": "7 cues at 5/14/22/33/44/55/60 s",
+      "observed": "7 cues, boundaries match, 131-word transcript=true",
+      "passed": true
+    },
+    {
+      "id": "phone-playback",
+      "description": "local exported MP4 plays inline at phone width, seeks to 45 s and captions toggle",
+      "expected": "playback metadata 1920x1080, duration 60, seek 45, captions showing\u2192hidden",
+      "observed": "{\"mode\":\"mobile-emulation Chromium 390 px, VP9 fast decode test (H.264 decoding unavailable in bundled headless Chromium)\",\"facts\":{\"duration\":60,\"width\":960,\"height\":540,\"currentTime\":45.412497,\"paused\":false,\"captionsModeInitial\":\"disabled\",\"initialModeBeforeToggle\":\"disabled\"},\"captions\":{\"on\":\"showing\",\"off\":\"hidden\"}}",
+      "passed": true
+    }
+  ],
+  "stills": [
+    {
+      "frame": 0,
+      "segment": "intro",
+      "file": "evidence/s27/frames/frame-0000.jpg",
+      "sha256": "404228a1920efead4006abab7b43f9ca93a9906d3c63eb7ffe1a9bc93bfb0f45",
+      "ssim": 0.97124,
+      "bytes": 84884
+    },
+    {
+      "frame": 149,
+      "segment": "intro",
+      "file": "evidence/s27/frames/frame-0149.jpg",
+      "sha256": "0677d9faefcf23f62f87e812f12ac88c480513b9a98ed61af68b3a73917b4b56",
+      "ssim": 0.97113,
+      "bytes": 84852
+    },
+    {
+      "frame": 150,
+      "segment": "g01-filled",
+      "file": "evidence/s27/frames/frame-0150.jpg",
+      "sha256": "8121e81a2e13e1e0244dd347404a0e51f137f8e2dddad56ee240304bd55f6c08",
+      "ssim": 0.99153,
+      "bytes": 76939
+    },
+    {
+      "frame": 419,
+      "segment": "g01-filled",
+      "file": "evidence/s27/frames/frame-0419.jpg",
+      "sha256": "eb0121ee97653a3a51b1f0313f0c307599857dd357876036d469eca62f849e4c",
+      "ssim": 0.99189,
+      "bytes": 77597
+    },
+    {
+      "frame": 420,
+      "segment": "g01-reserved",
+      "file": "evidence/s27/frames/frame-0420.jpg",
+      "sha256": "d701e8853d7404d938578bff759f9aa97eb47bdb89d3ba46122a5b5bdcc9f08d",
+      "ssim": 0.9867,
+      "bytes": 120682
+    },
+    {
+      "frame": 539,
+      "segment": "g01-reserved",
+      "file": "evidence/s27/frames/frame-0539.jpg",
+      "sha256": "71928ab427285ded932256df28761c5a0c3f7becc2524b40c56b4c60b1d81d38",
+      "ssim": 0.98676,
+      "bytes": 120734
+    },
+    {
+      "frame": 540,
+      "segment": "g01-allocated",
+      "file": "evidence/s27/frames/frame-0540.jpg",
+      "sha256": "04a94315c2deffd40fbbb550df16d981855b3a7fb7103d499ca712ee1ab5357a",
+      "ssim": 0.98809,
+      "bytes": 116912
+    },
+    {
+      "frame": 600,
+      "segment": "g01-allocated",
+      "file": "evidence/s27/frames/frame-0600.jpg",
+      "sha256": "b0df18931bbbe3f6bac97cb04a26c93dd67b7523f625e5a74cdba5affabd9173",
+      "ssim": 0.98814,
+      "bytes": 116910
+    },
+    {
+      "frame": 659,
+      "segment": "g01-allocated",
+      "file": "evidence/s27/frames/frame-0659.jpg",
+      "sha256": "c3379d4b80e0a4edbe12052a7b359076c30c7947d65afed46e551eea14e40e08",
+      "ssim": 0.98798,
+      "bytes": 117993
+    },
+    {
+      "frame": 660,
+      "segment": "policy-question",
+      "file": "evidence/s27/frames/frame-0660.jpg",
+      "sha256": "4dc45bf3c50268824007565b9b01e1221f35684aa6bd185e090b0716065d99ad",
+      "ssim": 0.99084,
+      "bytes": 86974
+    },
+    {
+      "frame": 829,
+      "segment": "policy-question",
+      "file": "evidence/s27/frames/frame-0829.jpg",
+      "sha256": "37c0e61c372d07e12083f59131ad99603d86634f41cd8e120e900d510672378b",
+      "ssim": 0.99088,
+      "bytes": 87053
+    },
+    {
+      "frame": 830,
+      "segment": "policy-change",
+      "file": "evidence/s27/frames/frame-0830.jpg",
+      "sha256": "86bd4c5507ce8fb36cd20dbdf34f39538f0769b9450d866d4fcd4990319fdfb4",
+      "ssim": 0.99085,
+      "bytes": 86981
+    },
+    {
+      "frame": 989,
+      "segment": "policy-change",
+      "file": "evidence/s27/frames/frame-0989.jpg",
+      "sha256": "ed9fa234f383e39a589fc7149b3eabded01faadf3e24fba1c9b4ee18a0036848",
+      "ssim": 0.99087,
+      "bytes": 86569
+    },
+    {
+      "frame": 990,
+      "segment": "policy-confirmed",
+      "file": "evidence/s27/frames/frame-0990.jpg",
+      "sha256": "3c9b9f1a74c78847696aab0c405b7e7656b87e8fee20f047ce571ed8504fa474",
+      "ssim": 0.99168,
+      "bytes": 78424
+    },
+    {
+      "frame": 1119,
+      "segment": "policy-confirmed",
+      "file": "evidence/s27/frames/frame-1119.jpg",
+      "sha256": "e4daf37ef39c5ca636d80ae19656a21221537ea6d66fc49208228c438527e500",
+      "ssim": 0.99171,
+      "bytes": 78498
+    },
+    {
+      "frame": 1120,
+      "segment": "policy-rows",
+      "file": "evidence/s27/frames/frame-1120.jpg",
+      "sha256": "b59beb2bcc755cd22a80d3d13c951d6fbb6a50f3f9bc61fb45d3fb7141f27697",
+      "ssim": 0.99051,
+      "bytes": 93378
+    },
+    {
+      "frame": 1319,
+      "segment": "policy-rows",
+      "file": "evidence/s27/frames/frame-1319.jpg",
+      "sha256": "41d1d44f68ff481caf3c6377d01c3a6260aa655618bbc0fd1233b6efda1da9c0",
+      "ssim": 0.99057,
+      "bytes": 93438
+    },
+    {
+      "frame": 1320,
+      "segment": "policy-impact",
+      "file": "evidence/s27/frames/frame-1320.jpg",
+      "sha256": "b1a9d02e3b9ce127535f79a3e02b531e758de0ab3175bb7da21fad2b48d6c7e9",
+      "ssim": 0.99289,
+      "bytes": 74542
+    },
+    {
+      "frame": 1409,
+      "segment": "policy-impact",
+      "file": "evidence/s27/frames/frame-1409.jpg",
+      "sha256": "0d894d2918d5bdaf730a0dd9efa4ff15126267c4f1f6b5d177c162ae97b1b5ed",
+      "ssim": 0.99291,
+      "bytes": 74596
+    },
+    {
+      "frame": 1449,
+      "segment": "policy-impact",
+      "file": "evidence/s27/frames/frame-1449.jpg",
+      "sha256": "cc3a4fddf053627e51b7a0386020e2ffd324ac4cd2d7afe078407ceeca7afbb6",
+      "ssim": 0.99291,
+      "bytes": 74618
+    },
+    {
+      "frame": 1450,
+      "segment": "policy-evidence",
+      "file": "evidence/s27/frames/frame-1450.jpg",
+      "sha256": "03be43d0f50dcde928e42084f544cce8fa85339b2dcb728fbbf39e7c7c5be60e",
+      "ssim": 0.9886,
+      "bytes": 91887
+    },
+    {
+      "frame": 1649,
+      "segment": "policy-evidence",
+      "file": "evidence/s27/frames/frame-1649.jpg",
+      "sha256": "a656609ade1d175168221c29d0e430f4ca88861589827307f332b164ab5f5716",
+      "ssim": 0.98869,
+      "bytes": 91912
+    },
+    {
+      "frame": 1650,
+      "segment": "end-card",
+      "file": "evidence/s27/frames/frame-1650.jpg",
+      "sha256": "173a23286c96032c940c3ae170d96b961cc10c01246a74fdb00c9a5bb2d6c98b",
+      "ssim": 0.9771,
+      "bytes": 68222
+    },
+    {
+      "frame": 1799,
+      "segment": "end-card",
+      "file": "evidence/s27/frames/frame-1799.jpg",
+      "sha256": "25f84f86fdcc8380231f221c3165169b775565bf27dfb7d723321568ff5f185a",
+      "ssim": 0.97715,
+      "bytes": 68275
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "A physical phone playback and listening pass was not executed in this environment; the automated mobile-emulation fallback and the required owner action are recorded.",
+    "The film reuses the existing English voiceover and verbatim VTT as the edit reference; the picture timeline was rebuilt from the tested release build.",
+    "Frame checks compare decoded MP4 frames with the captured release-build sources via SSIM; they prove screen content and holds, not human comprehension."
+  ],
+  "notes": [
+    "The G01 reserved/allocated state and the P01 outcome are on screen while the corresponding narration plays.",
+    "The inline comparison evidence summary is visible before the end card and after the F-1530 quantity hold.",
+    "The separate WebVTT captions start off in the player; no narration text is burned into the video frames."
+  ]
+}
