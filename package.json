@@ -24,6 +24,7 @@
     "check:film": "tsx scripts/check-film-playback.ts",
     "check:line-endings": "tsx scripts/check-line-endings.ts",
     "check:links": "tsx scripts/check-public-links.ts",
+    "check:readme": "tsx scripts/check-readme.ts",
     "check:sessions": "tsx scripts/check-publication-sessions.ts",
     "check:social": "tsx scripts/check-social-preview.ts",
     "contracts:build": "forge build --root contracts",
