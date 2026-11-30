@@ -69,3 +69,6 @@ tmp-s18/
 
 # NET-01 local capture working directory
 tmp-s19/
+
+# remediation film build working directory
+.film-remediation-build/

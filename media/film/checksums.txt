@@ -1,12 +1,5 @@
-# Release film checksums
-
-SHA-256 for every published media asset of the v1.1.0 re-cut. The MP4 is attached to the GitHub Release as
-`eurollup-release-film-1.1.0.mp4`; the other files are committed under `media/film/`.
-
-e0674bf476e4535c23f741ef18054d877446a4918da3df2f98b96bf0b762cde4  eurollup-release-film-1.1.0.mp4
+5b32a62f1f7ac97abe4f9f1c8b56d6533d7cc904bbac66fd79ccbeece5d49186  film-metadata.json
+b3b7361fe1b30025608f341846b84d54a7d21fc59c5c9b353f1ae22b9b8338be  frame-index.json
+eb7823754166de35fcf2d5c652c131e89dcb1e44797293f201970ad9e8ab57ab  release-film.mp4
 04d24f32b54fb663e8bab35a3633d627667a449e03476bd12728d63d82d91182  release-film.vtt
 24e9bf2621c701d71fa117cae1740e8bb8eff398fa08f79468ba17283bfd7936  release-film-transcript.md
-1b56f8f964dfea2363a8376ba6a668bc0c888880b15595defcc5e89a5bf4164e  social-preview-1280x640.png
-7e56936c32dddb74f4d4bc707c13fc67786435bfd0f988c86f7173df8eadf75f  intro-frame-1920x1080.png
-1126c3aefa65857e2109a4e7a5292d708bd86b3bc0bc4b5dd5233947b6b8ede7  end-card-1920x1080.png
-3c4f999234607b4736a9ab98e72ff68b0a911101d51182626a6b447aae47f6a5  film-metadata.json
