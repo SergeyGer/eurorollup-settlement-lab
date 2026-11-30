@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S29-PLATFORM-ACCEPTANCE",
+  "generatedBy": "pnpm s29:acceptance",
+  "generatedAt": "2026-11-30T12:59:18.371Z",
+  "commit": "3814d61449f119a1a181187d49e674c1ee934fd0",
+  "tracePack": {
+    "file": "evidence/s28/trace-pack.json",
+    "sha256": "3a658df1d0a3d794115a52b473acd109512e726d83b37aa653dd95948ec2e772",
+    "manifestDigest": "4f48a2a4e37ceecb5f083583e27f5b5b14c71f097f6fc5604c84af89770f3209",
+    "runId": "order_20e96718-d575-469e-b0ff-05206158a52f"
+  },
+  "lane": {
+    "enclave": "net01t",
+    "l2Rpc": "http://127.0.0.1:33193",
+    "l1Rpc": "http://127.0.0.1:33184",
+    "beaconUrl": "http://127.0.0.1:33189"
+  },
+  "tests": {
+    "T1": {
+      "purpose": "€1,000 start, €200 fill at €2,000, 0.100000 tWETH, €799.95 spendable, €0.05 business fee; sponsor native charge and beneficiary payment separate; journal and contract base units at one canonical block.",
+      "quantities": {
+        "startingCashBase": "1000000000",
+        "fillCashBase": "200000000",
+        "fillPriceEurPerUnit": "2000",
+        "unitsReceivedBase": "100000000000000000",
+        "spendableAfterBase": "799950000",
+        "feeBase": "50000",
+        "dealerUnitsAfterBase": "900000000000000000"
+      },
+      "sponsorNativeCharge": {
+        "paymasterDepositDeltaWei": "-559176600298030",
+        "actualGasCostWei": "559176600298030",
+        "chargedToSponsorWei": "559176600298030"
+      },
+      "beneficiaryPayment": {
+        "beneficiaryPaymentWei": "559176600298030",
+        "beneficiaryBalanceDeltaWei": "559176600298030"
+      },
+      "canonicalBlock": {
+        "number": 98,
+        "hash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d"
+      },
+      "journalAndContractBaseUnits": {
+        "readMethod": "EIP-1898 blockHash with a canonical hash re-check (number fallback only after the check)",
+        "balances": {
+          "investor": {
+            "dEUR": "799950000",
+            "tWETH": "100000000000000000",
+            "eFUND": "0"
+          },
+          "dealer": {
+            "dEUR": "200000000",
+            "tWETH": "900000000000000000",
+            "eFUND": "0"
+          },
+          "fee": {
+            "dEUR": "50000",
+            "tWETH": "0",
+            "eFUND": "0"
+          },
+          "escrow": {
+            "dEUR": "0",
+            "tWETH": "0",
+            "eFUND": "0"
+          },
+          "issuer": {
+            "dEUR": "0",
+            "tWETH": "0",
+            "eFUND": "0"
+          }
+        },
+        "expected": {
+          "investor": {
+            "dEUR": "799950000",
+            "tWETH": "100000000000000000"
+          },
+          "dealer": {
+            "tWETH": "900000000000000000"
+          },
+          "fee": {
+            "dEUR": "50000"
+          },
+          "escrow": {
+            "dEUR": "0"
+          },
+          "issuer": {
+            "dEUR": "0"
+          }
+        },
+        "checks": [
+          {
+            "account": "investor",
+            "assetId": "dEUR",
+            "expected": "799950000",
+            "observed": "799950000",
+            "match": true
+          },
+          {
+            "account": "investor",
+            "assetId": "tWETH",
+            "expected": "100000000000000000",
+            "observed": "100000000000000000",
+            "match": true
+          },
+          {
+            "account": "dealer",
+            "assetId": "tWETH",
+            "expected": "900000000000000000",
+            "observed": "900000000000000000",
+            "match": true
+          },
+          {
+            "account": "fee",
+            "assetId": "dEUR",
+            "expected": "50000",
+            "observed": "50000",
+            "match": true
+          },
+          {
+            "account": "escrow",
+            "assetId": "dEUR",
+            "expected": "0",
+            "observed": "0",
+            "match": true
+          },
+          {
+            "account": "issuer",
+            "assetId": "dEUR",
+            "expected": "0",
+            "observed": "0",
+            "match": true
+          }
+        ],
+        "allMatch": true
+      },
+      "passed": true
+    },
+    "T2": {
+      "purpose": "From the downloaded pack alone identify the order, sponsored operation, transaction/event, L2 block, batch and L1 blob; validate against independent endpoints; unrelated blob in the same window must fail.",
+      "joins": {
+        "orderId": "order_20e96718-d575-469e-b0ff-05206158a52f",
+        "operationHash": "0x07ff22f44157bca2bca3e233be652b37ed9669f8129072d1a6f30dac689f6d7f",
+        "outerTxHash": "0x6291efb1522ff31a786b14dd09c98432b0933a86098a90ff1dccdddcb77d6a56",
+        "businessEvent": {
+          "name": "OrderSettled",
+          "signature": "OrderSettled(bytes32,address,bytes32,uint256,uint256)",
+          "orderId": "0x5f3ff90ea21d906b166be139e8bb9290b12db96e951251c30e5b3344b4444c2d",
+          "investor": "0x7578a2D405E57E81b350094D45967900C487Ba96",
+          "kind": "0x53504f545f425559000000000000000000000000000000000000000000000000",
+          "cashAmount": "200000000",
+          "assetAmount": "100000000000000000",
+          "emitter": "0x977ddB51e38EBBB17863B8Be834fea52A06a9E77",
+          "blockGlobalLogIndex": 6,
+          "eventSignature": "OrderSettled(bytes32,address,bytes32,uint256,uint256)",
+          "topics": [
+            "0x726f7c24b0372cc7b9823fea8a1c423936e33565bb27c7bc6ea404aa2adf78db",
+            "0x5f3ff90ea21d906b166be139e8bb9290b12db96e951251c30e5b3344b4444c2d",
+            "0x0000000000000000000000007578a2d405e57e81b350094d45967900c487ba96"
+          ]
+        },
+        "l2Block": {
+          "number": 98,
+          "hash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+          "parentHash": "0x6ec85d714cb099f907ec61e7edbe442ba5a41d386a1fce1e7cd1083525487600",
+          "timestamp": 1796043197
+        },
+        "blobTransaction": "0x3a260cde3d8637c1163baaff56a4abd6944dbc9270e26a5ea65b4957cb5aec13",
+        "versionedHash": "0x01ace65f1ffa3e7b01c7513d05722ba466688fbbe519ece724ca81e317fa78a4",
+        "beaconSlot": 50
+      },
+      "online": {
+        "l2BlockByHash": true,
+        "outerTransactionByHash": true,
+        "outerReceiptBlockHash": true,
+        "userOperationLog": true,
+        "businessLogGlobalIndex": true,
+        "businessLogEmitter": true,
+        "businessLogTopics": true,
+        "blobTransaction": true,
+        "blobVersionedHash": true,
+        "beaconSidecarCommitment": true,
+        "l1FinalityCoversBlob": true,
+        "unrelatedBlob": {
+          "available": true,
+          "txHash": "0x7f81aba228c424a98a1eae674bdb4dd26b800a9123608d7e374aaea432a11481",
+          "versionedHash": "0x013a8550f2146a95b6f6a00ac0e5409fb5e57578446ac2073e7ca6b264c3ff53",
+          "failsBeaconCommitmentMatch": true
+        }
+      },
+      "membershipProcedure": "reproducible derivation: the independent deriving node starts from the same L1 data and must derive the exact L2 block hash; the candidate blob is the only blob batch transaction to the inbox between the submission and the safe-head L1 origin",
+      "packOnlyIdentifiers": true,
+      "unrelatedBlob": {
+        "available": true,
+        "txHash": "0x7f81aba228c424a98a1eae674bdb4dd26b800a9123608d7e374aaea432a11481",
+        "versionedHash": "0x013a8550f2146a95b6f6a00ac0e5409fb5e57578446ac2073e7ca6b264c3ff53",
+        "failsBeaconCommitmentMatch": true
+      },
+      "passed": true
+    },
+    "T3": {
+      "purpose": "Repeat the SDK request after losing its response, restart the worker between submission and receipt indexing, recover original identifiers, one economic effect and one credited fee, duplicate event delivery keeps balances unchanged.",
+      "dbFile": "evidence/s29/work/recovery.sqlite",
+      "duplicateRequest": {
+        "firstStatus": 202,
+        "duplicateStatus": 202,
+        "sameOrderId": true,
+        "sameIdempotentReplay": false
+      },
+      "beforeRestart": {
+        "orderEventCount": 0,
+        "totalEventCount": 5
+      },
+      "afterRestart": {
+        "businessState": "FILLED",
+        "eventCount": 2,
+        "totalEventCount": 7,
+        "journalCount": 1,
+        "outboxDone": 1,
+        "portfolio": {
+          "accountId": "investor-ada",
+          "displayName": "Ada (synthetic, verified)",
+          "persona": "verified",
+          "asOf": "2026-11-20T15:00:00Z",
+          "dataMode": "local-fixture",
+          "blockHash": null,
+          "balances": {
+            "dEUR": {
+              "availableBase": "799950000",
+              "reservedBase": "0"
+            },
+            "tWETH": {
+              "availableBase": "100000000000000000",
+              "reservedBase": "0"
+            },
+            "eFUND": {
+              "availableBase": "0",
+              "reservedBase": "0"
+            }
+          },
+          "markedValueBase": "999950000",
+          "marks": [
+            {
+              "assetId": "tWETH",
+              "priceBase": "2000000000",
+              "source": "dealer-fixture-quote",
+              "asOf": "2026-11-20T15:00:00Z",
+              "stale": false
+            },
+            {
+              "assetId": "eFUND",
+              "priceBase": "100000000",
+              "source": "indicative-fixture-nav",
+              "asOf": "2026-11-20T15:00:00Z",
+              "stale": false
+            }
+          ],
+          "excludedHoldings": [],
+          "pendingOrders": []
+        },
+        "duplicateAfterRestartStatus": 202,
+        "duplicateReturnedSameOrder": true,
+        "duplicateEventDeliveryBalanceUnchanged": true
+      },
+      "checks": {
+        "orderFilledOnce": true,
+        "duplicateReturnedOriginalOrder": true,
+        "oneEconomicEffect": true,
+        "duplicateEventDeliveryStable": true,
+        "projectionsRebuiltFromEventLog": true,
+        "outboxDrained": true
+      },
+      "portfolioAfterRestart": {
+        "accountId": "investor-ada",
+        "displayName": "Ada (synthetic, verified)",
+        "persona": "verified",
+        "asOf": "2026-11-20T15:00:00Z",
+        "dataMode": "local-fixture",
+        "blockHash": null,
+        "balances": {
+          "dEUR": {
+            "availableBase": "799950000",
+            "reservedBase": "0"
+          },
+          "tWETH": {
+            "availableBase": "100000000000000000",
+            "reservedBase": "0"
+          },
+          "eFUND": {
+            "availableBase": "0",
+            "reservedBase": "0"
+          }
+        },
+        "markedValueBase": "999950000",
+        "marks": [
+          {
+            "assetId": "tWETH",
+            "priceBase": "2000000000",
+            "source": "dealer-fixture-quote",
+            "asOf": "2026-11-20T15:00:00Z",
+            "stale": false
+          },
+          {
+            "assetId": "eFUND",
+            "priceBase": "100000000",
+            "source": "indicative-fixture-nav",
+            "asOf": "2026-11-20T15:00:00Z",
+            "stale": false
+          }
+        ],
+        "excludedHoldings": [],
+        "pendingOrders": []
+      },
+      "passed": true
+    },
+    "T4": {
+      "purpose": "Resolve logIndex by block-global index/emitter/topics; read balances at an exact canonical block hash; refuse orphaned observations; retain superseded evidence.",
+      "logIndex": {
+        "value": 6,
+        "resolvedOnline": true,
+        "emitter": "0x977ddB51e38EBBB17863B8Be834fea52A06a9E77",
+        "topics": [
+          "0x726f7c24b0372cc7b9823fea8a1c423936e33565bb27c7bc6ea404aa2adf78db",
+          "0x5f3ff90ea21d906b166be139e8bb9290b12db96e951251c30e5b3344b4444c2d",
+          "0x0000000000000000000000007578a2d405e57e81b350094d45967900c487ba96"
+        ]
+      },
+      "exactHashBalances": {
+        "blockHash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+        "readMethod": "EIP-1898 blockHash with a canonical hash re-check (number fallback only after the check)",
+        "values": {
+          "investor": {
+            "dEUR": "799950000",
+            "tWETH": "100000000000000000",
+            "eFUND": "0"
+          },
+          "dealer": {
+            "dEUR": "200000000",
+            "tWETH": "900000000000000000",
+            "eFUND": "0"
+          },
+          "fee": {
+            "dEUR": "50000",
+            "tWETH": "0",
+            "eFUND": "0"
+          },
+          "escrow": {
+            "dEUR": "0",
+            "tWETH": "0",
+            "eFUND": "0"
+          },
+          "issuer": {
+            "dEUR": "0",
+            "tWETH": "0",
+            "eFUND": "0"
+          }
+        },
+        "online": true
+      },
+      "orphanRefusal": {
+        "negativeTest": "orphaned-block-substituted",
+        "rejected": true
+      },
+      "supersededEvidenceRetained": {
+        "s20ReorgDrill": "evidence/s20/reconciliation-reorg.json",
+        "note": "the controlled S20 reorg drill remains the separate drill for superseded observations"
+      },
+      "passed": true
+    },
+    "T5": {
+      "purpose": "Meaningful negative tests: fee ±1 base unit, replaced operation hash, swapped blob, orphaned block; checksum rejection then recomputed-manifest semantic mismatch; record first failing field and non-zero exit.",
+      "cases": [
+        {
+          "id": "checksum-fee-plus-one-base-unit",
+          "description": "change the credited fee by one base unit without recomputing the manifest",
+          "expectedFirstField": "pack.sha256",
+          "checksumRejected": true,
+          "checksumFirstField": "pack.sha256",
+          "semanticFirstFailure": "verification.balancesAtBlockHash.balances.fee.dEUR",
+          "firstFailingField": "pack.sha256",
+          "exitCode": 1,
+          "rejected": true,
+          "copyDigest": "cc4f137c7d933baa2cfd114c8224d897dd431dcf1734d6206e845301e642ebd1"
+        },
+        {
+          "id": "semantic-fee-plus-one-base-unit",
+          "description": "change the credited fee by one base unit and recompute all local manifest hashes",
+          "expectedFirstField": "verification.balancesAtBlockHash.balances.fee.dEUR",
+          "checksumRejected": true,
+          "checksumFirstField": "pack.sha256",
+          "semanticFirstFailure": "verification.balancesAtBlockHash.balances.fee.dEUR",
+          "firstFailingField": "verification.balancesAtBlockHash.balances.fee.dEUR",
+          "exitCode": 1,
+          "rejected": true,
+          "online": {
+            "field": "verification.balancesAtBlockHash.balances.fee.dEUR",
+            "expectedOnchain": "0",
+            "tampered": "50001",
+            "rejected": true
+          },
+          "copyDigest": "e7ed5fb3aff2d12eaf39df36006c3e6f24c8b6b5a44c3bb6fb3cb99f75f6957a"
+        },
+        {
+          "id": "operation-hash-replaced",
+          "description": "replace the EntryPoint operation hash and recompute the manifest",
+          "expectedFirstField": "execution.operationHash ↔ execution.userOperationEvent.userOpHash",
+          "checksumRejected": true,
+          "checksumFirstField": "pack.sha256",
+          "semanticFirstFailure": "execution.operationHash ↔ execution.userOperationEvent.userOpHash",
+          "firstFailingField": "execution.operationHash ↔ execution.userOperationEvent.userOpHash",
+          "exitCode": 1,
+          "rejected": true,
+          "online": {
+            "field": "execution.operationHash",
+            "rejected": true,
+            "observedInReceipt": false
+          },
+          "copyDigest": "8e66e151c0366bc003225c85e28e7f7de6b327c7ab1161e91c51710a669293b1"
+        },
+        {
+          "id": "blob-reference-swapped",
+          "description": "swap the batch/blob reference for an unrelated blob and recompute the manifest",
+          "expectedFirstField": "rollup.beacon.versionedHash ↔ commitment",
+          "checksumRejected": true,
+          "checksumFirstField": "pack.sha256",
+          "semanticFirstFailure": "rollup.beacon.versionedHash ↔ commitment",
+          "firstFailingField": "rollup.beacon.versionedHash ↔ commitment",
+          "exitCode": 1,
+          "rejected": true,
+          "online": {
+            "field": "rollup.selectedBlob.versionedHashes",
+            "rejected": true,
+            "observedBlobHashes": [
+              "0x01ace65f1ffa3e7b01c7513d05722ba466688fbbe519ece724ca81e317fa78a4"
+            ]
+          },
+          "copyDigest": "f024a976c518cff7d155865ce140e9b44450579753dbd02f781cd59d41e3e8f7"
+        },
+        {
+          "id": "orphaned-block-substituted",
+          "description": "substitute an orphaned L2 block hash and recompute the manifest",
+          "expectedFirstField": "l2Block.hash ↔ verification.derivingVerifier.sequencerBlockHash",
+          "checksumRejected": true,
+          "checksumFirstField": "pack.sha256",
+          "semanticFirstFailure": "l2Block.hash ↔ verification.derivingVerifier.sequencerBlockHash",
+          "firstFailingField": "l2Block.hash ↔ verification.derivingVerifier.sequencerBlockHash",
+          "exitCode": 1,
+          "rejected": true,
+          "online": {
+            "field": "l2Block.hash",
+            "rejected": true,
+            "observedBlock": null
+          },
+          "copyDigest": "3d844a2b3c89b911c4609dfe5a9373dd4e890f518dd0ea7d13c7c4bbd311cd8e"
+        }
+      ],
+      "everyCaseRejected": true,
+      "passed": true
+    },
+    "T6": {
+      "purpose": "Archive the pack, fixture seed, tool versions, published commit, read-only replay path, chain configuration and offline/online verifier outputs; record fresh execution, offline replay and accelerated/imported results separately.",
+      "archive": {
+        "pack": {
+          "file": "evidence/s28/trace-pack.json",
+          "sha256": "3a658df1d0a3d794115a52b473acd109512e726d83b37aa653dd95948ec2e772",
+          "bytes": 29314,
+          "manifestDigest": "4f48a2a4e37ceecb5f083583e27f5b5b14c71f097f6fc5604c84af89770f3209"
+        },
+        "fixtureSeed": {
+          "accounts": "fixtures/accounts.json",
+          "calendar": "fixtures/calendar/LAB-UTC-1.json",
+          "source": "investor-ada, dealer-inventory, fee-recipient seeded by the API fixture and the onchain deployment"
+        },
+        "toolVersions": {
+          "node": "v22.23.3",
+          "pnpm": "9.15.4",
+          "gitCommit": "3814d61449f119a1a181187d49e674c1ee934fd0"
+        },
+        "publishedCommit": "3814d61449f119a1a181187d49e674c1ee934fd0",
+        "readOnlyReplayPath": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=trace",
+        "chainConfiguration": {
+          "l2ChainId": 16584,
+          "l1ChainId": 3151908,
+          "network": "NET-01 trace lane (minimal preset, blob DA)",
+          "configDigests": {
+            "rollupConfig": "c1a60275294376c9199284cb662e0f8de593db29cde54ed9da92cc06a09e0fc3",
+            "genesis": "8aadda66d032e560c9b354f2458f1479413ff0a251e6638d754f06b0e147866c",
+            "jwt": "9af751eab90e16380cfa3fe90eaa91ee043957e9f4992eecc212215ddc27fea9",
+            "l1Genesis": "41968bb45ffb6fb6db6c05ae42c01d8351885592378a7348f2e7db20f76505e9"
+          },
+          "images": {
+            "opReth": "ghcr.io/paradigmxyz/op-reth:v1.6.0",
+            "opNode": "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node:v1.13.4",
+            "batcher": "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-batcher:v1.14.0"
+          }
+        },
+        "offlineVerifierOutput": {
+          "command": "pnpm s28:verify",
+          "exitCode": 0,
+          "stdout": "> eurorollup-settlement-lab@1.2.1 s28:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s28-trace.ts\n\nTRACE-01 verified: SDK order order_20e96718-d575-469e-b0ff-05206158a52f → userOp 0x07ff22f441… → OrderSettled → L2 block 98 → blob 0x3a260cde3d… → beacon slot 50 → L1 finalized 55; independent deriving verifier and exact-hash balances match; manifest 4f48a2a4e37c…; API/SDK extension recorded.",
+          "stderr": ""
+        },
+        "onlineVerifierOutput": {
+          "captureCommit": "3814d61449f119a1a181187d49e674c1ee934fd0",
+          "onlineChecks": {
+            "l2BlockHashViaRpc": true,
+            "businessLogIndexFromReceipt": true,
+            "businessLogEmitterAndTopics": true,
+            "blobTransactionFromL1Rpc": true,
+            "beaconSidecarFromBeaconApi": true,
+            "versionedHashFromBeaconCommitment": true,
+            "l1FinalityCoversBlob": true
+          },
+          "s29Online": {
+            "l2BlockByHash": true,
+            "outerTransactionByHash": true,
+            "outerReceiptBlockHash": true,
+            "userOperationLog": true,
+            "businessLogGlobalIndex": true,
+            "businessLogEmitter": true,
+            "businessLogTopics": true,
+            "blobTransaction": true,
+            "blobVersionedHash": true,
+            "beaconSidecarCommitment": true,
+            "l1FinalityCoversBlob": true,
+            "unrelatedBlob": {
+              "available": true,
+              "txHash": "0x7f81aba228c424a98a1eae674bdb4dd26b800a9123608d7e374aaea432a11481",
+              "versionedHash": "0x013a8550f2146a95b6f6a00ac0e5409fb5e57578446ac2073e7ca6b264c3ff53",
+              "failsBeaconCommitmentMatch": true
+            }
+          }
+        },
+        "freshExecution": {
+          "source": "s29 capture on the running consensus lane",
+          "orderId": "order_20e96718-d575-469e-b0ff-05206158a52f",
+          "outerTxHash": "0x6291efb1522ff31a786b14dd09c98432b0933a86098a90ff1dccdddcb77d6a56"
+        },
+        "offlineReplay": {
+          "source": "the committed pack only",
+          "view": "?view=trace",
+          "verifier": "pnpm s28:verify"
+        },
+        "acceleratedOrImported": {
+          "accelerated": false,
+          "imported": false,
+          "note": "no accelerated or imported results are used in this acceptance"
+        }
+      },
+      "passed": true
+    }
+  },
+  "recovery": {
+    "projectionRebuild": {
+      "beforeRestart": {
+        "orderEventCount": 0,
+        "totalEventCount": 5
+      },
+      "afterRestart": {
+        "businessState": "FILLED",
+        "eventCount": 2,
+        "totalEventCount": 7,
+        "journalCount": 1,
+        "outboxDone": 1,
+        "portfolio": {
+          "accountId": "investor-ada",
+          "displayName": "Ada (synthetic, verified)",
+          "persona": "verified",
+          "asOf": "2026-11-20T15:00:00Z",
+          "dataMode": "local-fixture",
+          "blockHash": null,
+          "balances": {
+            "dEUR": {
+              "availableBase": "799950000",
+              "reservedBase": "0"
+            },
+            "tWETH": {
+              "availableBase": "100000000000000000",
+              "reservedBase": "0"
+            },
+            "eFUND": {
+              "availableBase": "0",
+              "reservedBase": "0"
+            }
+          },
+          "markedValueBase": "999950000",
+          "marks": [
+            {
+              "assetId": "tWETH",
+              "priceBase": "2000000000",
+              "source": "dealer-fixture-quote",
+              "asOf": "2026-11-20T15:00:00Z",
+              "stale": false
+            },
+            {
+              "assetId": "eFUND",
+              "priceBase": "100000000",
+              "source": "indicative-fixture-nav",
+              "asOf": "2026-11-20T15:00:00Z",
+              "stale": false
+            }
+          ],
+          "excludedHoldings": [],
+          "pendingOrders": []
+        },
+        "duplicateAfterRestartStatus": 202,
+        "duplicateReturnedSameOrder": true,
+        "duplicateEventDeliveryBalanceUnchanged": true
+      },
+      "corpus": "event_log is the source of truth; the engine and journal projection are rebuilt at app startup and the pending outbox task resumes"
+    },
+    "controlledReorgDrill": {
+      "file": "evidence/s20/reconciliation-reorg.json",
+      "separate": true,
+      "note": "S20 reorg recovery remains a separate controlled drill, not merged into the acceptance run"
+    },
+    "checks": {
+      "orderFilledOnce": true,
+      "duplicateReturnedOriginalOrder": true,
+      "oneEconomicEffect": true,
+      "duplicateEventDeliveryStable": true,
+      "projectionsRebuiltFromEventLog": true,
+      "outboxDrained": true
+    },
+    "passed": true
+  },
+  "costs": {
+    "observedTransaction": {
+      "outerTxHash": "0x6291efb1522ff31a786b14dd09c98432b0933a86098a90ff1dccdddcb77d6a56",
+      "l2Block": {
+        "number": 98,
+        "hash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+        "parentHash": "0x6ec85d714cb099f907ec61e7edbe442ba5a41d386a1fce1e7cd1083525487600",
+        "timestamp": 1796043197
+      },
+      "operationHash": "0x07ff22f44157bca2bca3e233be652b37ed9669f8129072d1a6f30dac689f6d7f"
+    },
+    "opFeeComponents": {
+      "l2ExecutionFeeWei": "177106751108756",
+      "l2GasUsed": "260236",
+      "l2EffectiveGasPriceWei": "680562071",
+      "userOperationActualGasCostWei": "559176600298030",
+      "userOperationActualGasUsed": "332930",
+      "l1DataFeeWei": null,
+      "blobFeeWei": null,
+      "unavailable": [
+        "l1DataFee (the lane receipt does not expose an L1 fee field on the L2 receipt)"
+      ]
+    },
+    "sponsorPayment": {
+      "sponsorAddress": "0x8F9905F93AcC5B0508f9Cb2cF277c286FbBbf65d",
+      "sponsorBalanceDeltaWei": "0",
+      "paymasterDepositDeltaWei": "-559176600298030"
+    },
+    "beneficiaryDelta": {
+      "beneficiaryAddress": "0x657eFD47Df6287dAa209a090ecB19Dd145c1D353",
+      "beneficiaryPaymentWei": "559176600298030"
+    },
+    "checksDependingOnUnavailable": [
+      "l1DataFee-dependent per-order L1 cost attribution is not claimed; L2 execution fee, sponsor charge and beneficiary payment are observed on the transaction"
+    ],
+    "explicitUnavailable": [
+      "l1DataFee (the lane receipt does not expose an L1 fee field on the L2 receipt)"
+    ]
+  },
+  "summary": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true,
+    "T6": true,
+    "recovery": true,
+    "total": 7,
+    "passedCount": 7
+  },
+  "passed": true,
+  "firstFailure": null
+}

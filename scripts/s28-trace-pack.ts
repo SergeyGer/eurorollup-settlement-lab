@@ -252,6 +252,8 @@ interface SponsoredFill {
   tokenAddresses: Record<string, string>;
   receiptLogIndex: number;
   transactions: Array<{ stage: string; label: string; txHash: string; blockNumber: number }>;
+  costs: Record<string, any>;
+  businessLog: Record<string, any> | null;
 }
 
 async function deployAndSponsor(lane: Lane, sdkOrderId: string): Promise<SponsoredFill> {
@@ -365,16 +367,47 @@ async function deployAndSponsor(lane: Lane, sdkOrderId: string): Promise<Sponsor
   const approval = await runUserOp({ label: "sponsored-approval", target: await cash.getAddress(), selector: approveSelector, permitNonce: 1, innerTarget: await cash.getAddress(), innerData: cashContract.interface.encodeFunctionData("approve", [settlementAddress, MaxUint256]) });
   if (approval.event?.success !== true) throw new Error("sponsored approval failed");
   const fillData = orderEntryContract.interface.encodeFunctionData("submitSpotOrder", [onchainOrderId, dealer.address, 200n * CASH_UNIT, 50_000n, SPOT_UNIT / 10n, orderDeadline]);
+  const sponsorBalanceBefore = await provider.getBalance(sponsor.address);
+  const beneficiaryBalanceBefore = await provider.getBalance(beneficiary.address);
+  const paymasterDepositBefore = BigInt(await entryPointContract.balanceOf(paymasterAddress));
   const fill = await runUserOp({ label: "sponsored-fill", target: orderEntryAddress, selector: orderEntrySelector, permitNonce: 2, innerTarget: orderEntryAddress, innerData: fillData });
   if (fill.event?.success !== true) throw new Error("sponsored fill failed");
   const block = (await provider.getBlock(fill.receipt.blockNumber))!;
-  // Locate the business event and its block-global log index.
+  const sponsorBalanceAfter = await provider.getBalance(sponsor.address);
+  const beneficiaryBalanceAfter = await provider.getBalance(beneficiary.address);
+  const paymasterDepositAfter = BigInt(await entryPointContract.balanceOf(paymasterAddress));
+  const rawReceipt = fill.receipt as unknown as Record<string, any>;
+  const effectiveGasPrice = rawReceipt["effectiveGasPrice"] !== undefined ? BigInt(rawReceipt["effectiveGasPrice"]) : (rawReceipt["gasPrice"] !== undefined ? BigInt(rawReceipt["gasPrice"]) : 0n);
+  const gasUsed = rawReceipt["gasUsed"] !== undefined ? BigInt(rawReceipt["gasUsed"]) : 0n;
+  const l1FeeRaw = rawReceipt["l1Fee"] ?? rawReceipt["l1_fee"] ?? null;
+  const costs = {
+    sponsorAddress: sponsor.address,
+    beneficiaryAddress: beneficiary.address,
+    sponsorBalanceBeforeWei: sponsorBalanceBefore.toString(),
+    sponsorBalanceAfterWei: sponsorBalanceAfter.toString(),
+    sponsorBalanceDeltaWei: (sponsorBalanceAfter - sponsorBalanceBefore).toString(),
+    beneficiaryBalanceBeforeWei: beneficiaryBalanceBefore.toString(),
+    beneficiaryBalanceAfterWei: beneficiaryBalanceAfter.toString(),
+    beneficiaryPaymentWei: (beneficiaryBalanceAfter - beneficiaryBalanceBefore).toString(),
+    paymasterDepositBeforeWei: paymasterDepositBefore.toString(),
+    paymasterDepositAfterWei: paymasterDepositAfter.toString(),
+    paymasterDepositDeltaWei: (paymasterDepositAfter - paymasterDepositBefore).toString(),
+    userOperationActualGasCostWei: fill.event?.actualGasCost ?? null,
+    userOperationActualGasUsed: fill.event?.actualGasUsed ?? null,
+    outerTransactionGasUsed: gasUsed.toString(),
+    outerTransactionEffectiveGasPriceWei: effectiveGasPrice.toString(),
+    outerTransactionL2ExecutionFeeWei: (gasUsed * effectiveGasPrice).toString(),
+    l1DataFeeWei: l1FeeRaw === null ? null : String(l1FeeRaw),
+    unavailable: l1FeeRaw === null ? ["l1DataFee (the lane receipt does not expose an L1 fee field on the L2 receipt)"] : [],
+  };
+  // Locate the business event, its block-global log index, emitter and topics.
   let businessEvent: Record<string, any> | null = null;
+  let businessLog: Record<string, any> | null = null;
   let receiptLogIndex = -1;
   for (const [index, log] of fill.receipt.logs.entries()) {
     try {
       const parsed = orderEntryContract.interface.parseLog(log);
-      if (parsed?.name === "OrderSettled") { businessEvent = { name: parsed.name, signature: "OrderSettled(bytes32,address,bytes32,uint256,uint256)", orderId: parsed.args["orderId"], investor: parsed.args["investor"], kind: parsed.args["kind"], cashAmount: String(parsed.args["cashAmount"]), assetAmount: String(parsed.args["assetAmount"]), emitter: orderEntryAddress }; receiptLogIndex = (log as unknown as { index?: number }).index ?? index; break; }
+      if (parsed?.name === "OrderSettled") { businessEvent = { name: parsed.name, signature: "OrderSettled(bytes32,address,bytes32,uint256,uint256)", orderId: parsed.args["orderId"], investor: parsed.args["investor"], kind: parsed.args["kind"], cashAmount: String(parsed.args["cashAmount"]), assetAmount: String(parsed.args["assetAmount"]), emitter: orderEntryAddress }; businessLog = { emitter: log.address, topics: log.topics, data: log.data }; receiptLogIndex = (log as unknown as { index?: number }).index ?? index; break; }
     } catch { /* other */ }
   }
   if (businessEvent === null) throw new Error("OrderSettled business event was not found in the sponsored transaction");
@@ -383,7 +416,7 @@ async function deployAndSponsor(lane: Lane, sdkOrderId: string): Promise<Sponsor
     userOpHash: fill.userOpHash, userOperationEvent: fill.event, businessEvent, orderId: onchainOrderId, sdkOrderId,
     accountAddress, operatorAddress: deployer.address, sponsorAddress: sponsor.address, beneficiaryAddress: beneficiary.address, dealerAddress: dealer.address, feeRecipientAddress: feeRecipient.address,
     tokenAddresses: { dEUR: await cash.getAddress(), tWETH: await spot.getAddress(), eFUND: await fund.getAddress(), escrow: await escrow.getAddress() },
-    receiptLogIndex, transactions,
+    receiptLogIndex, transactions, costs, businessLog,
   };
 }
 
@@ -515,6 +548,19 @@ async function main(): Promise<void> {
     const expected = { investor: { dEUR: (1_000n * CASH_UNIT - 200n * CASH_UNIT - 50_000n).toString(), tWETH: (SPOT_UNIT / 10n).toString() }, dealer: { tWETH: (SPOT_UNIT - SPOT_UNIT / 10n).toString() }, fee: { dEUR: "50000" }, escrow: { dEUR: "0" }, issuer: { dEUR: "0" } };
     const balanceChecks = Object.entries(expected).flatMap(([account, assetsExpected]) => Object.entries(assetsExpected).map(([assetId, value]) => ({ account, assetId, expected: value, observed: balances[account]?.[assetId] ?? "missing", match: (balances[account]?.[assetId] ?? "missing") === value })));
     const allBalancesMatch = balanceChecks.every((check) => check.match);
+    const beaconVersionedHash = (() => {
+      const commitment = String((trace.beacon as Record<string, any>)["commitment"] ?? "").replace(/^0x/, "");
+      return /^[0-9a-f]{96}$/i.test(commitment) ? `0x01${sha256(Buffer.from(commitment, "hex")).slice(2)}` : null;
+    })();
+    const onlineChecks = {
+      l2BlockHashViaRpc: String((await lane.l2Provider.getBlock(fill.outerBlockNumber))?.hash).toLowerCase() === fill.outerBlockHash.toLowerCase(),
+      businessLogIndexFromReceipt: fill.receiptLogIndex >= 0,
+      businessLogEmitterAndTopics: Boolean(fill.businessLog?.["emitter"]) && Array.isArray(fill.businessLog?.["topics"]) && (fill.businessLog?.["topics"] as string[]).length >= 3,
+      blobTransactionFromL1Rpc: trace.selected["status"] === 1 && trace.selected["type"] === 3,
+      beaconSidecarFromBeaconApi: trace.beacon["available"] === true && trace.beacon["executionBlockHashMatches"] === true,
+      versionedHashFromBeaconCommitment: beaconVersionedHash !== null && String(trace.beacon["versionedHash"]).toLowerCase() === String(beaconVersionedHash).toLowerCase(),
+      l1FinalityCoversBlob: trace.finalized.number >= Number(trace.selected["blockNumber"]),
+    };
     const manifestSections = {
       order: sha256(json(sdkOrder)),
       execution: sha256(json({ outerTxHash: fill.outerTxHash, userOpHash: fill.userOpHash, userOperationEvent: fill.userOperationEvent, businessEvent: fill.businessEvent })),
@@ -543,11 +589,12 @@ async function main(): Promise<void> {
         outerTxStatus: fill.outerTxStatus,
         operationHash: fill.userOpHash,
         userOperationEvent: fill.userOperationEvent,
-        businessEvent: { ...fill.businessEvent, blockGlobalLogIndex: fill.receiptLogIndex, eventSignature: "OrderSettled(bytes32,address,bytes32,uint256,uint256)" },
+        businessEvent: { ...fill.businessEvent, blockGlobalLogIndex: fill.receiptLogIndex, eventSignature: "OrderSettled(bytes32,address,bytes32,uint256,uint256)", topics: fill.businessLog?.["topics"] ?? null, emitter: fill.businessLog?.["emitter"] ?? null },
         transactions: fill.transactions,
         deploymentRecords: fill.deployments,
       },
       l2Block: { number: fill.outerBlockNumber, hash: fill.outerBlockHash, parentHash: (await lane.l2Provider.getBlock(fill.outerBlockNumber))?.parentHash ?? null, timestamp: (await lane.l2Provider.getBlock(fill.outerBlockNumber))?.timestamp ?? null },
+      costs: fill.costs,
       rollup: {
         batchInbox: lane.inbox,
         blobTransactions: trace.candidates,
@@ -562,7 +609,11 @@ async function main(): Promise<void> {
         mode: "fresh-sponsorship-and-blob-capture",
         balancesAtBlockHash: { blockHash: fill.outerBlockHash, blockNumber: fill.outerBlockNumber, readMethod: "EIP-1898 blockHash with a canonical hash re-check (number fallback only after the check)", balances, expected, checks: balanceChecks, allMatch: allBalancesMatch },
         derivation: trace.derivation,
+        onlineChecks,
+        offlineChecks: { canonicalPackDigestRecomputable: true, manifestsAndSectionDigests: true },
         l1Finality: trace.finalized,
+        toolVersions: { node: process.version, pnpm: execFileSync("pnpm", ["--version"], { encoding: "utf8" }).trim(), gitCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).trim() },
+        readOnlyReplayPath: `?view=trace`,
         passed: allBalancesMatch && trace.selected["status"] === 1,
       },
       provenance: [

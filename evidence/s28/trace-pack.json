@@ -3,20 +3,20 @@
   "reportId": "TRACE-01-sponsored-order",
   "packId": "S28",
   "generatedBy": "pnpm s28:trace",
-  "generatedAt": "2026-11-30T12:39:42.899Z",
-  "commit": "e5446fd3d0cbc15a32f0c65a1e6cbf66ccc1923d",
+  "generatedAt": "2026-11-30T12:55:30.999Z",
+  "commit": "3814d61449f119a1a181187d49e674c1ee934fd0",
   "complete": true,
-  "runId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
+  "runId": "order_20e96718-d575-469e-b0ff-05206158a52f",
   "chain": {
     "l2ChainId": 16584,
     "l1ChainId": 3151908,
     "network": "NET-01 trace lane (minimal preset, blob DA)"
   },
   "order": {
-    "sdkOrderId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
+    "sdkOrderId": "order_20e96718-d575-469e-b0ff-05206158a52f",
     "apiVersion": "1.0.0",
     "quote": {
-      "quoteId": "quote_ceafbc06-cb3d-43c6-bc77-7beb8730d324",
+      "quoteId": "quote_89055861-42d7-46d8-8a68-24e5952e7c74",
       "kind": "SPOT",
       "accountId": "investor-ada",
       "assetId": "tWETH",
@@ -29,8 +29,8 @@
       "priceAsOf": "2026-11-20T15:00:00Z"
     },
     "order": {
-      "orderId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
-      "quoteId": "quote_ceafbc06-cb3d-43c6-bc77-7beb8730d324",
+      "orderId": "order_20e96718-d575-469e-b0ff-05206158a52f",
+      "quoteId": "quote_89055861-42d7-46d8-8a68-24e5952e7c74",
       "accountId": "investor-ada",
       "kind": "SPOT_BUY",
       "assetId": "tWETH",
@@ -40,13 +40,13 @@
       "chainState": "NOT_SUBMITTED",
       "reasonCode": null,
       "policyEpoch": "67e5a54fa452fb205883ed4222eb9a2cde1b5d2491de1f1e37c1f35323828b2c",
-      "traceId": "trace_ce5b0e09-167c-454e-915f-a62f7c7b6236",
+      "traceId": "trace_61ff9d05-d539-41f2-880e-a449199df9ef",
       "createdAt": "2026-11-20T15:00:00Z",
       "updatedAt": "2026-11-20T15:00:00Z",
       "dealingTerms": null,
       "receipt": {
         "schemaVersion": "1.0",
-        "orderId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
+        "orderId": "order_20e96718-d575-469e-b0ff-05206158a52f",
         "businessState": "FILLED",
         "assetId": "tWETH",
         "unitsBase": "100000000000000000",
@@ -59,7 +59,7 @@
       },
       "moneyMovements": [
         {
-          "entryId": "EV-order_c64b57dc-2150-4c63-9364-7814163bd20d-FILL-JE",
+          "entryId": "EV-order_20e96718-d575-469e-b0ff-05206158a52f-FILL-JE",
           "occurredAt": "2026-11-20T15:00:00Z",
           "description": "Bought 0.100000 tWETH for 200.00 dEUR plus 0.05 dEUR fixed charge",
           "postings": [
@@ -106,7 +106,7 @@
     },
     "sdkReceipt": {
       "schemaVersion": "1.0",
-      "orderId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
+      "orderId": "order_20e96718-d575-469e-b0ff-05206158a52f",
       "businessState": "FILLED",
       "assetId": "tWETH",
       "unitsBase": "100000000000000000",
@@ -120,207 +120,247 @@
     "idempotencyKeyRecorded": true,
     "onchainOrderIdMapping": {
       "rule": "keccak256('s28-trace:' + sdkOrderId)",
-      "onchainOrderId": "0xc2d8ef2c5964d6ebbdbd89187df169257b2d23b259411d86a3dc6130d0583385"
+      "onchainOrderId": "0x5f3ff90ea21d906b166be139e8bb9290b12db96e951251c30e5b3344b4444c2d"
     }
   },
   "execution": {
-    "entryPoint": "0x24EFC834BCdd4fF92a8b63f8972FE7fC3D476185",
-    "account": "0xbbb420FeB4ed91cc1c67f179743e1367C477108F",
-    "paymaster": "0x78894462fe8614E31042458c31B154f169D1919A",
-    "orderEntry": "0x219f09B472d45683ba478bc74C32227245Cc2C6d",
-    "settlement": "0x4B8Be9AF92C7C2c12aEE5e6b88483FAABAb47C05",
-    "outerTxHash": "0x55f9c4a43b47c770d1edf56c36d1a4df9dbdbd004513aec86a6dbb27635936d6",
+    "entryPoint": "0xE10363bd38751B1A70c58C5daca24a5F7753F89A",
+    "account": "0x7578a2D405E57E81b350094D45967900C487Ba96",
+    "paymaster": "0x2BD3194138213a8cb1b3c984a9F33d7942e55dc6",
+    "orderEntry": "0x977ddB51e38EBBB17863B8Be834fea52A06a9E77",
+    "settlement": "0x970A7D7e509e4f94fF9B210900f0Aa3215465c4a",
+    "outerTxHash": "0x6291efb1522ff31a786b14dd09c98432b0933a86098a90ff1dccdddcb77d6a56",
     "outerTxStatus": 1,
-    "operationHash": "0x6aaa5c74a806d35cd789b7552e37a9c6992a0e7e812a08cb7917988ebbb271d8",
+    "operationHash": "0x07ff22f44157bca2bca3e233be652b37ed9669f8129072d1a6f30dac689f6d7f",
     "userOperationEvent": {
       "success": true,
-      "actualGasCost": "343837292187740",
+      "actualGasCost": "559176600298030",
       "actualGasUsed": "332930",
-      "userOpHash": "0x6aaa5c74a806d35cd789b7552e37a9c6992a0e7e812a08cb7917988ebbb271d8"
+      "userOpHash": "0x07ff22f44157bca2bca3e233be652b37ed9669f8129072d1a6f30dac689f6d7f"
     },
     "businessEvent": {
       "name": "OrderSettled",
       "signature": "OrderSettled(bytes32,address,bytes32,uint256,uint256)",
-      "orderId": "0xc2d8ef2c5964d6ebbdbd89187df169257b2d23b259411d86a3dc6130d0583385",
-      "investor": "0xbbb420FeB4ed91cc1c67f179743e1367C477108F",
+      "orderId": "0x5f3ff90ea21d906b166be139e8bb9290b12db96e951251c30e5b3344b4444c2d",
+      "investor": "0x7578a2D405E57E81b350094D45967900C487Ba96",
       "kind": "0x53504f545f425559000000000000000000000000000000000000000000000000",
       "cashAmount": "200000000",
       "assetAmount": "100000000000000000",
-      "emitter": "0x219f09B472d45683ba478bc74C32227245Cc2C6d",
+      "emitter": "0x977ddB51e38EBBB17863B8Be834fea52A06a9E77",
       "blockGlobalLogIndex": 6,
-      "eventSignature": "OrderSettled(bytes32,address,bytes32,uint256,uint256)"
+      "eventSignature": "OrderSettled(bytes32,address,bytes32,uint256,uint256)",
+      "topics": [
+        "0x726f7c24b0372cc7b9823fea8a1c423936e33565bb27c7bc6ea404aa2adf78db",
+        "0x5f3ff90ea21d906b166be139e8bb9290b12db96e951251c30e5b3344b4444c2d",
+        "0x0000000000000000000000007578a2d405e57e81b350094d45967900c487ba96"
+      ]
     },
     "transactions": [
       {
         "stage": "wiring",
         "label": "escrow.setOperator(settlement)",
-        "txHash": "0x13005e84d208edc043072f3b993f870f3eb9e1eae2f4c23fe4a3e176991b737a",
-        "blockNumber": 849
+        "txHash": "0x854af9343a82ef3da9cec0a82ef290cd772cae1a736dfec2322358e234b3bcc5",
+        "blockNumber": 81
       },
       {
         "stage": "wiring",
         "label": "settlement.setOperator(order-entry)",
-        "txHash": "0x37b8f22ffbcdcce7ff95ce3a2f435013a7859098d6474e5bdfba795882d8eec2",
-        "blockNumber": 851
+        "txHash": "0x62f99b055d9717795bb22f8e03c7e0829b2e2b5e4b25368dedabf64e705b3992",
+        "blockNumber": 83
       },
       {
         "stage": "account",
         "label": "factory.createAccount(owner, salt)",
-        "txHash": "0xb1dea40343a8cc8a5e34f5af87e11276d8f48c1f11dabc0bbc61b1f5f840c444",
-        "blockNumber": 853
+        "txHash": "0xab56cfb0edc3d4a6ac77f7680ea6e59f58e7165ea9a8aae815b759f98a645100",
+        "blockNumber": 85
       },
       {
         "stage": "account",
         "label": "cash.mint(account, 1000 dEUR)",
-        "txHash": "0x41932caebe6e26a165052a67d9fab7f459a4b151a929fdf98ec3311404709550",
-        "blockNumber": 855
+        "txHash": "0x4f445a597a9ebaca9ff91f2e75031f9856b5183380ffa8b1c3b8cdd57d5c5324",
+        "blockNumber": 87
       },
       {
         "stage": "account",
         "label": "spot.mint(dealer, 1 tWETH)",
-        "txHash": "0xcfb1f724ad61cb7c72686f914f0f205369e27265377b058767f777599598ddf2",
-        "blockNumber": 857
+        "txHash": "0xfd662624b7c4fe7ce41e2a461cd2deab90a20886cc6b72a65a7eac779232e856",
+        "blockNumber": 89
       },
       {
         "stage": "account",
         "label": "dealer approves settlement",
-        "txHash": "0x1b0ef6e1e6b173decc5232da9f5ac58f325def56bcfe21d31f1d9fdf48500814",
-        "blockNumber": 859
+        "txHash": "0xbba317f8a22ab9fa067a1c8ff1e954fc7f748a076437119728ff36601811a7c2",
+        "blockNumber": 91
       },
       {
         "stage": "sponsor",
         "label": "paymaster.deposit(0.1 ETH)",
-        "txHash": "0xdce80e09470978359299a2488635612bc60d827cadad2be4a8464dd3565c22fc",
-        "blockNumber": 861
+        "txHash": "0xd06d34a81d4f41a46e42f739db9f09f9937be00bd8430f258b1a2b026ac90cf5",
+        "blockNumber": 93
       }
     ],
     "deploymentRecords": [
       {
         "label": "entryPoint",
         "contract": "EntryPoint",
-        "address": "0x24EFC834BCdd4fF92a8b63f8972FE7fC3D476185",
-        "txHash": "0x9dc0abe7b0f7f1cff410e03d3407872e949bd62761e2841cd73a9043529e0700",
-        "blockNumber": 830,
-        "codeHash": "0xffa241ed00f0afc8fd217d85082784d2282f677d5eca8c37bb8649b6ac4e5ab6",
+        "address": "0xE10363bd38751B1A70c58C5daca24a5F7753F89A",
+        "txHash": "0xee5302cc49a4591a2de1e07f0ef7b68595fca58a4747128579f692196461a8a8",
+        "blockNumber": 62,
+        "codeHash": "0x0cf064717dd3ad3f38159e2574a73f8f2a52ca633ff776a1710f630517c8f7b9",
         "abiDigest": "a7e694a43a63c3b250acac56e347dbe83b74cc60a82cef79db11a570d5558ba7"
       },
       {
         "label": "simpleAccountFactory",
         "contract": "SimpleAccountFactory",
-        "address": "0x853E4718372525B266559fCE1428FA0790B6c86c",
-        "txHash": "0x0111a8edc47a19ecebc20362e89440e2f25e4c1021d914398a0675d1eaa85582",
-        "blockNumber": 832,
-        "codeHash": "0x7acb5b7a594f6f2e4c72220e4478647c8573ff1625e5ccc48596afd3cc4d906f",
+        "address": "0xBC4593a8f254d696900fCb6137afC88e1CB80692",
+        "txHash": "0x256694f91fcef4423dc67d7325b2b4542381d0c8c5cd9a72c4d3a1ef93d272d0",
+        "blockNumber": 64,
+        "codeHash": "0xf867f99c0353d3cb2075a0f84040495a4229f8fdc264338858b51fa74e275dc5",
         "abiDigest": "cf1e9b4272262d4c46769efab218ff764683d3c05452d5e695a6240cf46e67b8"
       },
       {
         "label": "paymaster",
         "contract": "ScopedSponsorshipPaymaster",
-        "address": "0x78894462fe8614E31042458c31B154f169D1919A",
-        "txHash": "0x63f77237c595e272b607c356a1c4836a686634de79ee610507631fd4eecfecc6",
-        "blockNumber": 834,
-        "codeHash": "0x9c2da252bfc91de58c41539272488f933293afb43d792dbcd018b0a04615e575",
+        "address": "0x2BD3194138213a8cb1b3c984a9F33d7942e55dc6",
+        "txHash": "0xb76affef0b8106af26c1b8cfe6e7818eeaa0d652cfd2714ef7230d647b4de11e",
+        "blockNumber": 67,
+        "codeHash": "0xaf64a8613f5698e936af05f54b327b9a4a2f148465119b08c64c942b485a26a0",
         "abiDigest": "e820c1e2ea5914c3a7e93fa5943a0be6771b38f0d00c8db1a48471a4e101386a"
       },
       {
         "label": "cash",
         "contract": "Token",
-        "address": "0x228F065B2C232850b5Ec3be023A9015132ADDC6f",
-        "txHash": "0x21824c055d435be6b540d29dc7c56b9fb2c163bd554c5593d56c39c87e3917c1",
-        "blockNumber": 836,
+        "address": "0xCa313aE497E0C0ff5083C023461282974e10877B",
+        "txHash": "0x08f3985eaec4dff4c5a49270023227c40dffaf848c5f4451427e1aa3e36baa1c",
+        "blockNumber": 69,
         "codeHash": "0x4b04ead4907e36b41d9e0abf073e0e8fa7e4dd8a06012d0be8b0802870ab71d9",
         "abiDigest": "80b7b6333354d36d9413111b00e8ccf8d22f0abb86b56904454f2af10e39d9c2"
       },
       {
         "label": "spot",
         "contract": "Token",
-        "address": "0x7db4cb936a0243305014738d583bc62b3D17f5e0",
-        "txHash": "0xf0654fee15b930946a9768e752cc930d9339b622f2bbd015778a962ed0d653f8",
-        "blockNumber": 838,
+        "address": "0x4944Fc2e7C1b391B1f3c5A829cb3F55f333650B5",
+        "txHash": "0xa724eb016f64ce4ce73f70c99f0ddfa0b599fd87c3ebb4d8a7073225c22b5aab",
+        "blockNumber": 71,
         "codeHash": "0x9acfe3633bc0bd28cb940cdb44d5f51c6ba400ad5e8b4ca9497ee31e10e89225",
         "abiDigest": "80b7b6333354d36d9413111b00e8ccf8d22f0abb86b56904454f2af10e39d9c2"
       },
       {
         "label": "fund",
         "contract": "RestrictedShare",
-        "address": "0x1D5e3A3E9269422929a755342aB718c48B32470e",
-        "txHash": "0x3bf9171c2fb2043bfbd597bc09ad24245fa1a96674c75ab1425aca3fb8da5d71",
-        "blockNumber": 840,
+        "address": "0x38D72861887fAcfaA7F5e4C2c4cdA01F1DC01331",
+        "txHash": "0x9732f39d0230b4efb290d7c32cca1cd9fda037716f4cd05db7b939dcb9468a18",
+        "blockNumber": 73,
         "codeHash": "0x7a6034775a6735b693010c70c0a7ef13a50a8a154e7499c8c4953be231f88adb",
         "abiDigest": "0da526fc00d08c14543b6ccfbaef9ab634f288b6452fefa45abee08d4665c94b"
       },
       {
         "label": "escrow",
         "contract": "Escrow",
-        "address": "0x391DC602c51994c215Ead0b0B2957698D84ff505",
-        "txHash": "0x626a8a55f27cfcb122ce75c12b93b7448e885a5e1b7754017466f5683bad354d",
-        "blockNumber": 842,
-        "codeHash": "0x2464c3cf03ab236a925d5dd6eeab781bd73fc6ae02861a0da5bc3f6477c2eb1b",
+        "address": "0xe02Ebb06F0FA803Aa725A74c1582c52fF3A30F65",
+        "txHash": "0x486e28a26673d47de81b03f11d5d3df9546a39d9ddf0eb3d114a78f68e0aa587",
+        "blockNumber": 75,
+        "codeHash": "0xe18f7f4e61eab732b78533f965f5880421bd1ed1a9537edc0ea14ee48566c17f",
         "abiDigest": "802ed58ffa4d8cbf3651afca8d713edccd334c1a7728405da4e2d505a57d61d4"
       },
       {
         "label": "settlement",
         "contract": "DvPSettlement",
-        "address": "0x4B8Be9AF92C7C2c12aEE5e6b88483FAABAb47C05",
-        "txHash": "0x6e96a7443d9fac65797c704275d61f43cd1003eb8ae37d73955a6e5d3c731341",
-        "blockNumber": 844,
-        "codeHash": "0x3734433a5958cf66d5ea7256c415aadc9d6bff2b23166355ee5dda4992ed5b68",
+        "address": "0x970A7D7e509e4f94fF9B210900f0Aa3215465c4a",
+        "txHash": "0x8110abc186c246be6824f63be91c12118d489309375de84512b08f5e951509ac",
+        "blockNumber": 77,
+        "codeHash": "0xc3263be56372a6625ce69e99fb7768243400781157dc43d3e19f80d2812c9fb1",
         "abiDigest": "1edf642b6a0ac813337500ab4d96a245f5acc130d811dcec8e151d1ebaefcacd"
       },
       {
         "label": "orderEntry",
         "contract": "RetailOrderEntry",
-        "address": "0x219f09B472d45683ba478bc74C32227245Cc2C6d",
-        "txHash": "0xafe933386514e75dd661d8b2f2785d42950d214f2d31e9a50c7c42835d310f8b",
-        "blockNumber": 846,
-        "codeHash": "0x5bfa3911106873537047dfe7fa54ec6475b297e75ae01bda90bcb69235210a01",
+        "address": "0x977ddB51e38EBBB17863B8Be834fea52A06a9E77",
+        "txHash": "0x8ab6649778a5cefbd8f43897fdeaa9062f782e3a19db34daabf40788066e30b6",
+        "blockNumber": 79,
+        "codeHash": "0x04bc1ce6278ee58f7b93f920dd6858de80fc7d35c1d2cfbed706b64dc96e5e5d",
         "abiDigest": "99f0c4d540bfc28b8c769d4158c9423a9b855f671200fe3658e4dab5440ced46"
       }
     ]
   },
   "l2Block": {
-    "number": 865,
-    "hash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
-    "parentHash": "0xb896d68e6db9580e7f018a2f3f01ee072739c407c492d4196feab430aceaa430",
-    "timestamp": 1796042240
+    "number": 98,
+    "hash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+    "parentHash": "0x6ec85d714cb099f907ec61e7edbe442ba5a41d386a1fce1e7cd1083525487600",
+    "timestamp": 1796043197
+  },
+  "costs": {
+    "sponsorAddress": "0x8F9905F93AcC5B0508f9Cb2cF277c286FbBbf65d",
+    "beneficiaryAddress": "0x657eFD47Df6287dAa209a090ecB19Dd145c1D353",
+    "sponsorBalanceBeforeWei": "1899960831863528706",
+    "sponsorBalanceAfterWei": "1899960831863528706",
+    "sponsorBalanceDeltaWei": "0",
+    "beneficiaryBalanceBeforeWei": "2000426010738757632",
+    "beneficiaryBalanceAfterWei": "2000985187339055662",
+    "beneficiaryPaymentWei": "559176600298030",
+    "paymasterDepositBeforeWei": "99573989261242368",
+    "paymasterDepositAfterWei": "99014812660944338",
+    "paymasterDepositDeltaWei": "-559176600298030",
+    "userOperationActualGasCostWei": "559176600298030",
+    "userOperationActualGasUsed": "332930",
+    "outerTransactionGasUsed": "260236",
+    "outerTransactionEffectiveGasPriceWei": "680562071",
+    "outerTransactionL2ExecutionFeeWei": "177106751108756",
+    "l1DataFeeWei": null,
+    "unavailable": [
+      "l1DataFee (the lane receipt does not expose an L1 fee field on the L2 receipt)"
+    ]
   },
   "rollup": {
     "batchInbox": "0x0098faa3fd68e74587cfad4029165ae7a85a73b5",
     "blobTransactions": [
       {
-        "txHash": "0xc6b2b6a3a50b8d4705e54762df23a85e8ef4557d1ed4fcb9121cadefa3075e08",
-        "blockNumber": 304,
-        "blockHash": "0x023350e749195250970512b9c87cb5cdc9c4f5787c7742191715e4761f7f9381",
-        "blockTimestamp": 1796042244,
+        "txHash": "0x3a260cde3d8637c1163baaff56a4abd6944dbc9270e26a5ea65b4957cb5aec13",
+        "blockNumber": 49,
+        "blockHash": "0x07917bfa7e81e467b1376e4e30e89a9250cee1ba195bb795965f8dadbe15745c",
+        "blockTimestamp": 1796043199,
         "type": 3,
         "versionedHashes": [
-          "0x012b85970896bf44f1dcfbcda646f0f5df30877858b1ad97a87879f44628de10"
+          "0x01ace65f1ffa3e7b01c7513d05722ba466688fbbe519ece724ca81e317fa78a4"
         ],
         "blobGasUsed": "0x20000",
         "blobGasPrice": "0x1",
         "status": 1
       },
       {
-        "txHash": "0xba287f6d8a4591ae2514ae71557b26c7433926b105f424ad902e5adebb58292e",
-        "blockNumber": 306,
-        "blockHash": "0x70e4d96a06ec4773b72c1e468dff6c941cc349a1cf265d828aaec437e5a94c62",
-        "blockTimestamp": 1796042256,
+        "txHash": "0x7f81aba228c424a98a1eae674bdb4dd26b800a9123608d7e374aaea432a11481",
+        "blockNumber": 51,
+        "blockHash": "0x27ac4c35232513e4781d839f92db6892f2caf898a10c64264fa661ad988dc38f",
+        "blockTimestamp": 1796043211,
         "type": 3,
         "versionedHashes": [
-          "0x01761615ba4c5e6d856396c8c8882c7fe2352ac48b9103f795b5f9ef1b5747d7"
+          "0x013a8550f2146a95b6f6a00ac0e5409fb5e57578446ac2073e7ca6b264c3ff53"
         ],
         "blobGasUsed": "0x20000",
         "blobGasPrice": "0x1",
         "status": 1
       },
       {
-        "txHash": "0xd46b5f999ba7b3918e21b733b3103a4736a944707a0e54703e7960ee41f2f4ba",
-        "blockNumber": 308,
-        "blockHash": "0xbb98706217478a1c6f000491f5af5aec9d7a97cf28f98561da64efe0729f1c96",
-        "blockTimestamp": 1796042268,
+        "txHash": "0x7979b44ff1d10afcf825fe8d9381c45530bfe1eefcbe83be7ec58970801aaa97",
+        "blockNumber": 53,
+        "blockHash": "0x5f8c5b3002fbf85a2f84d50e87b168f83a8a94ff2cd867ada0dc81472b19c9ad",
+        "blockTimestamp": 1796043223,
         "type": 3,
         "versionedHashes": [
-          "0x0147747230a8c7b188d0006aa30dda1bbe98e605722062d35be59fc1506c8af2"
+          "0x01d269bbc6192200e501c441171b9d687e3328a43c634b84f5ac46a3c7d7bc25"
+        ],
+        "blobGasUsed": "0x20000",
+        "blobGasPrice": "0x1",
+        "status": 1
+      },
+      {
+        "txHash": "0xabb4aa83016ece7ea6a72dd74008151e559bc29d3d55b087681dade9534856ba",
+        "blockNumber": 55,
+        "blockHash": "0x22426b8940974980a9aa16e970ead140b6662a014ab7fd0f5ea9315a659fed79",
+        "blockTimestamp": 1796043235,
+        "type": 3,
+        "versionedHashes": [
+          "0x015a071d144f5113f474271df9e1e8f9a523639f3e54069563caec8860987a6e"
         ],
         "blobGasUsed": "0x20000",
         "blobGasPrice": "0x1",
@@ -328,13 +368,13 @@
       }
     ],
     "selectedBlob": {
-      "txHash": "0xc6b2b6a3a50b8d4705e54762df23a85e8ef4557d1ed4fcb9121cadefa3075e08",
-      "blockNumber": 304,
-      "blockHash": "0x023350e749195250970512b9c87cb5cdc9c4f5787c7742191715e4761f7f9381",
-      "blockTimestamp": 1796042244,
+      "txHash": "0x3a260cde3d8637c1163baaff56a4abd6944dbc9270e26a5ea65b4957cb5aec13",
+      "blockNumber": 49,
+      "blockHash": "0x07917bfa7e81e467b1376e4e30e89a9250cee1ba195bb795965f8dadbe15745c",
+      "blockTimestamp": 1796043199,
       "type": 3,
       "versionedHashes": [
-        "0x012b85970896bf44f1dcfbcda646f0f5df30877858b1ad97a87879f44628de10"
+        "0x01ace65f1ffa3e7b01c7513d05722ba466688fbbe519ece724ca81e317fa78a4"
       ],
       "blobGasUsed": "0x20000",
       "blobGasPrice": "0x1",
@@ -342,71 +382,71 @@
     },
     "beacon": {
       "available": true,
-      "slot": 305,
-      "blockRoot": "0x5528fb7ee48dd3290e7eab50978e5e5fc2111f2c74074aaab17217e1834ee792",
-      "executionBlockHash": "0x023350e749195250970512b9c87cb5cdc9c4f5787c7742191715e4761f7f9381",
+      "slot": 50,
+      "blockRoot": "0xfaae151ca170502e4d39de65b04ffa266147b7b3f28b28e99a9fb82cc173ac94",
+      "executionBlockHash": "0x07917bfa7e81e467b1376e4e30e89a9250cee1ba195bb795965f8dadbe15745c",
       "executionBlockHashMatches": true,
-      "versionedHash": "0x012b85970896bf44f1dcfbcda646f0f5df30877858b1ad97a87879f44628de10",
-      "commitment": "0xb2add52ebdad9e5ea907ee5ea63a0ee65dcea30618c20d722a2c9aecf6f380dd6215ea55beb55c2ee1d43a687d050001",
-      "kzgProof": "0x9842e0064c530adc3ad0923ce06c6b6f613f47707908e3f2f184cdb63ee5815349d219d4fd8ee07ed63c18119d3edf47",
+      "versionedHash": "0x01ace65f1ffa3e7b01c7513d05722ba466688fbbe519ece724ca81e317fa78a4",
+      "commitment": "0x999b14a509c7bdf0600bb3013841c0c1db7698d7912ab0b43d719331aeaf7eb0b139eeea6acc5e0c6008dd1d29d18c53",
+      "kzgProof": "0xa90054983764442f6a7baa39722d943380fad55f7ffc600d1183991c4a893685761b96ee555d8070c24221e70228d431",
       "sidecarIndex": "0"
     },
     "derivation": {
       "syncStatus": {
         "unsafe": {
-          "hash": "0x6cb56cbfb2e195496e88e9e97e8231ca677fbebdab03102dd1c93f18c04c8ef6",
-          "number": 881,
-          "parentHash": "0xd5ac45bea1626c2a566511357dee97c073ae3ceae631b0420d4589e16bd6697c",
-          "timestamp": 1796042272,
+          "hash": "0x26be48ef43abf79954da0405f0f211291148211fdeaf236c6255563f0d09991a",
+          "number": 118,
+          "parentHash": "0x0936bc2876e790be557d7e3d06ddf8d365e9f6e2706fbc63195ba84088a8d3dd",
+          "timestamp": 1796043237,
           "l1origin": {
-            "hash": "0x023350e749195250970512b9c87cb5cdc9c4f5787c7742191715e4761f7f9381",
-            "number": 304
+            "hash": "0x27ac4c35232513e4781d839f92db6892f2caf898a10c64264fa661ad988dc38f",
+            "number": 51
           },
-          "sequenceNumber": 4
+          "sequenceNumber": 3
         },
         "safe": {
-          "hash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
-          "number": 865,
-          "parentHash": "0xb896d68e6db9580e7f018a2f3f01ee072739c407c492d4196feab430aceaa430",
-          "timestamp": 1796042240,
+          "hash": "0x966fcaae210788b42d6dbd1c2864bcce4e76ed45b03ec4cd8a211bb46478b6a5",
+          "number": 103,
+          "parentHash": "0xdaa20b8fd501f3181cf1ffd2db9d95c7119c08099fb7705931dc7f56c93f7e22",
+          "timestamp": 1796043207,
           "l1origin": {
-            "hash": "0xb7808e5e5cf35b01d36a22ae7509b5d6a4b4e7082ac62f6fe68fd7a8cf0d4fe3",
-            "number": 300
+            "hash": "0xb15b47e95842191943dfbc46785c6987dc83c4266096b86ec65c642568f22133",
+            "number": 47
           },
           "sequenceNumber": 0
         },
         "finalized": {
-          "hash": "0x86c9cf71d13dd17c123b27198b4710e5287893f0b5357c6d32af6f8a140e8991",
-          "number": 708,
-          "parentHash": "0xe219b927a44ec24e7ce6119b02025db6137f6d3c23e61ce5700665f734411d63",
-          "timestamp": 1796041926,
+          "hash": "0x6e80089b2475f30e748ac5cba21e17b4a4e986a6e8d910fe8157d44e20604cac",
+          "number": 0,
+          "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "timestamp": 1796043001,
           "l1origin": {
-            "hash": "0x6f3ace57c9b888ba3b880389153aedc427e867ff4f7b853be98d962d9d0db4a2",
-            "number": 247
+            "hash": "0x8279fd46414e0ae2a24918660367bc6dcf80583365f6e6672bb91f75c6f3f7e0",
+            "number": 16
           },
           "sequenceNumber": 0
         },
         "safeL1Origin": {
-          "hash": "0xb7808e5e5cf35b01d36a22ae7509b5d6a4b4e7082ac62f6fe68fd7a8cf0d4fe3",
-          "number": 300
+          "hash": "0xb15b47e95842191943dfbc46785c6987dc83c4266096b86ec65c642568f22133",
+          "number": 47
         }
       },
       "membershipMethod": "reproducible derivation: the independent deriving node starts from the same L1 data and must derive the exact L2 block hash; the candidate blob is the only blob batch transaction to the inbox between the submission and the safe-head L1 origin"
     },
     "l1Finalized": {
-      "number": 311,
-      "hash": "0x77b3b57984b7dac5d2f6aef83b9fa02009ac8b9401795d770868315df055db5a",
-      "timestamp": 1796042286
+      "number": 55,
+      "hash": "0x22426b8940974980a9aa16e970ead140b6662a014ab7fd0f5ea9315a659fed79",
+      "timestamp": 1796043235
     },
     "beaconFinality": {
       "available": true,
       "finalized": {
-        "epoch": "39",
-        "root": "0x56428bf139f3eddd40858fd6978e3a75531741de66468a6848fc3ece1131995b"
+        "epoch": "6",
+        "root": "0x5bf8bd1e0cf5a86c0eb957f3212c910131b6be70a46cd2c4a2d5c2220a967e1a"
       },
       "currentJustified": {
-        "epoch": "40",
-        "root": "0x71c031feb1782e575616f6a14f43795c0b5885c203d135ce3249b74a9a18d52f"
+        "epoch": "7",
+        "root": "0x27d7c00aed3ac4b7a28dd56163d0b46e0e89b8101b30af57c46b5f64455c1eb5"
       }
     },
     "l1FinalityCoversBlob": true
@@ -414,8 +454,8 @@
   "verification": {
     "mode": "fresh-sponsorship-and-blob-capture",
     "balancesAtBlockHash": {
-      "blockHash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
-      "blockNumber": 865,
+      "blockHash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+      "blockNumber": 98,
       "readMethod": "EIP-1898 blockHash with a canonical hash re-check (number fallback only after the check)",
       "balances": {
         "investor": {
@@ -511,56 +551,75 @@
     "derivation": {
       "syncStatus": {
         "unsafe": {
-          "hash": "0x6cb56cbfb2e195496e88e9e97e8231ca677fbebdab03102dd1c93f18c04c8ef6",
-          "number": 881,
-          "parentHash": "0xd5ac45bea1626c2a566511357dee97c073ae3ceae631b0420d4589e16bd6697c",
-          "timestamp": 1796042272,
+          "hash": "0x26be48ef43abf79954da0405f0f211291148211fdeaf236c6255563f0d09991a",
+          "number": 118,
+          "parentHash": "0x0936bc2876e790be557d7e3d06ddf8d365e9f6e2706fbc63195ba84088a8d3dd",
+          "timestamp": 1796043237,
           "l1origin": {
-            "hash": "0x023350e749195250970512b9c87cb5cdc9c4f5787c7742191715e4761f7f9381",
-            "number": 304
+            "hash": "0x27ac4c35232513e4781d839f92db6892f2caf898a10c64264fa661ad988dc38f",
+            "number": 51
           },
-          "sequenceNumber": 4
+          "sequenceNumber": 3
         },
         "safe": {
-          "hash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
-          "number": 865,
-          "parentHash": "0xb896d68e6db9580e7f018a2f3f01ee072739c407c492d4196feab430aceaa430",
-          "timestamp": 1796042240,
+          "hash": "0x966fcaae210788b42d6dbd1c2864bcce4e76ed45b03ec4cd8a211bb46478b6a5",
+          "number": 103,
+          "parentHash": "0xdaa20b8fd501f3181cf1ffd2db9d95c7119c08099fb7705931dc7f56c93f7e22",
+          "timestamp": 1796043207,
           "l1origin": {
-            "hash": "0xb7808e5e5cf35b01d36a22ae7509b5d6a4b4e7082ac62f6fe68fd7a8cf0d4fe3",
-            "number": 300
+            "hash": "0xb15b47e95842191943dfbc46785c6987dc83c4266096b86ec65c642568f22133",
+            "number": 47
           },
           "sequenceNumber": 0
         },
         "finalized": {
-          "hash": "0x86c9cf71d13dd17c123b27198b4710e5287893f0b5357c6d32af6f8a140e8991",
-          "number": 708,
-          "parentHash": "0xe219b927a44ec24e7ce6119b02025db6137f6d3c23e61ce5700665f734411d63",
-          "timestamp": 1796041926,
+          "hash": "0x6e80089b2475f30e748ac5cba21e17b4a4e986a6e8d910fe8157d44e20604cac",
+          "number": 0,
+          "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "timestamp": 1796043001,
           "l1origin": {
-            "hash": "0x6f3ace57c9b888ba3b880389153aedc427e867ff4f7b853be98d962d9d0db4a2",
-            "number": 247
+            "hash": "0x8279fd46414e0ae2a24918660367bc6dcf80583365f6e6672bb91f75c6f3f7e0",
+            "number": 16
           },
           "sequenceNumber": 0
         },
         "safeL1Origin": {
-          "hash": "0xb7808e5e5cf35b01d36a22ae7509b5d6a4b4e7082ac62f6fe68fd7a8cf0d4fe3",
-          "number": 300
+          "hash": "0xb15b47e95842191943dfbc46785c6987dc83c4266096b86ec65c642568f22133",
+          "number": 47
         }
       },
       "membershipMethod": "reproducible derivation: the independent deriving node starts from the same L1 data and must derive the exact L2 block hash; the candidate blob is the only blob batch transaction to the inbox between the submission and the safe-head L1 origin"
     },
-    "l1Finality": {
-      "number": 311,
-      "hash": "0x77b3b57984b7dac5d2f6aef83b9fa02009ac8b9401795d770868315df055db5a",
-      "timestamp": 1796042286
+    "onlineChecks": {
+      "l2BlockHashViaRpc": true,
+      "businessLogIndexFromReceipt": true,
+      "businessLogEmitterAndTopics": true,
+      "blobTransactionFromL1Rpc": true,
+      "beaconSidecarFromBeaconApi": true,
+      "versionedHashFromBeaconCommitment": true,
+      "l1FinalityCoversBlob": true
     },
+    "offlineChecks": {
+      "canonicalPackDigestRecomputable": true,
+      "manifestsAndSectionDigests": true
+    },
+    "l1Finality": {
+      "number": 55,
+      "hash": "0x22426b8940974980a9aa16e970ead140b6662a014ab7fd0f5ea9315a659fed79",
+      "timestamp": 1796043235
+    },
+    "toolVersions": {
+      "node": "v22.23.3",
+      "pnpm": "9.15.4",
+      "gitCommit": "3814d61449f119a1a181187d49e674c1ee934fd0"
+    },
+    "readOnlyReplayPath": "?view=trace",
     "passed": true,
     "derivingVerifier": {
       "started": true,
-      "activityBlock": 865,
-      "sequencerBlockHash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
-      "verifierBlockHash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
+      "activityBlock": 98,
+      "sequencerBlockHash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+      "verifierBlockHash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
       "match": true,
       "passed": true
     }
@@ -571,36 +630,36 @@
       "source": "partner-api-sdk",
       "mode": "fresh",
       "api": "http://127.0.0.1:3000/v1/orders",
-      "observedAt": "2026-11-30T12:39:42.930Z"
+      "observedAt": "2026-11-30T12:55:31.691Z"
     },
     {
       "section": "execution",
       "source": "l2-rpc",
       "mode": "fresh",
       "chainId": 16584,
-      "blockHash": "0xafb790d31a21e61baad2a5e52e936a3244be4c4762db2b84ea8987bec3a4b0e9",
-      "observedAt": "2026-11-30T12:39:42.930Z"
+      "blockHash": "0xc7a922706c75c7bc1be845c7b0c1cd89168bbce4b22c712c5e341759f56d948d",
+      "observedAt": "2026-11-30T12:55:31.691Z"
     },
     {
       "section": "rollup",
       "source": "l1-rpc+beacon",
       "mode": "fresh",
-      "blockHash": "0x023350e749195250970512b9c87cb5cdc9c4f5787c7742191715e4761f7f9381",
-      "observedAt": "2026-11-30T12:39:42.930Z"
+      "blockHash": "0x07917bfa7e81e467b1376e4e30e89a9250cee1ba195bb795965f8dadbe15745c",
+      "observedAt": "2026-11-30T12:55:31.691Z"
     },
     {
       "section": "verification",
       "source": "independent deriving node + exact-hash balance reads",
       "mode": "fresh",
-      "observedAt": "2026-11-30T12:39:42.930Z"
+      "observedAt": "2026-11-30T12:55:31.691Z"
     }
   ],
   "config": {
     "digests": {
-      "rollupConfig": "3589313c7a9e41a571cbe6875ec67e2a9100776b136de329a9562da14b0e8f9b",
-      "genesis": "e14960196f43b41e79a7973da33240c327d4c9cff4c8026f7dfc40143856293f",
+      "rollupConfig": "c1a60275294376c9199284cb662e0f8de593db29cde54ed9da92cc06a09e0fc3",
+      "genesis": "8aadda66d032e560c9b354f2458f1479413ff0a251e6638d754f06b0e147866c",
       "jwt": "9af751eab90e16380cfa3fe90eaa91ee043957e9f4992eecc212215ddc27fea9",
-      "l1Genesis": "6eb39ae0ea21d83aa5be963c2455c7ce4575ec929b0ee9116472b50a457408e2"
+      "l1Genesis": "41968bb45ffb6fb6db6c05ae42c01d8351885592378a7348f2e7db20f76505e9"
     },
     "images": {
       "opReth": "ghcr.io/paradigmxyz/op-reth:v1.6.0",
@@ -610,14 +669,14 @@
     "rollupConfig": {
       "genesis": {
         "l1": {
-          "hash": "0xe54c4c8f82fd67f0f60cbe19e5ed2abb16ad8c7393cf7a149dbd186505f35534",
-          "number": 15
+          "hash": "0x8279fd46414e0ae2a24918660367bc6dcf80583365f6e6672bb91f75c6f3f7e0",
+          "number": 16
         },
         "l2": {
-          "hash": "0xada0b28226d4f2394afb455570a6461c4a75b566d0946c3b24f6f4ef7e03bb94",
+          "hash": "0x6e80089b2475f30e748ac5cba21e17b4a4e986a6e8d910fe8157d44e20604cac",
           "number": 0
         },
-        "l2_time": 1796040510,
+        "l2_time": 1796043001,
         "system_config": {
           "batcherAddr": "0x490b26090c48099b2c442ddc66e9b3077392a136",
           "overhead": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -642,8 +701,8 @@
       "holocene_time": 0,
       "isthmus_time": 0,
       "batch_inbox_address": "0x0098faa3fd68e74587cfad4029165ae7a85a73b5",
-      "deposit_contract_address": "0x55d381646a4f28d93748aeda332b6058497ed582",
-      "l1_system_config_address": "0xe518d0a5fa8780079bf77bd4b08322dcbbee14e1",
+      "deposit_contract_address": "0x53475646cafc1346053c1ef3b8056b8e024c544e",
+      "l1_system_config_address": "0x7bfaadd282d85c1161775af3f571874eb7a78dbe",
       "protocol_versions_address": "0xb74bb6ae1a1804d283d17e95620da9b9b0e6e0da",
       "chain_op_config": {
         "eip1559Elasticity": 6,
@@ -651,16 +710,16 @@
         "eip1559DenominatorCanyon": 250
       }
     },
-    "genesisSha256": "e14960196f43b41e79a7973da33240c327d4c9cff4c8026f7dfc40143856293f"
+    "genesisSha256": "8aadda66d032e560c9b354f2458f1479413ff0a251e6638d754f06b0e147866c"
   },
   "manifest": {
     "version": "1.0.0",
     "sections": {
-      "order": "49b48424813fac250456093bcc39be6f742eac459cc6cf3051496eb646a0a47e",
-      "execution": "a89c9608112f675e9c2733fcbc1d902fcb47209fbf69775befaeee5869182e37",
-      "l2Block": "06f048132b5aac1af6ec0dfa893dd6746e5ae6324b99ea835f6b052ede798965",
-      "rollup": "e335cb401c3a3143fbb6ae40b28c9e5f495428f692675cd76cd7d79f8cbe9db6",
-      "verification": "728ee7e304813e3dd0262fe5bbeb0043debce88c99a8f125df072ff556156cf0"
+      "order": "006b2ce90bc4662856f52675708a69ae3e526d7109a03fee946f6fcee22fcfc6",
+      "execution": "afaec7b488fd4022da6d6ab0a7801d764458a7dcd8f2e3123a9a82c53bff976e",
+      "l2Block": "ac2f609939dd6f360df0bc7041ca8fca068a711f85f98753d325f563e1574b27",
+      "rollup": "277bfd42b52c76d927418178b6d3f4f1cf386647f811e183a9516db93d67daf4",
+      "verification": "b2261e7b9d76f9e1c6116ce4c2e1a2ba87e11a956c73347beafd89a6e8ae70d0"
     },
     "abiDigests": {
       "EntryPoint": "a7e694a43a63c3b250acac56e347dbe83b74cc60a82cef79db11a570d5558ba7",
@@ -673,12 +732,12 @@
       "RetailOrderEntry": "99f0c4d540bfc28b8c769d4158c9423a9b855f671200fe3658e4dab5440ced46"
     },
     "configDigests": {
-      "rollupConfig": "3589313c7a9e41a571cbe6875ec67e2a9100776b136de329a9562da14b0e8f9b",
-      "genesis": "e14960196f43b41e79a7973da33240c327d4c9cff4c8026f7dfc40143856293f",
+      "rollupConfig": "c1a60275294376c9199284cb662e0f8de593db29cde54ed9da92cc06a09e0fc3",
+      "genesis": "8aadda66d032e560c9b354f2458f1479413ff0a251e6638d754f06b0e147866c",
       "jwt": "9af751eab90e16380cfa3fe90eaa91ee043957e9f4992eecc212215ddc27fea9",
-      "l1Genesis": "6eb39ae0ea21d83aa5be963c2455c7ce4575ec929b0ee9116472b50a457408e2"
+      "l1Genesis": "41968bb45ffb6fb6db6c05ae42c01d8351885592378a7348f2e7db20f76505e9"
     },
-    "packDigest": "e28992eba2f74f0ac260781fcb4cf2f6207532002fa46b9fbc007bbacfb96e25"
+    "packDigest": "4f48a2a4e37ceecb5f083583e27f5b5b14c71f097f6fc5604c84af89770f3209"
   },
   "passed": true,
   "limitations": [

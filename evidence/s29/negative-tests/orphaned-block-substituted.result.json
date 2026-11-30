@@ -1,0 +1,17 @@
+{
+  "id": "orphaned-block-substituted",
+  "description": "substitute an orphaned L2 block hash and recompute the manifest",
+  "expectedFirstField": "l2Block.hash ↔ verification.derivingVerifier.sequencerBlockHash",
+  "checksumRejected": true,
+  "checksumFirstField": "pack.sha256",
+  "semanticFirstFailure": "l2Block.hash ↔ verification.derivingVerifier.sequencerBlockHash",
+  "firstFailingField": "l2Block.hash ↔ verification.derivingVerifier.sequencerBlockHash",
+  "exitCode": 1,
+  "rejected": true,
+  "online": {
+    "field": "l2Block.hash",
+    "rejected": true,
+    "observedBlock": null
+  },
+  "copyDigest": "3d844a2b3c89b911c4609dfe5a9373dd4e890f518dd0ea7d13c7c4bbd311cd8e"
+}

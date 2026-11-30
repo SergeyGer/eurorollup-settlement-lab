@@ -1,0 +1,12 @@
+{
+  "id": "checksum-fee-plus-one-base-unit",
+  "description": "change the credited fee by one base unit without recomputing the manifest",
+  "expectedFirstField": "pack.sha256",
+  "checksumRejected": true,
+  "checksumFirstField": "pack.sha256",
+  "semanticFirstFailure": "verification.balancesAtBlockHash.balances.fee.dEUR",
+  "firstFailingField": "pack.sha256",
+  "exitCode": 1,
+  "rejected": true,
+  "copyDigest": "cc4f137c7d933baa2cfd114c8224d897dd431dcf1734d6206e845301e642ebd1"
+}
