@@ -15,6 +15,7 @@ describe("public view navigation", () => {
 
   it("parses the film, portfolio, policy and receipt destinations", () => {
     expect(parseAppLocation("?view=film", "").view).toBe("film");
+    expect(parseAppLocation("?view=trace", "").view).toBe("trace");
     expect(parseAppLocation("?view=portfolio&fixture=G01", "#replay/g01/0")).toEqual({ view: "portfolio", fixture: "G01", mode: "g01", replayIndex: 0, receiptOrderId: null });
     expect(parseAppLocation("?view=policy&fixture=P01", "").fixture).toBe("P01");
     expect(parseAppLocation("?view=receipt&order=G01-FUND-01", "")).toMatchObject({ view: "receipt", receiptOrderId: "G01-FUND-01" });
@@ -26,6 +27,7 @@ describe("public view navigation", () => {
     expect(parseAppLocation("?view=receipt&order=G01-RED-01", "").receiptOrderId).toBe("G01-RED-01");
     expect(parseAppLocation("?fixture=P01", "").fixture).toBe("G01");
     expect(isAppView("film")).toBe(true);
+    expect(isAppView("trace")).toBe(true);
     expect(isAppView("nope")).toBe(false);
     expect(isReceiptOrderId("G01-SPOT-01")).toBe(true);
     expect(isReceiptOrderId("G01-SPOT-02")).toBe(false);

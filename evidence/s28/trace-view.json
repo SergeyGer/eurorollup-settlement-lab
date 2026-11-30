@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S28-TRACE-01-view",
+  "generatedBy": "pnpm s28:capture",
+  "generatedAt": "2026-11-30T12:40:33.500Z",
+  "commit": "e5446fd3d0cbc15a32f0c65a1e6cbf66ccc1923d",
+  "packDigest": "e28992eba2f74f0ac260781fcb4cf2f6207532002fa46b9fbc007bbacfb96e25",
+  "runId": "order_c64b57dc-2150-4c63-9364-7814163bd20d",
+  "url": "http://127.0.0.1:38187/?view=trace",
+  "checks": [
+    {
+      "id": "view",
+      "passed": true,
+      "observed": "the read-only trace view renders at ?view=trace"
+    },
+    {
+      "id": "run-id",
+      "passed": true,
+      "observed": "the SDK order/run id is displayed"
+    },
+    {
+      "id": "deriving",
+      "passed": true,
+      "observed": "the deriving-verifier MATCH badge is displayed"
+    },
+    {
+      "id": "balances",
+      "passed": true,
+      "observed": "the exact-hash balance MATCH badge is displayed"
+    },
+    {
+      "id": "join",
+      "passed": true,
+      "observed": "the business settlement event join is displayed"
+    },
+    {
+      "id": "blob",
+      "passed": true,
+      "observed": "the blob transaction join is displayed"
+    },
+    {
+      "id": "beacon",
+      "passed": true,
+      "observed": "the beacon slot join is displayed"
+    },
+    {
+      "id": "download",
+      "passed": true,
+      "observed": "trace-pack.json with the committed run id"
+    },
+    {
+      "id": "reload",
+      "passed": true,
+      "observed": "the direct view survives a reload"
+    },
+    {
+      "id": "phone",
+      "passed": true,
+      "observed": "390 px layout has no horizontal overflow (scrollWidth=390)"
+    },
+    {
+      "id": "page-errors",
+      "passed": true,
+      "observed": "no page errors"
+    }
+  ],
+  "passed": true,
+  "screenshots": [
+    {
+      "file": "docs/media/s28-trace-view.png",
+      "sha256": "44ea3f1de757c9c58412145dfa3fec267f8b9706661160657fa97e7535fa4fe9"
+    },
+    {
+      "file": "docs/media/s28-trace-view-phone.png",
+      "sha256": "10f30292375047304dde8458c3294a8e67e092f6c3082fc4c5e19d0e4f4a454a"
+    }
+  ],
+  "download": {
+    "file": "docs/media/s28-trace-download.json",
+    "sha256": "d9407fe1f3d7edd265cec849cfa003e05a82986103af1071ebc27a7580d3c60b",
+    "runId": "order_c64b57dc-2150-4c63-9364-7814163bd20d"
+  }
+}

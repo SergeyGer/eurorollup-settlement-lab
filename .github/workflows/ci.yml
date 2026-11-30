@@ -124,6 +124,9 @@ jobs:
       - name: Verify the FILM-01 remediation film evidence
         run: pnpm s27:verify
 
+      - name: Verify the TRACE-01 sponsored order trace pack
+        run: pnpm s28:verify
+
       - name: Verify the committed release-check matrix
         run: pnpm release:verify
 

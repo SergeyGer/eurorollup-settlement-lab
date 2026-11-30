@@ -468,3 +468,39 @@ export interface ModelStatus {
   readonly promptVersion: string;
   readonly error: string | null;
 }
+
+/** TRACE-01: versioned order → operation → L2 block → L1 blob trace pack. */
+export interface TracePackManifest {
+  readonly version: string;
+  readonly packDigest: string;
+  readonly sections: Readonly<Record<string, string>>;
+  readonly abiDigests?: Readonly<Record<string, string>>;
+  readonly configDigests?: Readonly<Record<string, string>>;
+  readonly [key: string]: unknown;
+}
+
+export interface OrderTracePack {
+  readonly schemaVersion: string;
+  readonly reportId: string;
+  readonly packId: string;
+  readonly runId: string;
+  readonly order: Readonly<Record<string, unknown>>;
+  readonly execution: Readonly<Record<string, unknown>>;
+  readonly l2Block: Readonly<Record<string, unknown>>;
+  readonly rollup: Readonly<Record<string, unknown>>;
+  readonly verification: Readonly<Record<string, unknown>>;
+  readonly provenance: readonly Readonly<Record<string, unknown>>[];
+  readonly manifest: TracePackManifest;
+  readonly [key: string]: unknown;
+}
+
+/** Settlement evidence extended with the trace pack when the run was traced. */
+export interface RunEvidence {
+  readonly trace?: OrderTracePack;
+  readonly traceManifest?: {
+    readonly packDigest: string;
+    readonly manifestVerified: boolean;
+    readonly source: string;
+  };
+  readonly [key: string]: unknown;
+}

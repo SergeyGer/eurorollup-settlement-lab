@@ -7,7 +7,7 @@
  */
 import { buildReplayHash, clampReplayIndex, parseReplayHash, type ReplayMode } from "./replay-state.js";
 
-export type AppView = "portfolio" | "live" | "policy" | "eligibility" | "economics" | "film" | "receipt";
+export type AppView = "portfolio" | "live" | "policy" | "eligibility" | "economics" | "film" | "receipt" | "trace";
 export type PublicFixture = "G01" | "P01";
 
 export interface AppLocation {
@@ -30,6 +30,7 @@ const VIEW_ALIASES: Record<string, AppView> = {
   economics: "economics",
   film: "film",
   receipt: "receipt",
+  trace: "trace",
 };
 
 export function isPublicFixture(value: string | null): value is PublicFixture {

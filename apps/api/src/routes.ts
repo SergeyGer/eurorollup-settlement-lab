@@ -246,6 +246,35 @@ export function registerRoutes(app: FastifyInstance, ctx: AppContext): void {
   );
 
   app.get(
+    "/v1/traces/:runId",
+    {
+      schema: {
+        tags: ["partner"],
+        summary: "Download the TRACE-01 pack for a traced sponsored order",
+        params: runIdParamsSchema,
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const { runId } = request.params as { runId: string };
+      const trace = ctx.tracePack.getTrace(runId);
+      if (trace === null) {
+        const status = ctx.tracePack.status();
+        return reply.code(404).send({
+          code: "TRACE_NOT_FOUND",
+          message: "no committed trace pack is available for this run",
+          missingStage: status.missingStage,
+          reason: status.reason,
+        });
+      }
+      return reply
+        .header("content-disposition", `attachment; filename="trace-pack-${runId}.json"`)
+        .header("x-trace-manifest-verified", String(trace.manifestVerified))
+        .type("application/json")
+        .send(trace.pack);
+    },
+  );
+
+  app.get(
     "/v1/runs/:runId/evidence",
     {
       schema: {
@@ -258,10 +287,21 @@ export function registerRoutes(app: FastifyInstance, ctx: AppContext): void {
     async (request: FastifyRequest, reply: FastifyReply) => {
       const { runId } = request.params as { runId: string };
       const evidence = ctx.settlementPack.getRunEvidence(runId);
+      // TRACE-01: when this run has a committed trace pack, extend the settlement
+      // evidence compatibly with the joined order → operation → L2 block → L1 blob trace.
+      const trace = ctx.tracePack.getTrace(runId);
+      if (trace === null) {
+        return reply
+          .header("content-disposition", `attachment; filename="${evidence.fileName}"`)
+          .type("application/json")
+          .send(evidence.json);
+      }
+      const pack = JSON.parse(evidence.json) as Record<string, any>;
       return reply
         .header("content-disposition", `attachment; filename="${evidence.fileName}"`)
+        .header("x-trace-included", "true")
         .type("application/json")
-        .send(evidence.json);
+        .send({ ...pack, trace: trace.pack, traceManifest: { packDigest: trace.packDigest, manifestVerified: trace.manifestVerified, source: trace.source } });
     },
   );
 

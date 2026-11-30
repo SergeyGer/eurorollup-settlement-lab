@@ -72,3 +72,6 @@ tmp-s19/
 
 # remediation film build working directory
 .film-remediation-build/
+
+# TRACE-01 lane and verifier working directories
+tmp-s28/

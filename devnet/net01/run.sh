@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Brings up the NET-01 consensus-backed lane with the pinned Kurtosis packages.
 #
-# Requires docker and kurtosis. The upstream optimism-package clone is pinned to the
+# Requires docker and kurtosis. Network parameters can be overridden with NET01_PARAMS_FILE
+# (for example the TRACE-01 trace-lane parameters in network-params.trace.yaml). The upstream optimism-package clone is pinned to the
 # revision this repository was tested against; the local checkout is reset so a stale
 # "supernode" patch cannot change the blob block validation path.
 set -euo pipefail
@@ -23,4 +24,5 @@ git -C "$PACKAGE_DIR" checkout --quiet "$PACKAGE_COMMIT"
 git -C "$PACKAGE_DIR" checkout --quiet -- main.star
 
 kurtosis enclave rm -f "$ENCLAVE" >/dev/null 2>&1 || true
-kurtosis run "$PACKAGE_DIR" --args-file "$LOCAL_DIR/network-params.yaml" --enclave "$ENCLAVE"
+PARAMS_FILE="${NET01_PARAMS_FILE:-$LOCAL_DIR/network-params.yaml}"
+kurtosis run "$PACKAGE_DIR" --args-file "$PARAMS_FILE" --enclave "$ENCLAVE"
