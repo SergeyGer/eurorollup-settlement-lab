@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-attempt-status",
+  "status": "incomplete",
+  "fixture": {
+    "fixtureId": "P01-ai01-held-out",
+    "fixtureVersion": "1.1.0",
+    "frozen": "evidence/s31/frozen.json",
+    "datasetSha256": "207fc2b6a547e8066f79b6a7ef9a1a38ff2b858c32d5f86e6d2a748eafb95196"
+  },
+  "productSettings": {
+    "promptVersion": "p01-live-v10",
+    "temperature": 0,
+    "seed": 42,
+    "productTimeoutMs": 15000,
+    "maxAttempts": 2
+  },
+  "attempts": [
+    {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "operatorTimeoutMs": 15000,
+      "maxAttempts": 2,
+      "result": "all first prompts timed out on this CPU-only host; no complete 40-prompt report",
+      "valid": null,
+      "incomplete": null,
+      "unsupported": null,
+      "reason": "model request exceeded the product deadline for every attempted prompt"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "operatorTimeoutMs": 60000,
+      "maxAttempts": 2,
+      "result": "complete",
+      "valid": 19,
+      "incomplete": 3,
+      "unsupported": 3,
+      "reason": "category thresholds not met"
+    },
+    {
+      "model": "gemma2:2b",
+      "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+      "operatorTimeoutMs": 60000,
+      "maxAttempts": 2,
+      "result": "complete",
+      "valid": 20,
+      "incomplete": 1,
+      "unsupported": 3,
+      "reason": "category thresholds not met"
+    },
+    {
+      "model": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "operatorTimeoutMs": 180000,
+      "maxAttempts": 2,
+      "result": "complete",
+      "valid": 19,
+      "incomplete": 6,
+      "unsupported": 9,
+      "reason": "category thresholds not met"
+    },
+    {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "operatorTimeoutMs": 300000,
+      "maxAttempts": 2,
+      "result": "complete",
+      "valid": 19,
+      "incomplete": 3,
+      "unsupported": 9,
+      "reason": "category thresholds not met"
+    }
+  ],
+  "requiredThresholds": {
+    "validExactMin": 18,
+    "clarifyMin": 10,
+    "unsupportedMin": 10
+  },
+  "bestAttempt": {
+    "model": "qwen2.5:7b",
+    "valid": 19,
+    "incomplete": 6,
+    "unsupported": 9,
+    "meets": false
+  },
+  "blockingCondition": "The genuine local Ollama models available on this CPU-only host either exceed the product 15 s deadline (qwen3:4b cannot complete a prompt) or miss the strict incomplete/unsupported category thresholds when run with an operator deadline. No mock or recorded answer is accepted for AI-01, so the gate is not claimed as passed.",
+  "honestLimitations": [
+    "All 40 held-out prompts were run through the genuine local Ollama adapter; no mock responses were used for the evaluation.",
+    "Operator deadlines above the product 15 s and model substitutions are recorded explicitly; they are not silent changes.",
+    "The failed held-out set remains frozen and is retained as regression data; no prompt tuning against the measured answers is claimed for a future generalisation claim.",
+    "An external independent human reviewer for the labels was not available; the maintained review audit is recorded."
+  ],
+  "userActions": [
+    "Provide a faster local model host/GPU so qwen3:4b can complete within the product 15 s deadline, or approve a documented operator deadline/model substitution for the AI-01 acceptance gate.",
+    "Optionally review the frozen labels in evidence/s31/review.json as an independent human reviewer."
+  ]
+}

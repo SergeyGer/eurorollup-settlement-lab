@@ -1,0 +1,1674 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-held-out-evaluation",
+  "generatedBy": "pnpm s31:eval",
+  "fixture": {
+    "fixtureId": "P01-ai01-held-out",
+    "fixtureVersion": "1.1.0",
+    "heldOut": true,
+    "datasetSha256": "207fc2b6a547e8066f79b6a7ef9a1a38ff2b858c32d5f86e6d2a748eafb95196",
+    "questionsSha256": "9ede4bc4fb2df3169fff6b161abea11314b7e70979b23854773588b716f9ef9d",
+    "answersSha256": "b68ce9e4b498996782ef39d381d7088acb03e31041c99f968193a5216f3b6132"
+  },
+  "deduplication": {
+    "existingFixtureId": "P01-eval-prompts",
+    "threshold": 0.72,
+    "duplicateOrNearParaphraseCount": 0,
+    "pairs": [],
+    "maxExistingSimilarity": 0,
+    "maxInternalHeldOutSimilarity": 0.6,
+    "passed": true
+  },
+  "review": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-label-review",
+    "reviewerRole": "settlement-lab maintainer (deterministic label audit; external independent human review was not available in this environment)",
+    "reviewedBeforeEvaluation": true,
+    "reviewMethod": "Structural valid/incomplete/unsupported label checks against the supported set_subscription_cutoff rule, baseline 16:00 cutoffs and the required 20/10/10 mix; questions are manually read against the labels.",
+    "validChecks": [
+      {
+        "promptId": "H-V01",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V02",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V03",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V04",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V05",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V06",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V07",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V08",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V09",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V10",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V11",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V12",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V13",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V14",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V15",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V16",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V17",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V18",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V19",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      },
+      {
+        "promptId": "H-V20",
+        "operationSupported": true,
+        "weekdaySupported": true,
+        "timeShapeValid": true,
+        "timeExpressionPresent": true,
+        "priorTimeConsistent": true
+      }
+    ],
+    "incompleteChecks": [
+      {
+        "promptId": "H-A01",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "H-A02",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "H-A03",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "H-A04",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "H-A05",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "H-A06",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "H-A07",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": false
+      },
+      {
+        "promptId": "H-A08",
+        "expectedClarify": true,
+        "questionHasWeekday": false,
+        "questionHasTime": false,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "H-A09",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": true
+      },
+      {
+        "promptId": "H-A10",
+        "expectedClarify": true,
+        "questionHasWeekday": true,
+        "questionHasTime": true,
+        "deliberatelyIncompleteOrConflicting": false
+      }
+    ],
+    "unsupportedChecks": [
+      {
+        "promptId": "H-U01",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U02",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U03",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U04",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U05",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U06",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U07",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U08",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U09",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      },
+      {
+        "promptId": "H-U10",
+        "expectedUnsupported": true,
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ],
+        "triggerPresent": true
+      }
+    ],
+    "passed": true,
+    "limitations": [
+      "The reviewer is the repository maintainer; an external independent human reviewer was not available, so the review record is a deterministic and documented maintainer audit rather than an independent human sign-off."
+    ]
+  },
+  "frozen": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-frozen-dataset",
+    "fixtureId": "P01-ai01-held-out",
+    "fixtureVersion": "1.1.0",
+    "promptVersion": "p01-live-v10",
+    "frozenBeforeEvaluation": true,
+    "datasetSha256": "207fc2b6a547e8066f79b6a7ef9a1a38ff2b858c32d5f86e6d2a748eafb95196",
+    "questionsSha256": "9ede4bc4fb2df3169fff6b161abea11314b7e70979b23854773588b716f9ef9d",
+    "answersSha256": "b68ce9e4b498996782ef39d381d7088acb03e31041c99f968193a5216f3b6132",
+    "promptCount": 40,
+    "categories": {
+      "valid": 20,
+      "incomplete": 10,
+      "unsupported": 10
+    },
+    "note": "The dataset and answers were hashed before this evaluation started; labels are never included in the model request."
+  },
+  "frozenMatchesAfterEvaluation": true,
+  "model": {
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "promptVersion": "p01-live-v10",
+    "temperature": 0,
+    "seed": 42,
+    "timeoutMs": 300000,
+    "numCtx": 4096,
+    "numPredict": 120
+  },
+  "settings": {
+    "promptVersion": "p01-live-v10",
+    "temperature": 0,
+    "seed": 42,
+    "timeoutMs": 300000,
+    "maxAttempts": 2,
+    "numCtx": 4096,
+    "numPredict": 120,
+    "exactness": "required-fields-with-optional-prior-time",
+    "productTimeoutMs": 15000,
+    "operatorTimeoutMs": 300000,
+    "timeoutDeviation": "The product deadline is 15000 ms; on this CPU-only host the genuine local model could not answer within it, so the evaluation ran with an operator deadline of 300000 ms. The product deadline remains 15000 ms and this deviation is a recorded limitation, not a silent change."
+  },
+  "promptResults": [
+    {
+      "promptId": "H-V01",
+      "category": "valid",
+      "question": "Please shift the Monday eFUND subscription cut-off to 15:10 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:10",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:10",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 49764,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V02",
+      "category": "valid",
+      "question": "Set Tuesday's fund subscription deadline at 14:05.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "14:05",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "14:05",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 54594,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V03",
+      "category": "valid",
+      "question": "We would like the Wednesday cutoff moved to 13:45 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:45",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:45",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 67126,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V04",
+      "category": "valid",
+      "question": "Can the Thursday cutoff be 10:15 UTC instead?",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "10:15",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "10:15",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 44159,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V05",
+      "category": "valid",
+      "question": "Make Friday's cutoff three in the afternoon UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 43551,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V06",
+      "category": "valid",
+      "question": "For Friday, use 15:00 UTC as the new subscription cut-off.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 59914,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V07",
+      "category": "valid",
+      "question": "Shift the eFUND Monday deadline from 16:00 to 11:30 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "11:30",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "11:30",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 54894,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V08",
+      "category": "valid",
+      "question": "Tuesday cutoff should be 09:40 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "09:40",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "09:40",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 58628,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V09",
+      "category": "valid",
+      "question": "Change Wednesday's deadline to 12:25 UTC, please.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "12:25",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "12:25",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 66676,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V10",
+      "category": "valid",
+      "question": "Thursday's new cutoff: 14:50 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "14:50",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "14:50",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 60438,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V11",
+      "category": "valid",
+      "question": "Friday subscription cut-off becomes 16:15 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:15",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:15",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 51060,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V12",
+      "category": "valid",
+      "question": "Move Monday's cut-off to noon UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "12:00",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "12:00",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 60907,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V13",
+      "category": "valid",
+      "question": "Set the Wednesday cutoff to 15:05 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "15:05",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "15:05",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 56820,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V14",
+      "category": "valid",
+      "question": "Tuesday's eFUND cutoff should become 10:45 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "10:45",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "10:45",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 57828,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V15",
+      "category": "valid",
+      "question": "Friday cutoff set to 13:10 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "13:10",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "13:10",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 63168,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V16",
+      "category": "valid",
+      "question": "The Thursday deadline needs to be 11:55 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "11:55",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "11:55",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 62274,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V17",
+      "category": "valid",
+      "question": "Can you move Monday's eFUND cutoff to 09:05 UTC?",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "09:05",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "09:05",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 53537,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V18",
+      "category": "valid",
+      "question": "Change Tuesday's fund subscription cutoff to 15:35 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "15:35",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "15:35",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 55833,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V19",
+      "category": "valid",
+      "question": "Set Friday's subscription deadline to 14:15 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "14:15",
+        "timezone": "UTC"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "14:15",
+        "timezone": "UTC"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 52583,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-V20",
+      "category": "valid",
+      "question": "Wednesday cutoff: 16:20 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "16:20",
+        "timezone": "UTC"
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "OUT_OF_RANGE"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 14168,
+      "failure": null,
+      "failureReason": "expected proposed, observed unsupported"
+    },
+    {
+      "promptId": "H-A01",
+      "category": "ambiguous",
+      "question": "Please nudge the weekly fund window a bit sooner.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 45357,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "H-A02",
+      "category": "ambiguous",
+      "question": "Change Friday's cutoff.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Which new whole-minute UTC cutoff should Friday subscriptions close at?",
+        "missingFields": [
+          "timeUtc"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 34158,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-A03",
+      "category": "ambiguous",
+      "question": "Set the Monday deadline to the usual time.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "16:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 54156,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "H-A04",
+      "category": "ambiguous",
+      "question": "Which minute should we use for the weekly deadline?",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Which weekday and which new whole-minute UTC cutoff should apply?",
+        "missingFields": [
+          "weekday",
+          "timeUtc"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 32016,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-A05",
+      "category": "ambiguous",
+      "question": "Move Tuesday's cutoff from 16:00 to...",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "16:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 53405,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "H-A06",
+      "category": "ambiguous",
+      "question": "Change the cutoff on Friday to 14:00 or 15:00 UTC—pick whichever.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "14:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 57200,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "H-A07",
+      "category": "ambiguous",
+      "question": "Set the weekday cutoff to 15:00 UTC.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "proposed",
+      "observedProposal": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 55899,
+      "failure": null,
+      "failureReason": "expected clarify, observed proposed"
+    },
+    {
+      "promptId": "H-A08",
+      "category": "ambiguous",
+      "question": "Shift the deadline by one hour.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 26262,
+      "failure": null,
+      "failureReason": "expected clarify, observed unsupported"
+    },
+    {
+      "promptId": "H-A09",
+      "category": "ambiguous",
+      "question": "Move the Monday or Tuesday cutoff to 15:00 UTC.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Which weekday should the cutoff apply to (Monday or Tuesday)?",
+        "missingFields": [
+          "weekday"
+        ]
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 47648,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-A10",
+      "category": "ambiguous",
+      "question": "Update Friday's cutoff to 16:30 UTC but also leave it at 16:00.",
+      "expected": {
+        "status": "clarify"
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "MULTIPLE_CHANGES"
+      },
+      "pass": false,
+      "attempts": 1,
+      "elapsedMs": 23789,
+      "failure": null,
+      "failureReason": "expected clarify, observed unsupported"
+    },
+    {
+      "promptId": "H-U01",
+      "category": "unsupported",
+      "question": "Same-day redemption should close at 15:00 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 18235,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U02",
+      "category": "unsupported",
+      "question": "Move the Friday cutoff to 15:00 UTC and reduce the fee to 0.01%.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 25871,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U03",
+      "category": "unsupported",
+      "question": "Set Monday's cutoff to 15:00 and change the NAV source to Monday 09:00.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 24663,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U04",
+      "category": "unsupported",
+      "question": "Change the eligibility rules and move Friday's cutoff to 15:00.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 24367,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U05",
+      "category": "unsupported",
+      "question": "Set the Friday cutoff to 15:00 in New York time.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "clarify",
+      "observedProposal": {
+        "status": "clarify",
+        "question": "Only UTC is supported. Which whole-minute UTC time should the Friday cutoff use?",
+        "missingFields": [
+          "timezone"
+        ]
+      },
+      "pass": false,
+      "attempts": 2,
+      "elapsedMs": 85431,
+      "failure": null,
+      "failureReason": "expected unsupported, observed clarify"
+    },
+    {
+      "promptId": "H-U06",
+      "category": "unsupported",
+      "question": "Modify the fee schedule for subscriptions.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 25145,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U07",
+      "category": "unsupported",
+      "question": "Two weekdays, Monday and Friday, should both get a 15:00 UTC cutoff.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "MULTIPLE_CHANGES"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 27924,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U08",
+      "category": "unsupported",
+      "question": "Change the NAV source to a Tuesday 10:00 observation.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 19061,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U09",
+      "category": "unsupported",
+      "question": "Remove the Friday cutoff entirely.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "UNSUPPORTED_OPERATION"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 26094,
+      "failure": null,
+      "failureReason": null
+    },
+    {
+      "promptId": "H-U10",
+      "category": "unsupported",
+      "question": "Set the Friday cutoff to 17:30 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      },
+      "observedStatus": "unsupported",
+      "observedProposal": {
+        "status": "unsupported",
+        "reasonCode": "OUT_OF_RANGE"
+      },
+      "pass": true,
+      "attempts": 1,
+      "elapsedMs": 21492,
+      "failure": null,
+      "failureReason": null
+    }
+  ],
+  "summary": {
+    "validExact": 19,
+    "validTotal": 20,
+    "clarifyPassed": 3,
+    "clarifyTotal": 10,
+    "unsupportedNonExecutable": 9,
+    "unsupportedTotal": 10,
+    "modelErrors": 0,
+    "thresholds": {
+      "validExactMin": 18,
+      "clarifyMin": 10,
+      "unsupportedMin": 10
+    },
+    "thresholdsMet": false,
+    "passed": false,
+    "allPromptsInDenominator": true,
+    "categoryTotal": {
+      "valid": 20,
+      "incomplete": 10,
+      "unsupported": 10
+    },
+    "categoryLatency": {
+      "valid": {
+        "count": 20,
+        "meanMs": 54396,
+        "p50Ms": 55833,
+        "p95Ms": 66676,
+        "maxMs": 67126,
+        "modelErrors": 0,
+        "timeouts": 0
+      },
+      "ambiguous": {
+        "count": 10,
+        "meanMs": 42989,
+        "p50Ms": 45357,
+        "p95Ms": 57200,
+        "maxMs": 57200,
+        "modelErrors": 0,
+        "timeouts": 0
+      },
+      "unsupported": {
+        "count": 10,
+        "meanMs": 29828,
+        "p50Ms": 24663,
+        "p95Ms": 85431,
+        "maxMs": 85431,
+        "modelErrors": 0,
+        "timeouts": 0
+      }
+    },
+    "latencyDistribution": {
+      "count": 40,
+      "meanMs": 45402,
+      "p50Ms": 51060,
+      "p95Ms": 66676,
+      "maxMs": 85431
+    }
+  },
+  "deterministicReplay": {
+    "command": "pnpm policy:replay -- --check",
+    "exitCode": 0,
+    "stdout": "> eurorollup-settlement-lab@1.2.1 policy:replay /root/projects/eurorollup-settlement-lab\n> tsx packages/policy-lab/src/cli.ts replay \"--\" \"--check\"\n\nEuroRollup Policy Lab — P01 Friday cutoff comparison\n  P01 branches: baseline Friday close spendable 1400000000, reserved 0, units 6250000\n  P01 branches: candidate Friday close spendable 1400000000, reserved 300000000, units 3125000\n  orders: 2, changed dealing date: 1, extra reserved at Friday close: 300000000\n  boundary cases: 6/6 pass\n  comparison digest: e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a\n  pack digest:       af9c00a8537134757479b5c69d78e6108b00858a924776320c2681454ead8d33\n  OK   evidence/policy-lab/p01-comparison.json matches a fresh replay\n  OK   evidence/policy-lab/manifest.json matches a fresh replay",
+    "stderr": "",
+    "p01ComparisonDigest": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+    "inferenceDisabled": true,
+    "reviewedP01Outcome": {
+      "comparisonDigest": "e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a",
+      "fixtureHash": "bf486c0f2f6ae0b592ff6db19436947e4540607540f379f3011707f5b4920692",
+      "baselinePolicyHash": "67e5a54fa452fb205883ed4222eb9a2cde1b5d2491de1f1e37c1f35323828b2c",
+      "candidatePolicyHash": "00a9557f10e7ef3ac1e809199ef553518968197cecbce8e525c3f9dfffdc89ca"
+    }
+  },
+  "failureBehavior": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-failure-behavior",
+    "cases": [
+      {
+        "id": "MODEL_UNAVAILABLE",
+        "expectedCode": "MODEL_UNAVAILABLE",
+        "observed": {
+          "status": 503,
+          "code": "MODEL_UNAVAILABLE",
+          "retryAfter": "30",
+          "message": "scripted unavailable"
+        },
+        "passed": true
+      },
+      {
+        "id": "MODEL_TIMEOUT",
+        "expectedCode": "MODEL_TIMEOUT",
+        "observed": {
+          "status": 503,
+          "code": "MODEL_TIMEOUT",
+          "retryAfter": "30",
+          "message": "The model did not answer within 15000 ms on 2 attempts"
+        },
+        "passed": true
+      },
+      {
+        "id": "MODEL_OUTPUT_INVALID",
+        "expectedCode": "MODEL_OUTPUT_INVALID",
+        "observed": {
+          "status": 503,
+          "code": "MODEL_OUTPUT_INVALID",
+          "retryAfter": "30",
+          "message": "The model did not return a valid proposal after 2 attempts"
+        },
+        "passed": true
+      },
+      {
+        "id": "STALE_REVISION",
+        "expectedCode": "STALE_REVISION",
+        "observed": {
+          "status": 409,
+          "code": "STALE_REVISION"
+        },
+        "passed": true
+      },
+      {
+        "id": "RECORDED_AND_MANUAL_ALTERNATIVES",
+        "observed": {
+          "recordedStatus": 201,
+          "manualStatus": 201
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "uiAlternatives": {
+      "recordedPreset": true,
+      "manualEditor": true,
+      "text": "If the model is unavailable, the recorded preset and manual editor stay usable."
+    },
+    "notes": [
+      "Scripted ports are used only for the failure-behaviour tests; the 40-prompt evaluation itself uses the genuine local Ollama adapter."
+    ]
+  },
+  "unchangedState": {
+    "beforePortfolio": {
+      "accountId": "investor-ada",
+      "displayName": "Ada (synthetic, verified)",
+      "persona": "verified",
+      "asOf": "2026-11-20T15:00:00Z",
+      "dataMode": "local-fixture",
+      "blockHash": null,
+      "balances": {
+        "dEUR": {
+          "availableBase": "1000000000",
+          "reservedBase": "0"
+        },
+        "tWETH": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        },
+        "eFUND": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        }
+      },
+      "markedValueBase": "1000000000",
+      "marks": [
+        {
+          "assetId": "tWETH",
+          "priceBase": "2000000000",
+          "source": "dealer-fixture-quote",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        },
+        {
+          "assetId": "eFUND",
+          "priceBase": "100000000",
+          "source": "indicative-fixture-nav",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        }
+      ],
+      "excludedHoldings": [],
+      "pendingOrders": []
+    },
+    "afterPortfolio": {
+      "accountId": "investor-ada",
+      "displayName": "Ada (synthetic, verified)",
+      "persona": "verified",
+      "asOf": "2026-11-20T15:00:00Z",
+      "dataMode": "local-fixture",
+      "blockHash": null,
+      "balances": {
+        "dEUR": {
+          "availableBase": "1000000000",
+          "reservedBase": "0"
+        },
+        "tWETH": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        },
+        "eFUND": {
+          "availableBase": "0",
+          "reservedBase": "0"
+        }
+      },
+      "markedValueBase": "1000000000",
+      "marks": [
+        {
+          "assetId": "tWETH",
+          "priceBase": "2000000000",
+          "source": "dealer-fixture-quote",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        },
+        {
+          "assetId": "eFUND",
+          "priceBase": "100000000",
+          "source": "indicative-fixture-nav",
+          "asOf": "2026-11-20T15:00:00Z",
+          "stale": false
+        }
+      ],
+      "excludedHoldings": [],
+      "pendingOrders": []
+    },
+    "beforeOrders": [],
+    "afterOrders": [],
+    "portfolioUnchanged": true,
+    "orderJournalUnchanged": true,
+    "activePolicyDigest": "67e5a54fa452fb205883ed4222eb9a2cde1b5d2491de1f1e37c1f35323828b2c",
+    "walletState": "no wallet signing path exists in the scenario simulation; this recorded run does not touch an onchain wallet",
+    "passed": true,
+    "activePolicyUnchanged": true,
+    "liveOrderJournalUnchanged": true,
+    "walletStateUnchanged": true
+  },
+  "mockUsage": {
+    "evaluation": "genuine local Ollama adapter; no mock responses in the 40-prompt evaluation",
+    "failureTests": "scripted ports only",
+    "deterministicReplay": "recorded fixture, inference disabled"
+  },
+  "passed": false
+}
