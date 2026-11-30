@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "REL-01-release-attestation",
+  "generatedBy": "pnpm release:attest",
+  "generatedAt": "2026-11-30T11:56:19.523Z",
+  "tag": "v1.2.1",
+  "tagCommit": "b335406fcce5f56f67b20ac57a345c2409af5380",
+  "tagUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1",
+  "builtFromCommit": "438968b342f3132ca40e570b18cd6632968b2316",
+  "builtFromCommitRole": "The film, public-check record and downloadable archive were produced from this release-code commit.",
+  "carriedMedia": {
+    "carried": false,
+    "filmVersion": "1.2.1",
+    "releaseVersion": "1.2.1",
+    "note": null
+  },
+  "tagRelationship": {
+    "kind": "evidence-and-metadata-only",
+    "diffFiles": [
+      {
+        "status": "M",
+        "path": "evidence/a08/public-release.json"
+      },
+      {
+        "status": "M",
+        "path": "evidence/a08/release-package.json"
+      },
+      {
+        "status": "M",
+        "path": "evidence/rel/line-endings.json"
+      },
+      {
+        "status": "M",
+        "path": "evidence/release-checks.json"
+      }
+    ],
+    "note": "The tag adds evidence/metadata files on top of the build commit; the downloadable archive contains the build-commit source and is not described as the exact tagged tree."
+  },
+  "artifacts": {
+    "package": {
+      "fileName": "eurollup-settlement-lab-1.2.1.tar.gz",
+      "sha256": "c11ceb989e21fefdb77217ac06422ed235478cfae5fcdfaa6921a2922d603151",
+      "bytes": 19029389,
+      "manifestDigest": "3611c3621efced64eac0bb5965307c9f9c3906f520ba0fae40d48a03e2a3363c",
+      "manifestFileCount": 525,
+      "builtFromCommit": "438968b342f3132ca40e570b18cd6632968b2316",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/eurollup-settlement-lab-1.2.1.tar.gz",
+      "exactTaggedTree": false
+    },
+    "film": {
+      "fileName": "release-film.mp4",
+      "sha256": "eb7823754166de35fcf2d5c652c131e89dcb1e44797293f201970ad9e8ab57ab",
+      "bytes": 3340846,
+      "frameCount": 1800,
+      "durationSeconds": 60,
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film.mp4",
+      "builtFromCommit": "61ce7d04051f2bf1d1353e61f66706218276e3c5"
+    },
+    "captions": {
+      "fileName": "release-film.vtt",
+      "sha256": "04d24f32b54fb663e8bab35a3633d627667a449e03476bd12728d63d82d91182",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film.vtt"
+    },
+    "transcript": {
+      "fileName": "release-film-transcript.md",
+      "sha256": "24e9bf2621c701d71fa117cae1740e8bb8eff398fa08f79468ba17283bfd7936",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film-transcript.md"
+    }
+  },
+  "source": {
+    "commit": "b335406fcce5f56f67b20ac57a345c2409af5380",
+    "repository": "https://github.com/SergeyGer/eurorollup-settlement-lab",
+    "publicReplay": "https://sergeyger.github.io/eurorollup-settlement-lab/"
+  },
+  "localArtifacts": {
+    "filmPresent": true,
+    "filmSha256": "eb7823754166de35fcf2d5c652c131e89dcb1e44797293f201970ad9e8ab57ab",
+    "filmShaMatchesMetadata": true
+  },
+  "checks": [
+    {
+      "id": "tag-commit",
+      "description": "publication tag resolves to a commit",
+      "passed": true,
+      "detail": "b335406fcce5f56f67b20ac57a345c2409af5380"
+    },
+    {
+      "id": "build-tag-diff",
+      "description": "only evidence, media, documentation and supporting tooling files differ between the build commit and the tag",
+      "passed": true,
+      "detail": "evidence/a08/public-release.json, evidence/a08/release-package.json, evidence/rel/line-endings.json, evidence/release-checks.json"
+    },
+    {
+      "id": "archive-source",
+      "description": "archive records the build commit and is not claimed as the tagged tree",
+      "passed": true,
+      "detail": "archive commit 438968b342f3132ca40e570b18cd6632968b2316, manifest 525 files"
+    },
+    {
+      "id": "media-source",
+      "description": "film metadata digest is valid for this release and its own build commit is recorded",
+      "passed": true,
+      "detail": "film eb7823754166… version 1.2.1 builtFrom 61ce7d04051f…"
+    }
+  ],
+  "passed": true,
+  "notes": [
+    "The earlier-source archive is recorded with exactTaggedTree=false instead of being described as the tagged tree.",
+    "SHA-256 values are copied from the committed film metadata and package verification record.",
+    "The media artifact belongs to this release build commit.",
+    "The release page and asset URLs are verified signed out by pnpm check:links."
+  ]
+}

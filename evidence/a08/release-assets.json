@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "reportId": "S22-release-assets-v1.2.0",
+  "reportId": "S22-release-assets-v1.2.1",
   "generatedBy": "pnpm release:assets",
-  "generatedAt": "2026-11-28T16:30:21.950Z",
-  "tag": "v1.2.0",
-  "version": "1.2.0",
-  "commit": "ref: refs/heads/step/S22-release-prep",
+  "generatedAt": "2026-11-30T11:56:22.141Z",
+  "tag": "v1.2.1",
+  "version": "1.2.1",
+  "commit": "ref: refs/heads/step/S27-release-evidence-v121",
   "files": [
     {
       "name": "acceptance.json",
@@ -14,15 +14,21 @@
       "source": "evidence/s22/acceptance.json"
     },
     {
-      "name": "eurollup-settlement-lab-1.2.0.tar.gz",
-      "sha256": "2c4cdf43f785881fc2ec75b4a46649edc4c7bf1e41c8770608c92b13c7151f54",
-      "bytes": 13758287,
-      "source": "release/eurollup-settlement-lab-1.2.0.tar.gz"
+      "name": "eurollup-settlement-lab-1.2.1.tar.gz",
+      "sha256": "c11ceb989e21fefdb77217ac06422ed235478cfae5fcdfaa6921a2922d603151",
+      "bytes": 19029389,
+      "source": "release/eurollup-settlement-lab-1.2.1.tar.gz"
+    },
+    {
+      "name": "film-frame-index.json",
+      "sha256": "b3b7361fe1b30025608f341846b84d54a7d21fc59c5c9b353f1ae22b9b8338be",
+      "bytes": 8640,
+      "source": "media/film/frame-index.json"
     },
     {
       "name": "film-metadata.json",
-      "sha256": "3c4f999234607b4736a9ab98e72ff68b0a911101d51182626a6b447aae47f6a5",
-      "bytes": 7859,
+      "sha256": "09460058e9b5e09547e84c00d976d8b35d035a6643eab719e5e487f126cebef0",
+      "bytes": 10567,
       "source": "media/film/film-metadata.json"
     },
     {
@@ -39,20 +45,20 @@
     },
     {
       "name": "public-release.json",
-      "sha256": "bd7fde7fc7a286590b8cb01af19080d49efeee44992085896b8e65bc7e665414",
-      "bytes": 7534,
+      "sha256": "9635c4b15ff8d017119577d215b177a829f14b217454a1d2309ca26e8b77ea9d",
+      "bytes": 8871,
       "source": "evidence/a08/public-release.json"
     },
     {
-      "name": "release-attestation-v1.2.0.json",
-      "sha256": "6360846686dc914fac2cb7851f59b4093f56a6b3f4925ca99290e8f6e3ddc56f",
-      "bytes": 5712,
-      "source": "evidence/release-attestation-v1.2.0.json"
+      "name": "release-attestation-v1.2.1.json",
+      "sha256": "9cb37369790a10c81ff676d115fbdbdac804865609e274b8ef927537b5d12c7d",
+      "bytes": 4648,
+      "source": "evidence/release-attestation-v1.2.1.json"
     },
     {
       "name": "release-checks.json",
-      "sha256": "07174a026231c46dbdebabe05ce3c51affe2aae10b50990ba958bfbb6b16882d",
-      "bytes": 48668,
+      "sha256": "43f6274eda6961c602ac566c4ee0f7d2b8a3e7a4875f3e3f4c203ce77f724af9",
+      "bytes": 50377,
       "source": "evidence/release-checks.json"
     },
     {
@@ -63,8 +69,8 @@
     },
     {
       "name": "release-film.mp4",
-      "sha256": "e0674bf476e4535c23f741ef18054d877446a4918da3df2f98b96bf0b762cde4",
-      "bytes": 8376057,
+      "sha256": "eb7823754166de35fcf2d5c652c131e89dcb1e44797293f201970ad9e8ab57ab",
+      "bytes": 3340846,
       "source": "media/film/release-film.mp4"
     },
     {
@@ -75,9 +81,15 @@
     },
     {
       "name": "release-package.json",
-      "sha256": "5ba3b894b2554ef332112be12cf5fbd991e59668a84b3ecefc228fbc15ea0ee3",
+      "sha256": "10eae0ca46ed25062cdde4eb0df087fe1e2f98c6b44b37db504532e0270a9524",
       "bytes": 1038,
       "source": "evidence/a08/release-package.json"
+    },
+    {
+      "name": "s27-film-evidence.json",
+      "sha256": "09a619c43d3c0cb56964409c436fb9f8ed4c83e162f4967599fda85ca9c86e67",
+      "bytes": 25068,
+      "source": "evidence/s27/film.json"
     },
     {
       "name": "social-preview-1280x640.png",
@@ -87,8 +99,8 @@
     },
     {
       "name": "checksums.txt",
-      "sha256": "4ee66be7b7bc096142f11df52a9dee76187d2cfeaba2de379547d971a20e7bdd",
-      "bytes": 1149,
+      "sha256": "aa877853d108a6e06765db5cb5fd152ceb79c62a44a79b663f4cd6f507e8c08a",
+      "bytes": 1326,
       "source": "generated"
     }
   ],

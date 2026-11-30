@@ -3,17 +3,17 @@
   "reportId": "S25-PUB-03-public-version-consistency",
   "packId": "S25",
   "generatedBy": "pnpm check:public-versions",
-  "generatedAt": "2026-11-30T10:47:00.490Z",
-  "commit": "7b709b24c1f19fe9e1474d9362aab005e956a10f",
+  "generatedAt": "2026-11-30T11:56:45.229Z",
+  "commit": "b335406fcce5f56f67b20ac57a345c2409af5380",
   "current": {
-    "tag": "v1.2.0",
-    "version": "1.2.0",
-    "releaseUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0",
-    "mediaSourceTag": "v1.1.0"
+    "tag": "v1.2.1",
+    "version": "1.2.1",
+    "releaseUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1",
+    "mediaSourceTag": "v1.2.1"
   },
   "wiki": {
     "method": "git-clone",
-    "revision": "b7b066a9f8529ff02db6bd26dfcfdc8f386ec53e",
+    "revision": "f8f43ccc2554953a12692317ee635391a1f05566",
     "pages": [
       "Home",
       "Status",
@@ -29,7 +29,7 @@
       "url": "https://raw.githubusercontent.com/wiki/SergeyGer/eurorollup-settlement-lab/Home.md",
       "status": 200,
       "reachable": true,
-      "bytes": 5740,
+      "bytes": 6206,
       "staleMediaLinks": [],
       "releaseClaim": null,
       "firstCurrentMediaLink": null,
@@ -40,7 +40,7 @@
       "url": "https://raw.githubusercontent.com/wiki/SergeyGer/eurorollup-settlement-lab/Status.md",
       "status": 200,
       "reachable": true,
-      "bytes": 2025,
+      "bytes": 2566,
       "staleMediaLinks": [],
       "releaseClaim": null,
       "firstCurrentMediaLink": null,
@@ -51,11 +51,11 @@
       "url": "https://raw.githubusercontent.com/wiki/SergeyGer/eurorollup-settlement-lab/Release-Film.md",
       "status": 200,
       "reachable": true,
-      "bytes": 4432,
+      "bytes": 4520,
       "staleMediaLinks": [],
       "releaseClaim": null,
       "firstCurrentMediaLink": {
-        "tag": "v1.2.0",
+        "tag": "v1.2.1",
         "asset": "release-film.mp4",
         "section": "Watch the current film"
       },
@@ -88,7 +88,7 @@
       "url": "https://raw.githubusercontent.com/wiki/SergeyGer/eurorollup-settlement-lab/Roadmap.md",
       "status": 200,
       "reachable": true,
-      "bytes": 4328,
+      "bytes": 4422,
       "staleMediaLinks": [],
       "releaseClaim": null,
       "firstCurrentMediaLink": null,
@@ -97,28 +97,28 @@
   ],
   "probes": [
     {
-      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0"
+      "finalUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1"
     },
     {
-      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film.mp4",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film.mp4",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/75f09977-72cc-4720-8e17-4ebf924c9b20"
+      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/1f4aaa7d-7288-4ba7-96ad-c204c9cfa495"
     },
     {
-      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film.vtt",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film.vtt",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/b8096bdc-7074-445b-9c2a-27ec8962bdc8"
+      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/b87da89b-ad5c-4a0c-a3ac-2286582d1e20"
     },
     {
-      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film-transcript.md",
+      "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film-transcript.md",
       "status": 200,
       "ok": true,
-      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/25725bb4-8c6b-4cea-aff2-40795a6a273a"
+      "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1471624059/2bf83c69-15a1-4ecd-8f1a-cc3d0b833e49"
     },
     {
       "url": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=film",
@@ -138,20 +138,20 @@
       "id": "current-reference",
       "description": "the declared current release reference is internally consistent",
       "expected": "tag, version and release URL agree",
-      "observed": "tag=v1.2.0; version=1.2.0; url=https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0",
+      "observed": "tag=v1.2.1; version=1.2.1; url=https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1",
       "passed": true
     },
     {
       "id": "media-reference",
       "description": "the declared media URLs use the current release",
-      "expected": "all film media under v1.2.0",
-      "observed": "[\"v1.2.0\"]",
+      "expected": "all film media under v1.2.1",
+      "observed": "[\"v1.2.1\"]",
       "passed": true
     },
     {
       "id": "readme-current-tag",
       "description": "README names the current release and release URL",
-      "expected": "v1.2.0 and https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0",
+      "expected": "v1.2.1 and https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1",
       "observed": "tag present=true; url present=true",
       "passed": true
     },
@@ -179,14 +179,14 @@
     {
       "id": "wiki-Home-stale",
       "description": "the Home Wiki page has no stale current-intent film media link",
-      "expected": "film links under v1.2.0 outside archive sections",
+      "expected": "film links under v1.2.1 outside archive sections",
       "observed": "none",
       "passed": true
     },
     {
       "id": "wiki-Home-current-tag",
       "description": "the Home Wiki page names the current release",
-      "expected": "v1.2.0",
+      "expected": "v1.2.1",
       "observed": "current=true; claim=null",
       "passed": true
     },
@@ -200,14 +200,14 @@
     {
       "id": "wiki-Status-stale",
       "description": "the Status Wiki page has no stale current-intent film media link",
-      "expected": "film links under v1.2.0 outside archive sections",
+      "expected": "film links under v1.2.1 outside archive sections",
       "observed": "none",
       "passed": true
     },
     {
       "id": "wiki-Status-current-tag",
       "description": "the Status Wiki page names the current release",
-      "expected": "v1.2.0",
+      "expected": "v1.2.1",
       "observed": "current=true; claim=null",
       "passed": true
     },
@@ -221,15 +221,15 @@
     {
       "id": "wiki-Release-Film-stale",
       "description": "the Release-Film Wiki page has no stale current-intent film media link",
-      "expected": "film links under v1.2.0 outside archive sections",
+      "expected": "film links under v1.2.1 outside archive sections",
       "observed": "none",
       "passed": true
     },
     {
       "id": "wiki-Release-Film-first-media",
       "description": "the first current-intent film media link on the Wiki film page points at the current release",
-      "expected": "v1.2.0",
-      "observed": "v1.2.0/release-film.mp4",
+      "expected": "v1.2.1",
+      "observed": "v1.2.1/release-film.mp4",
       "passed": true
     },
     {
@@ -242,14 +242,14 @@
     {
       "id": "wiki-Public-Replay-stale",
       "description": "the Public-Replay Wiki page has no stale current-intent film media link",
-      "expected": "film links under v1.2.0 outside archive sections",
+      "expected": "film links under v1.2.1 outside archive sections",
       "observed": "none",
       "passed": true
     },
     {
       "id": "wiki-Public-Replay-current-tag",
       "description": "the Public-Replay Wiki page is aligned with the current release",
-      "expected": "v1.2.0",
+      "expected": "v1.2.1",
       "observed": "current=true",
       "passed": true
     },
@@ -263,14 +263,14 @@
     {
       "id": "wiki-Release-Verification-stale",
       "description": "the Release-Verification Wiki page has no stale current-intent film media link",
-      "expected": "film links under v1.2.0 outside archive sections",
+      "expected": "film links under v1.2.1 outside archive sections",
       "observed": "none",
       "passed": true
     },
     {
       "id": "wiki-Release-Verification-current-tag",
       "description": "the Release-Verification Wiki page is aligned with the current release",
-      "expected": "v1.2.0",
+      "expected": "v1.2.1",
       "observed": "current=true",
       "passed": true
     },
@@ -284,7 +284,7 @@
     {
       "id": "wiki-Roadmap-stale",
       "description": "the Roadmap Wiki page has no stale current-intent film media link",
-      "expected": "film links under v1.2.0 outside archive sections",
+      "expected": "film links under v1.2.1 outside archive sections",
       "observed": "none",
       "passed": true
     },
@@ -296,29 +296,29 @@
       "passed": true
     },
     {
-      "id": "public-v1.2.0",
-      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0… resolves",
+      "id": "public-v1.2.1",
+      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1… resolves",
       "expected": "HTTP 200",
       "observed": "HTTP 200",
       "passed": true
     },
     {
       "id": "public-release-film.mp4",
-      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-fi… resolves",
+      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-fi… resolves",
       "expected": "HTTP 200",
       "observed": "HTTP 200",
       "passed": true
     },
     {
       "id": "public-release-film.vtt",
-      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-fi… resolves",
+      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-fi… resolves",
       "expected": "HTTP 200",
       "observed": "HTTP 200",
       "passed": true
     },
     {
       "id": "public-release-film-transcript.md",
-      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-fi… resolves",
+      "description": "the public destination https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-fi… resolves",
       "expected": "HTTP 200",
       "observed": "HTTP 200",
       "passed": true
