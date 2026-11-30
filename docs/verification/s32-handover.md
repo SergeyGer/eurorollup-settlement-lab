@@ -14,7 +14,7 @@ The release decision is recorded as **withheld**, not claimed as passed.
 | Order trace (versioned SDK/API export, canonical observations, T1–T6) | qualified | Sponsored order → EntryPoint → `OrderSettled` → L2 block → blob → beacon slot, independent deriving verifier match; T1–T6 + recovery 7/7; five negative controls rejected with first failing fields (`evidence/s28`, `evidence/s29`). |
 | Cost and latency (paired workload, six raw runs, rebuild, selection) | qualified | Contract-backed 200-order runs: p95 29 878 ms / 29 911 ms (nearest-rank, n=600 each); mean L1 wei per success 20.995e12 / 15.110e12; corrected 12-block selection, changed from the historical four-block baseline; tables rebuild from the six raw files (`evidence/s30`). |
 | Policy evaluation (frozen set, 40 labelled results, thresholds) | **incomplete** | AI-01 not passed: held-out set 2.0.0 with genuine qwen2.5:7b at 180 s operator deadline gave 19/20 valid, 6/10 incomplete, 8/10 unsupported (thresholds 18/20, 10/10, 10/10). The product model cannot complete within the 15 s product deadline on this CPU-only host. Failure behaviour, stale revision, inference-disabled P01 replay and unchanged journal/policy/wallet state pass (`evidence/s31`). |
-| Portability (Linux and native Windows checkout, LF hashed text, binary media) | **incomplete** | Linux checkout verified with 0 CRLF/mixed offenders and byte-identical hashed evidence under an autocrlf simulation; a native Windows host was not available, so the native run is not claimed (`evidence/rel/line-endings.json`). |
+| Portability (Linux and native Windows checkout, LF hashed text, binary media) | qualified | Linux checkout: 0 CRLF/mixed offenders and byte-identical hashed evidence under an autocrlf simulation. Native Windows: real GitHub Actions `windows-latest` run executed type checking, tests, build, G01/P01 replays, policy verification, contract tests, OpenAPI/README guards, FILM-01/TRACE-01/acceptance/benchmark verifiers, benchmark rebuild and line-endings check — all successful (`evidence/s32/windows-portability.json`). |
 | Deferred user study (five-person usability pilot) | qualified | Owner-approved deferral remains visible; published script and accessibility checklist are the fallback (`docs/verification/s12-*`). |
 
 ## Maintainer checklist
@@ -29,14 +29,13 @@ Run on the candidate revision in local synthetic-fixture / controlled-lane evide
 
 ## Release decision and blockers
 
-`releaseDecision: withheld` — `v1.3.0` is not tagged or published. Blocking conditions:
+`releaseDecision: withheld` — `v1.3.0` is not tagged or published. The only remaining blocker is:
 
-1. **AI-01** strict held-out thresholds are not met by any genuine local model that completes on
-   this CPU-only host; the product model qwen3:4b does not meet the 15 s deadline. Required
-   decision: faster host/GPU, or explicit approval of a documented operator deadline/model
-   substitution, or a revision of the gate.
-2. **Native Windows** checkout has no host on this machine; only the LF/autocrlf simulation is
-   recorded. Required action: run the evidence checkout on native Windows and return the
-   command/exit-code record, or approve recording it as an open follow-up.
+**AI-01** strict held-out thresholds are not met by any genuine local model that completes on
+this CPU-only host; the product model qwen3:4b does not meet the 15 s deadline. Required
+decision: faster host/GPU, or explicit approval of a documented operator deadline/model
+substitution, or a revision of the gate. Native Windows portability is now qualified by the
+real `windows-latest` run; the deferred five-person usability pilot remains visible and
+separate from the shipping gates.
 
 The deferred five-person usability pilot remains visible and separate from the shipping gates.
