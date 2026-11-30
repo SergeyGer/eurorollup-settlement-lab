@@ -7,6 +7,7 @@
  */
 import type {
   ClockState,
+  OrderTracePack,
   CreateQuoteInput,
   CreateScenarioDraftInput,
   EditScenarioDraftInput,
@@ -21,6 +22,7 @@ import type {
   Portfolio,
   PortfolioSummary,
   Quote,
+  RunEvidence,
   ScenarioDraft,
   ScenarioRun,
   ScenarioRunAccepted,
@@ -274,6 +276,22 @@ export class SettlementApiClient {
     return this.request<ScenarioRun>(
       "GET",
       `/v1/scenario-runs/${encodeURIComponent(runId)}`,
+    );
+  }
+
+  /** Download the TRACE-01 pack for a traced sponsored order. */
+  async getTrace(runId: string): Promise<OrderTracePack> {
+    return this.request<OrderTracePack>(
+      "GET",
+      `/v1/traces/${encodeURIComponent(runId)}`,
+    );
+  }
+
+  /** Download the run evidence pack; traced runs include the TRACE-01 pack. */
+  async getRunEvidence(runId: string): Promise<RunEvidence> {
+    return this.request<RunEvidence>(
+      "GET",
+      `/v1/runs/${encodeURIComponent(runId)}/evidence`,
     );
   }
 

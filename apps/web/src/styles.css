@@ -1663,3 +1663,17 @@ body {
     padding-right: 8px;
   }
 }
+
+/* --- TRACE-01 read-only order trace view (S28) --- */
+.trace-view {
+  display: grid;
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px clamp(12px, 3vw, 32px) 48px;
+}
+.trace-view .panel { margin: 0; }
+@media (max-width: 640px) {
+  .trace-view .receipt-row { grid-template-columns: minmax(0, 1fr); }
+  .trace-view .mono { overflow-wrap: anywhere; }
+}

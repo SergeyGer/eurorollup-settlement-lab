@@ -79,6 +79,7 @@ export interface ApiConfigOptions {
   readonly ollamaModel?: string;
   readonly modelTimeoutMs?: number;
   readonly chainWitnessPath?: string | null;
+  readonly tracePackPath?: string | null;
 }
 
 export interface ApiConfig {
@@ -104,6 +105,7 @@ export interface ApiConfig {
   readonly modelSeed: number;
   readonly modelTimeoutMs: number;
   readonly chainWitnessPath: string | null;
+  readonly tracePackPath: string | null;
 }
 
 /** Repository root, resolved from this module rather than the process cwd. */
@@ -158,6 +160,10 @@ export function createApiConfig(options: ApiConfigOptions = {}): ApiConfig {
     chainWitnessPath:
       options.chainWitnessPath ??
       (process.env["CHAIN_WITNESS_PATH"] === undefined ? null : process.env["CHAIN_WITNESS_PATH"]),
+    tracePackPath:
+      options.tracePackPath ??
+      process.env["TRACE_PACK_PATH"] ??
+      "evidence/s28/trace-pack.json",
   };
 }
 

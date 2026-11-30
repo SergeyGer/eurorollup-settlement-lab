@@ -22,6 +22,7 @@ import {
   RECEIPT_ORDER_IDS,
 } from "./navigation.js";
 import { ReceiptView } from "./ReceiptView.js";
+import { TraceView } from "./TraceView.js";
 import {
   fixtureInfo,
   g01Replay,
@@ -668,12 +669,17 @@ export function App(): JSX.Element {
         <button type="button" className={view === "film" ? "active" : ""} onClick={() => navigate("film")}>
           Release film
         </button>
+        <button type="button" className={view === "trace" ? "active" : ""} onClick={() => navigate("trace")}>
+          Order trace
+        </button>
         <a className="badge badge-link" href="?view=receipt&order=G01-SPOT-01" onClick={(event) => { event.preventDefault(); navigate("receipt"); }}>
           Example receipt
         </a>
       </nav>
 
-      {view === "receipt" ? (
+      {view === "trace" ? (
+        <TraceView />
+      ) : view === "receipt" ? (
         <ReceiptView orderId={receiptOrderId} />
       ) : view === "live" ? (
         <LiveLab />

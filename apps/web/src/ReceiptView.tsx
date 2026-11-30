@@ -9,7 +9,7 @@
 import { formatDisplayAmount, parseBaseUnits, type Receipt } from "@eurorollup/dealing";
 import goldenRun from "../../../evidence/g01/golden-run.json";
 import { g01Replay } from "./data/replay.js";
-import { RECEIPT_ORDER_IDS, type ReceiptOrderId } from "./navigation.js";
+import { RECEIPT_ORDER_IDS, withView, type ReceiptOrderId } from "./navigation.js";
 
 const EVIDENCE_PACK_URL = "https://github.com/SergeyGer/eurorollup-settlement-lab/blob/main/evidence/g01/golden-run.json";
 
@@ -176,6 +176,10 @@ export function ReceiptView({ orderId }: { orderId: ReceiptOrderId }): JSX.Eleme
         </table>
       </div>
       <div className="panel receipt-view-actions">
+        <p className="notes-small">
+          Sponsored execution: follow one G01 purchase from its SDK order to the L1 blob in the{" "}
+          <a href={withView(window.location.search, "trace")}>sponsored order trace</a>.
+        </p>
         <a className="jump-link" href="?view=portfolio&fixture=G01#replay/g01/0">← Back to the seeded G01 portfolio</a>
         <span className="receipt-next">Other example receipts: {RECEIPT_ORDER_IDS.filter((candidate) => candidate !== orderId).map((candidate) => (
           <a key={candidate} className="receipt-evidence-link" href={`?view=receipt&order=${candidate}`}>{candidate}</a>
