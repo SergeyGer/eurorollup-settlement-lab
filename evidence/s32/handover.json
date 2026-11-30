@@ -1,0 +1,405 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S32-HANDOVER-RELEASE-EVIDENCE",
+  "generatedBy": "pnpm s32:handover",
+  "generatedAt": "2026-11-30T17:20:18.185Z",
+  "candidateCommit": "94d261b425ee41ac99288599cfef72791e31d585",
+  "candidateTag": null,
+  "currentPublishedRelease": {
+    "schemaVersion": "1.0.0",
+    "tag": "v1.2.1",
+    "version": "1.2.1",
+    "releaseUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1",
+    "latestReleaseUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/latest",
+    "publicReplayUrl": "https://sergeyger.github.io/eurorollup-settlement-lab/",
+    "entryPoints": {
+      "film": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=film",
+      "portfolio": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=portfolio&fixture=G01#replay/g01/0",
+      "policy": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=policy&fixture=P01",
+      "receipt": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=receipt&order=G01-SPOT-01"
+    },
+    "media": {
+      "sourceTag": "v1.2.1",
+      "mp4": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film.mp4",
+      "vtt": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film.vtt",
+      "transcript": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/release-film-transcript.md",
+      "metadata": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.1/film-metadata.json",
+      "poster": "https://raw.githubusercontent.com/SergeyGer/eurorollup-settlement-lab/main/media/social-preview/approved-1280x640.png"
+    },
+    "wiki": {
+      "repository": "https://github.com/SergeyGer/eurorollup-settlement-lab/wiki",
+      "pages": [
+        "Home",
+        "Status",
+        "Release-Film",
+        "Public-Replay",
+        "Release-Verification",
+        "Roadmap"
+      ],
+      "releaseFilm": "https://github.com/SergeyGer/eurorollup-settlement-lab/wiki/Release-Film"
+    },
+    "archive": {
+      "mediaTags": [
+        "v1.2.0",
+        "v1.1.0",
+        "v1.0.0"
+      ]
+    }
+  },
+  "environment": {
+    "node": "v22.23.3",
+    "pnpm": "9.15.4",
+    "platform": "linux",
+    "arch": "x64",
+    "os": "Linux ubuntu-16gb-fsn1-2 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "runMode": "local synthetic fixture + controlled local OP Stack devnet / consensus lane evidence checkouts"
+  },
+  "maintainerChecklist": {
+    "commands": [
+      {
+        "id": "typecheck",
+        "command": "pnpm typecheck",
+        "exitCode": 0,
+        "durationMs": 22950,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 typecheck /root/projects/eurorollup-settlement-lab\n> tsc -p packages/dealing/tsconfig.json --noEmit && tsc -p packages/policy-lab/tsconfig.json --noEmit && tsc -p packages/economics/tsconfig.json --noEmit && tsc -p packages/eligibility/tsconfig.json --noEmit && tsc -p packages/sdk/tsconfig.json --noEmit && tsc -p apps/api/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:37.535Z"
+      },
+      {
+        "id": "tests",
+        "command": "pnpm test",
+        "exitCode": 0,
+        "durationMs": 8480,
+        "stdoutTail": "\n Test Files  28 passed (28)\n      Tests  231 passed (231)\n   Start at  17:19:38\n   Duration  7.19s (tests 71%, import 22%, transform 6%, worker 1%)\n\n    Isolate  28 workers spawned · ~302ms startup each (spawn + environment, per file)\n             at least ~907ms faster with isolate: false — reuses workers across files instead of one per file",
+        "stderrTail": "(node:950123) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:950115) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:950121) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:950198) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "recordedAt": "2026-11-30T17:19:46.016Z"
+      },
+      {
+        "id": "web-build",
+        "command": "pnpm build",
+        "exitCode": 0,
+        "durationMs": 3051,
+        "stdoutTail": "dist/assets/acvm_js_bg-D_Jg3KxI.wasm          3,050.25 kB │ gzip:   862.55 kB\ndist/assets/index-NqCa9Lnu.css                   22.07 kB │ gzip:     4.48 kB\ndist/assets/prover-DCrnshZ4.js                  325.70 kB │ gzip:    81.46 kB │ map: 1,266.96 kB\ndist/assets/index-DVZ3twqP.js                   384.34 kB │ gzip:   107.93 kB │ map:   894.14 kB\ndist/assets/barretenberg-nKFMAszq.js          5,411.74 kB │ gzip: 4,040.41 kB │ map: 5,412.04 kB\ndist/assets/barretenberg-threads-CaKDmM8U.js  5,414.10 kB │ gzip: 4,041.14 kB │ map: 5,414.41 kB\n\n✓ built in 1.12s",
+        "stderrTail": "[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "recordedAt": "2026-11-30T17:19:49.067Z"
+      },
+      {
+        "id": "g01-p01-replay",
+        "command": "pnpm policy:replay -- --check",
+        "exitCode": 0,
+        "durationMs": 1039,
+        "stdoutTail": "  P01 branches: baseline Friday close spendable 1400000000, reserved 0, units 6250000\n  P01 branches: candidate Friday close spendable 1400000000, reserved 300000000, units 3125000\n  orders: 2, changed dealing date: 1, extra reserved at Friday close: 300000000\n  boundary cases: 6/6 pass\n  comparison digest: e983c7c3a4b0bb19da3e3fa81d83cce69d98f5a84e9253d8b61da3df9a01681a\n  pack digest:       af9c00a8537134757479b5c69d78e6108b00858a924776320c2681454ead8d33\n  OK   evidence/policy-lab/p01-comparison.json matches a fresh replay\n  OK   evidence/policy-lab/manifest.json matches a fresh replay",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:50.106Z"
+      },
+      {
+        "id": "policy-verify",
+        "command": "pnpm policy:verify",
+        "exitCode": 0,
+        "durationMs": 1147,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 policy:verify /root/projects/eurorollup-settlement-lab\n> tsx packages/policy-lab/src/cli.ts verify\n\nEuroRollup Policy Lab — verify evidence/policy-lab (pack policy-lab-p01)\nOK   evidence/policy-lab verified: file digests, comparison digest and replay match",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:51.253Z"
+      },
+      {
+        "id": "openapi-check",
+        "command": "pnpm api:openapi -- --check",
+        "exitCode": 0,
+        "durationMs": 2061,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 api:openapi /root/projects/eurorollup-settlement-lab\n> tsx apps/api/scripts/dump-openapi.ts \"--\" \"--check\"\n\nOK   docs/api/openapi.json matches the generated document",
+        "stderrTail": "(node:950544) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "recordedAt": "2026-11-30T17:19:53.314Z"
+      },
+      {
+        "id": "readme-guard",
+        "command": "pnpm check:readme",
+        "exitCode": 0,
+        "durationMs": 1065,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 check:readme /root/projects/eurorollup-settlement-lab\n> tsx scripts/check-readme.ts\n\nREADME guard passed: 70 lines, required first clicks present, long material delegated, move map complete.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:54.379Z"
+      },
+      {
+        "id": "contract-tests",
+        "command": "pnpm contracts:test",
+        "exitCode": 0,
+        "durationMs": 1063,
+        "stdoutTail": "[PASS] testPermitCannotBeReplayed() (gas: 123386)\n[PASS] testValidPermitAcceptedAndConsumed() (gas: 93251)\n[PASS] testWrongSelectorRejected() (gas: 64504)\n[PASS] testWrongSignerRejected() (gas: 63206)\n[PASS] testWrongTargetRejected() (gas: 62011)\nSuite result: ok. 10 passed; 0 failed; 0 skipped; finished in 14.73ms (29.92ms CPU time)\n\nRan 4 test suites in 24.67ms (52.05ms CPU time): 31 tests passed, 0 failed, 0 skipped (31 total tests)",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:55.442Z"
+      },
+      {
+        "id": "evidence-s15",
+        "command": "pnpm s15:verify",
+        "exitCode": 0,
+        "durationMs": 1119,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s15:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s15-evidence.ts\n\nS15 settlement slice verified: 5 contracts, 17 transactions, stages seed → spot → reserved → allocated → redeemed, canonical block 1214, final investor cash 597950000 base units, 2.125 eFUND",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:56.561Z"
+      },
+      {
+        "id": "evidence-s16",
+        "command": "pnpm s16:verify",
+        "exitCode": 0,
+        "durationMs": 1197,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s16:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s16-evidence.ts\n\nS16 onchain eligibility verified: 7 real proofs (ultra_honk_evm), Solidity verifier accepted them, root rotation blocked 29 transactions' worth of flow, recovery settled the reservation once, canonical block 1130",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:57.758Z"
+      },
+      {
+        "id": "evidence-s17",
+        "command": "pnpm s17:verify",
+        "exitCode": 0,
+        "durationMs": 1514,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s17:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s17-evidence.ts\n\nS17 sponsored order verified: ERC-4337 v0.7, 6 user operations (4 submitted), user charge zero, sponsor paid every bundle, included revert recorded, recovery matched the mined receipt, canonical block 481",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:19:59.272Z"
+      },
+      {
+        "id": "evidence-s18",
+        "command": "pnpm s18:verify",
+        "exitCode": 0,
+        "durationMs": 1798,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s18:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s18-evidence.ts\n\nS18 settlement pack verified: run order_692d8a3d-a40e-43c9-ace7-4ff88361757a, pack digest 3f768c4bd6c1…, chain tx 0x663d5cc0… log 3 at canonical block 318, tamper exit 1 with first mismatch",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:01.070Z"
+      },
+      {
+        "id": "evidence-s19",
+        "command": "pnpm s19:verify",
+        "exitCode": 0,
+        "durationMs": 1368,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s19:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s19-evidence.ts\n\nNET-01 verified: blob 0xd5594a07… on L1 block 530, beacon slot 531, 1 matched sidecar(s), deriving verifier matches activity block 1545, L1 finalized 535, withdrawal accel 302507+604912s",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:02.438Z"
+      },
+      {
+        "id": "evidence-s20",
+        "command": "pnpm s20:verify",
+        "exitCode": 0,
+        "durationMs": 1257,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s20:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s20-evidence.ts\n\nLED-01 verified: 3 orphaned events, 3 replayed, 3 duplicates skipped, noncanonical anchor rejected, restart equal, 9 audit entries, zero per-account differences at exact block hash",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:03.695Z"
+      },
+      {
+        "id": "evidence-s21",
+        "command": "pnpm s21:verify",
+        "exitCode": 0,
+        "durationMs": 1271,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s21:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s21-evidence.ts\n\nOPS-01 verified: 6 runs, selected setting 4 (miss=false), aggregate p95 4blk=68544ms, 12blk=68513ms\nOPS-02 verified: bundle allocation sum, OP-lane component receipts/residual, RPC failover, batcher pause/resume, indexer restore and timelocked 2-of-3 upgrade with forward recovery.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:04.966Z"
+      },
+      {
+        "id": "evidence-s22",
+        "command": "pnpm s22:verify",
+        "exitCode": 0,
+        "durationMs": 1280,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s22:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s22-acceptance.ts\n\nS22 acceptance verified: commit 8791b251ec63, 19/19 gates qualified, 0 incomplete, 0 failed, evidence digests match, public walkthrough reachable.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:06.246Z"
+      },
+      {
+        "id": "evidence-s24",
+        "command": "pnpm s24:verify",
+        "exitCode": 0,
+        "durationMs": 1112,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s24:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s24-navigation-evidence.ts\n\nPUB-02 verified: 4 direct destinations, 9 browser checks passed, 7 screenshots with matching digests, Wiki revision 5e758cd.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:07.358Z"
+      },
+      {
+        "id": "evidence-s25",
+        "command": "pnpm s25:verify",
+        "exitCode": 0,
+        "durationMs": 1019,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s25:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s25-public-versions.ts\n\nPUB-03 verified: current v1.2.1, 29 consistency checks, 6 Wiki pages, tested Wiki revision f8f43cc, 6 public probes.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:08.377Z"
+      },
+      {
+        "id": "evidence-s26",
+        "command": "pnpm s26:verify",
+        "exitCode": 0,
+        "durationMs": 1067,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s26:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s26-policy-evidence.ts\n\nUI-01 verified: summary e983c7c3a4b0…, F-1530 3.125000 → 3.000000, VERIFIED, 10 checks, keyboard + 390 px and download evidence recorded.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:09.444Z"
+      },
+      {
+        "id": "evidence-s27",
+        "command": "pnpm s27:verify",
+        "exitCode": 0,
+        "durationMs": 1094,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s27:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s27-film-evidence.ts\n\nFILM-01 verified: 1800 frames / 60.000 s H.264/AAC, 11/11 automated checks passed, 24 decoded stills, 4 measured holds, physical-device alternative owner-accepted with limitation recorded.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:10.539Z"
+      },
+      {
+        "id": "evidence-s28",
+        "command": "pnpm s28:verify",
+        "exitCode": 0,
+        "durationMs": 1076,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s28:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s28-trace.ts\n\nTRACE-01 verified: SDK order order_20e96718-d575-469e-b0ff-05206158a52f → userOp 0x07ff22f441… → OrderSettled → L2 block 98 → blob 0x3a260cde3d… → beacon slot 50 → L1 finalized 55; independent deriving verifier and exact-hash balances match; manifest 4f48a2a4e37c…; API/SDK extension recorded.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:11.615Z"
+      },
+      {
+        "id": "evidence-s29",
+        "command": "pnpm s29:verify",
+        "exitCode": 0,
+        "durationMs": 990,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s29:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s29-acceptance.ts\n\nS29 verified: T1–T6 + recovery 7/7, 5 negative cases rejected with first fields, sponsor/beneficiary costs separated, offline+online archives recorded; trace pack 4f48a2a4e37c….",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:12.605Z"
+      },
+      {
+        "id": "evidence-s30",
+        "command": "pnpm s30:verify",
+        "exitCode": 0,
+        "durationMs": 1059,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 s30:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-s30-benchmark.ts\n\nS30 verified: 6 raw runs × 200 contract-backed orders, 29878 ms / 29911 ms p95 (nearest-rank, n=600 per setting), mean costs 20995400029393 / 15109900021153 wei; selected 12 blocks; sample table rebuilt from raw.",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:13.664Z"
+      },
+      {
+        "id": "release-checks",
+        "command": "pnpm release:verify",
+        "exitCode": 0,
+        "durationMs": 1345,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 release:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-release-checks.ts\n\nS08 release checks verified on commit 438968b342f3: 8 pass, 1 pass with recorded limitations, 0 pending (A08), 0 failed",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:15.009Z"
+      },
+      {
+        "id": "release-attestation",
+        "command": "pnpm release:attest:verify",
+        "exitCode": 0,
+        "durationMs": 1217,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 release:attest:verify /root/projects/eurorollup-settlement-lab\n> tsx scripts/verify-release-attestation.ts\n\nnote: local film is version 1.2.1 and does not belong to v1.0.0; digest comparison skipped\nREL-01 release attestation verified: evidence/release-attestation.json tag v1.0.0 (9dbe565ee522) over build cb98283733d9, four evidence/metadata files, archive not claimed as the tagged tree",
+        "stderrTail": "",
+        "recordedAt": "2026-11-30T17:20:16.226Z"
+      },
+      {
+        "id": "line-endings-portability",
+        "command": "pnpm check:line-endings",
+        "exitCode": 0,
+        "durationMs": 1955,
+        "stdoutTail": "> eurorollup-settlement-lab@1.2.1 check:line-endings /root/projects/eurorollup-settlement-lab\n> tsx scripts/check-line-endings.ts\n\nline endings: 583 tracked files, offenders 0, passed=true",
+        "stderrTail": "Preparing worktree (detached HEAD 94d261b)",
+        "recordedAt": "2026-11-30T17:20:18.181Z"
+      }
+    ],
+    "failed": [],
+    "passed": true
+  },
+  "gates": [
+    {
+      "id": "public-entry-points",
+      "material": "README and Wiki revisions, destination table, clean-session screenshots, current release URLs",
+      "expected": "Poster, Watch, portfolio, P01 and receipt open the intended view directly; historical material is findable in the Wiki.",
+      "observed": "PUB-01/02/03 qualified: four direct destinations, nine browser checks (7 screenshots), current v1.2.1 declaration, 29/29 version-consistency checks, Wiki revision b7b066a/f8f43cc, 6 public probes.",
+      "evidence": [
+        "evidence/s24/public-navigation.json",
+        "evidence/s25/public-versions.json",
+        "docs/verification/s24-public-navigation.md",
+        "docs/verification/s25-version-consistency.md"
+      ],
+      "disposition": "qualified"
+    },
+    {
+      "id": "film-and-ui",
+      "material": "Final MP4, VTT, transcript, digest, frame-index sheet, representative stills, phone playback and listening record",
+      "expected": "Both G01 and P01 meet the frame holds; comparison evidence opens on screen; current film streams with captions off by default.",
+      "observed": "FILM-01 automated 11/11: 1800 frames / 60.000 s / 1920x1080 H.264/AAC, 24 decoded frames SSIM>=0.95, four measured holds, VTT off by default. Physical-phone playback/listening was not measured; the owner accepted the mobile-emulation fallback and the limitation is recorded.",
+      "evidence": [
+        "evidence/s27/film.json",
+        "evidence/s28/trace-view.json",
+        "media/film/film-metadata.json",
+        "docs/verification/s27-film-media-acceptance.md"
+      ],
+      "disposition": "qualified"
+    },
+    {
+      "id": "order-trace",
+      "material": "Versioned SDK/API export, real deployment and network configuration, canonical observations, verification commands and test results T1–T6",
+      "expected": "A second reviewer follows one sponsored purchase to the blob and independently validates its balances. Each negative control fails at the expected field.",
+      "observed": "TRACE-01 qualified: sponsored order order_6158a52f -> EntryPoint -> OrderSettled -> L2 block 98 -> blob 0x3a260cde3d... -> beacon slot 50; independent deriving verifier matches. S29 T1–T6 + recovery 7/7; five negative controls rejected with first failing fields; cost/recovery recorded.",
+      "evidence": [
+        "evidence/s28/trace-pack.json",
+        "evidence/s29/acceptance.json",
+        "docs/verification/s28-order-trace.md",
+        "docs/verification/s29-platform-acceptance.md"
+      ],
+      "disposition": "qualified"
+    },
+    {
+      "id": "cost-and-latency",
+      "material": "Paired workload specification, six raw runs, timestamp and cost tables, reproducible aggregation and selection report",
+      "expected": "Correct per-order p95 and cost can be recomputed. The 240 s decision and any missed objective are visible in the release notes.",
+      "observed": "BENCH-01 qualified: six contract-backed runs, p95 29878 ms / 29911 ms (nearest-rank, n=600 each), mean L1 wei per success 20995400029393 / 15109900021153; corrected selection 12 blocks, decision changed from the historical four-block baseline; raw tables rebuild from six raw files.",
+      "evidence": [
+        "evidence/s30/benchmark.json",
+        "evidence/s30/samples.jsonl",
+        "evidence/s30/raw/",
+        "evidence/s30/rebuilt.json",
+        "docs/verification/s30-benchmark.md"
+      ],
+      "disposition": "qualified"
+    },
+    {
+      "id": "policy-evaluation",
+      "material": "Set digest and 40 labelled results, inference settings, failure checks and offline P01 digest",
+      "expected": "The three category thresholds pass. Record measured accuracy, model errors and deterministic comparison separately.",
+      "observed": "AI-01 is NOT passed: frozen held-out set 2.0.0 evaluated with genuine qwen2.5:7b at a 180 s operator deadline produced 19/20 valid, 6/10 incomplete, 8/10 unsupported (thresholds 18/20, 10/10, 10/10). The product model qwen3:4b cannot complete within the product 15 s deadline on this CPU-only host. Failure behaviour, stale-revision rejection, inference-disabled P01 replay and unchanged journal/policy/wallet state pass.",
+      "evidence": [
+        "evidence/s31/status.json",
+        "evidence/s31/attempts/",
+        "evidence/s31/frozen.json",
+        "evidence/s31/review.json",
+        "docs/verification/s31-ai-evaluation.md"
+      ],
+      "disposition": "incomplete"
+    },
+    {
+      "id": "portability",
+      "material": "Evidence checkout exercised on Linux and native Windows; LF hashed text and binary media retained",
+      "expected": "Both Linux and native Windows checkouts verify the same candidate revision.",
+      "observed": "Linux checkout verified: tracked files scanned, 0 CRLF/mixed offenders, hashed evidence stays LF; Windows checkout simulated with core.autocrlf and byte-identical evidence. Native Windows was not available on this host, so the native run is honestly marked incomplete.",
+      "evidence": [
+        "evidence/rel/line-endings.json",
+        "docs/verification/s13-publication-checks.md"
+      ],
+      "disposition": "incomplete"
+    },
+    {
+      "id": "deferred-user-study",
+      "material": "Owner-approved deferral of the five-person usability pilot and its separate disposition",
+      "expected": "Pilot deferral stays visible; automated accessibility checklist is the current fallback.",
+      "observed": "The five-participant pilot remains deferred by the owner's recorded decision; the published script and the accessibility checklist are the fallback. Its status is separate from the shipping gates.",
+      "evidence": [
+        "docs/verification/s12-usability-pilot.md",
+        "docs/verification/s12-accessibility-checklist.md"
+      ],
+      "disposition": "qualified"
+    }
+  ],
+  "releaseDecision": {
+    "releaseVersion": "v1.3.0",
+    "published": false,
+    "decision": "withheld",
+    "reason": "one shipping gate (AI-01 policy evaluation) is incomplete and the native-Windows portability exercise is pending; the handover release is not published until both are resolved or explicitly dispositioned",
+    "deferredUserStudyVisible": true
+  },
+  "blockers": [
+    "AI-01 policy evaluation is incomplete: the strict held-out thresholds are not met by any genuine local model that completes on this CPU-only host; the product model does not meet its 15 s deadline. User choice required: faster host/GPU, or explicit approval of a documented operator-deadline/model substitution, or gate revision.",
+    "Native Windows portability was not executable on this host; only the LF/autocrlf simulation is recorded. A real Windows checkout run is required to close that follow-up."
+  ],
+  "requiredUserActions": [
+    "Choose AI-01 path: faster local model host/GPU so qwen3:4b fits the product 15 s deadline, or explicitly approve a documented operator-deadline/model substitution, or revise the AI-01 gate.",
+    "Run the evidence checkout on a native Windows host and return the command/exit-code record, or approve recording native Windows as an open follow-up with the existing LF/autocrlf simulation as the fallback.",
+    "Optionally provide an independent human review of the frozen AI-01 labels and of the handover gate table."
+  ],
+  "evidenceDigest": "3d3d74f7df8b03f304f8d1342dda969f199c853bc346532d51a5e3d193e17b87"
+}

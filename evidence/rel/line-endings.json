@@ -2,16 +2,16 @@
   "schemaVersion": "1.0.0",
   "reportId": "REL-02-line-endings",
   "generatedBy": "pnpm check:line-endings",
-  "generatedAt": "2026-11-30T11:54:20.278Z",
-  "commit": "438968b342f3132ca40e570b18cd6632968b2316",
+  "generatedAt": "2026-11-30T17:20:18.138Z",
+  "commit": "94d261b425ee41ac99288599cfef72791e31d585",
   "attributes": {
     "path": ".gitattributes",
     "sha256": "df918e7fe3c65875aa0818bdbd87f338d0a8a7e58b53bbf1eaa5e94ffbd3ab11"
   },
   "counts": {
-    "trackedFiles": 525,
-    "textLf": 437,
-    "binary": 88,
+    "trackedFiles": 583,
+    "textLf": 493,
+    "binary": 90,
     "indexOffenders": 0,
     "worktreeOffenders": 0
   },
