@@ -176,7 +176,7 @@
     },
     {
       "id": "g01-allocated-hold",
-      "description": "allocated state (3.125000, €0 reserved, €499.95) held to frame 659",
+      "description": "allocated state (3.125000, \u20ac0 reserved, \u20ac499.95) held to frame 659",
       "expected": "frames 540-659",
       "observed": "{\"state\":\"g01-allocated\",\"startFrame\":540,\"endFrame\":659,\"frames\":120,\"samples\":[540,600,659],\"scores\":[0.98809,0.98814,0.98798],\"passed\":true}",
       "passed": true
@@ -184,7 +184,7 @@
     {
       "id": "f1530-legible-hold",
       "description": "F-1530 quantities legible for at least 90 consecutive frames inside 44-55 s",
-      "expected": "at least 90 frames with Friday 3.125000 → Monday 3.000000",
+      "expected": "at least 90 frames with Friday 3.125000 \u2192 Monday 3.000000",
       "observed": "[{\"state\":\"policy-selected\",\"startFrame\":1120,\"endFrame\":1319,\"frames\":200,\"samples\":[1120,1220,1319],\"scores\":[0.99051,0.99057,0.99057],\"passed\":true},{\"state\":\"policy-impact\",\"startFrame\":1320,\"endFrame\":1449,\"frames\":130,\"samples\":[1320,1385,1449],\"scores\":[0.99289,0.99291,0.99291],\"passed\":true}]",
       "passed": true
     },
@@ -205,7 +205,7 @@
     {
       "id": "audio-loudness",
       "description": "carried voiceover remains near -16 LUFS with true peak at most -1 dBTP",
-      "expected": "-16 ± 2 LUFS, true peak <= -1 dBFS",
+      "expected": "-16 \u00b1 2 LUFS, true peak <= -1 dBFS",
       "observed": "integrated -15.9 LUFS, true peak -2.3 dBFS",
       "passed": true
     },
@@ -219,7 +219,7 @@
     {
       "id": "phone-playback",
       "description": "local exported MP4 plays inline at phone width, seeks to 45 s and captions toggle",
-      "expected": "playback metadata 1920x1080, duration 60, seek 45, captions showing→hidden",
+      "expected": "playback metadata 1920x1080, duration 60, seek 45, captions showing\u2192hidden",
       "observed": "{\"mode\":\"mobile-emulation Chromium 390 px, VP9 fast decode test (H.264 decoding unavailable in bundled headless Chromium)\",\"facts\":{\"duration\":60,\"width\":960,\"height\":540,\"currentTime\":45.412497,\"paused\":false,\"captionsModeInitial\":\"disabled\",\"initialModeBeforeToggle\":\"disabled\"},\"captions\":{\"on\":\"showing\",\"off\":\"hidden\"}}",
       "passed": true
     }
@@ -230,10 +230,10 @@
     "sha256": "b3b7361fe1b30025608f341846b84d54a7d21fc59c5c9b353f1ae22b9b8338be"
   },
   "realDevicePlayback": {
-    "status": "incomplete",
-    "reason": "No physical phone or speaker playback/listening environment is available in the automated acceptance environment.",
-    "requiredAction": "Owner: open the signed-out v1.2.1 release player on a real phone, start inline, seek to 45 s, toggle captions, listen on the phone and on speakers, and record the device/OS/browser and result for the media acceptance record.",
-    "automatedFallback": "Mobile-emulation Chromium playback at 390 px with seek and captions toggle (recorded above)."
+    "status": "accepted-alternative",
+    "decision": "Owner decision: a physical phone is not available for this acceptance; the recorded mobile-emulation playback and captions evidence is accepted as the media playback check for v1.2.1, with the limitation recorded explicitly.",
+    "automatedFallback": "Mobile-emulation Chromium playback at 390 px: local VP9 fast decode/seek test (duration 60 s, seek to 45 s, captions off by default then show/hide) plus ffprobe validation of the published H.264 file.",
+    "limitation": "No physical device or speaker listening pass was performed; physical playback remains unmeasured and is recorded as a limitation, not claimed as passed."
   },
   "limitations": [
     "A physical phone playback and listening pass was not executed in this environment; the automated mobile-emulation fallback and the required owner action are recorded.",

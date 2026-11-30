@@ -50,22 +50,27 @@ Stills: `evidence/s27/frames/frame-*.jpg` (24 decoded frames); sources:
   showing → hidden, recorded in `evidence/s27/film.json`.
 - The published H.264 file's frame/audio properties are validated with ffprobe.
 
-## Real-device playback and listening — incomplete
+## Physical-device playback — owner-accepted alternative
 
 A **physical phone playback and listening pass was not executed** in this automated
-environment. The honest status and required owner action are recorded in
-`evidence/s27/film.json` and `media/film/film-metadata.json`:
+environment, and the owner has confirmed that a physical device is not available for this
+acceptance. The owner decision and the recorded limitation are in `evidence/s27/film.json` and
+`media/film/film-metadata.json`:
 
-> Owner: open the signed-out `v1.2.1` release player on a real phone, start inline, seek to
-> 45 s, toggle captions, listen on the phone and on speakers, and record the device, OS,
-> browser and result for the media acceptance record.
+- accepted alternative: mobile-emulation Chromium at 390 px with the VP9 fast decode/seek test
+  (duration 60 s, seek to 45 s, captions off by default then show/hide) plus ffprobe
+  validation of the published H.264 file;
+- limitation: physical playback and speaker listening remain unmeasured and are **not**
+  claimed as passed;
+- decision: owner-accepted fallback for `v1.2.1`.
 
 ## Acceptance status
 
 - Frame layout, holds, captions, audio properties, export digest and automated phone-emulation
   playback: **11/11 automated checks passed** (`pnpm s27:verify`).
-- Real-device playback/listening: **incomplete — owner action required**. This is displayed in
-  the release-page gate table rather than claimed as passed.
+- Physical-device playback/listening: **accepted alternative with a recorded limitation**
+  (owner decision). The release-page gate table shows the qualification and the limitation
+  side by side.
 - A capture log or a successful click is not treated as screen-time evidence; the holds are
   measured on decoded frames of the exported MP4.
 
