@@ -96,6 +96,7 @@
     "s30:verify": "tsx scripts/verify-s30-benchmark.ts",
     "s31:eval": "tsx scripts/s31-ai-eval.ts",
     "s31:verify": "tsx scripts/verify-s31-ai-eval.ts",
+    "s32:handover": "tsx scripts/s32-handover.ts",
     "scenario:api": "tsx apps/api/scripts/run-evidence.ts",
     "scenario:boundary": "tsx packages/dealing/src/cli.ts boundary",
     "scenario:golden": "tsx packages/dealing/src/cli.ts golden",
