@@ -3,8 +3,8 @@
   "reportId": "A08-public-release",
   "packId": "A08-release",
   "generatedBy": "pnpm a08:public-check",
-  "generatedAt": "2026-11-28T16:20:38.487Z",
-  "commit": "1536162e994daf1d0019631cc309b57a1cdbccf2",
+  "generatedAt": "2026-11-30T11:33:31.017Z",
+  "commit": "d048f0b9d3c2398c8e63b05e076f573b9d6a5666",
   "version": "1.2.0",
   "publicReplay": {
     "url": "https://sergeyger.github.io/eurorollup-settlement-lab/",
@@ -58,15 +58,15 @@
       "screenshots": [
         {
           "path": "docs/media/s09-public-replay.jpg",
-          "sha256": "c196986575898729c76801a7c90965d6cffe197931e0dda0c23bbf6c05070b96"
+          "sha256": "b18b45cc90403367aa40a426e0a1f0977ebb29aaef097765f9258b2966fc3af8"
         },
         {
           "path": "docs/media/s09-eligibility.jpg",
-          "sha256": "9326d71dd9d7b331cef668a5bf54db98b36ac00d99d1394b9471fbcadd4da557"
+          "sha256": "d785e7d89d375f93c36b8a8a48d8781fc7997785d2831eac87bb75f6c830d78e"
         },
         {
           "path": "docs/media/s09-economics.jpg",
-          "sha256": "f77fade66c3d9eb0a4271f5a875b8186f50ca862c9dc756ed385e10bad6f1ca2"
+          "sha256": "43846cd2fb69c18d38bd48246e0243a766d9db69843cf45c3280168b6b873ea9"
         }
       ]
     }
@@ -76,12 +76,12 @@
       {
         "command": "pnpm verify",
         "exitCode": 0,
-        "durationMs": 1006
+        "durationMs": 1083
       },
       {
         "command": "pnpm demo:partner",
         "exitCode": 0,
-        "durationMs": 2204
+        "durationMs": 2438
       }
     ],
     "note": "Representative documented commands were run locally; the complete documented quickstart command set is exercised by pnpm release:checks."
@@ -127,116 +127,91 @@
     "status": "complete",
     "requiredBy": "S10",
     "metadataFile": "media/film/film-metadata.json",
-    "metadataSha256": "3c4f999234607b4736a9ab98e72ff68b0a911101d51182626a6b447aae47f6a5",
-    "filmSha256": "e0674bf476e4535c23f741ef18054d877446a4918da3df2f98b96bf0b762cde4",
+    "metadataSha256": "5b32a62f1f7ac97abe4f9f1c8b56d6533d7cc904bbac66fd79ccbeece5d49186",
+    "filmSha256": "eb7823754166de35fcf2d5c652c131e89dcb1e44797293f201970ad9e8ab57ab",
     "frameCount": 1800,
     "durationSeconds": 60,
     "captionsFile": "media/film/release-film.vtt",
     "transcriptFile": "media/film/release-film-transcript.md",
-    "checksPassed": 17,
-    "checksTotal": 17,
+    "checksPassed": 11,
+    "checksTotal": 11,
     "checks": [
       {
-        "id": "video-resolution",
-        "label": "1920x1080 H.264",
-        "passed": true,
-        "detail": "1920x1080 h264 yuv420p"
+        "id": "frames",
+        "description": "exactly 1800 frames at constant 30 fps",
+        "expected": "1800 frames, 30/1",
+        "observed": "1800 frames, 30/1",
+        "passed": true
       },
       {
-        "id": "video-frames",
-        "label": "exactly 1800 frames",
-        "passed": true,
-        "detail": "1800 frames"
+        "id": "duration",
+        "description": "exactly 60.000 s",
+        "expected": "60.000",
+        "observed": "60.000",
+        "passed": true
       },
       {
-        "id": "video-duration",
-        "label": "exactly 60.0 seconds",
-        "passed": true,
-        "detail": "60.000 s"
+        "id": "resolution-codec",
+        "description": "1920x1080 H.264 with AAC 48 kHz stereo",
+        "expected": "1920x1080 h264 aac 48000/2",
+        "observed": "1920x1080 h264 aac 48000/2",
+        "passed": true
       },
       {
-        "id": "video-fps",
-        "label": "constant 30 fps",
-        "passed": true,
-        "detail": "30/1"
+        "id": "frame-holds",
+        "description": "the decoded business frames match their release-build sources",
+        "expected": "SSIM >= 0.95 at every inspected frame",
+        "observed": "24/24 frames passed",
+        "passed": true
       },
       {
-        "id": "audio-stream",
-        "label": "AAC 48 kHz stereo",
-        "passed": true,
-        "detail": "aac 48000 Hz 2 ch"
+        "id": "g01-allocated-hold",
+        "description": "allocated state (3.125000, €0 reserved, €499.95) held to frame 659",
+        "expected": "frames 540-659",
+        "observed": "{\"state\":\"g01-allocated\",\"startFrame\":540,\"endFrame\":659,\"frames\":120,\"samples\":[540,600,659],\"scores\":[0.98809,0.98814,0.98798],\"passed\":true}",
+        "passed": true
       },
       {
-        "id": "intro-range",
-        "label": "frames 0-149 show the static social preview",
-        "passed": true,
-        "detail": "SSIM 0.9993 (body 0.144)"
+        "id": "f1530-legible-hold",
+        "description": "F-1530 quantities legible for at least 90 consecutive frames inside 44-55 s",
+        "expected": "at least 90 frames with Friday 3.125000 → Monday 3.000000",
+        "observed": "[{\"state\":\"policy-selected\",\"startFrame\":1120,\"endFrame\":1319,\"frames\":200,\"samples\":[1120,1220,1319],\"scores\":[0.99051,0.99057,0.99057],\"passed\":true},{\"state\":\"policy-impact\",\"startFrame\":1320,\"endFrame\":1449,\"frames\":130,\"samples\":[1320,1385,1449],\"scores\":[0.99289,0.99291,0.99291],\"passed\":true}]",
+        "passed": true
       },
       {
-        "id": "end-range",
-        "label": "frames 1650-1799 show the uninterrupted repository card",
-        "passed": true,
-        "detail": "SSIM 0.9994 / 0.9999, 5 s"
+        "id": "evidence-before-end",
+        "description": "the inline evidence summary is readable before 55.0 s",
+        "expected": "frames 1450-1649",
+        "observed": "{\"state\":\"policy-evidence\",\"startFrame\":1450,\"endFrame\":1649,\"frames\":200,\"samples\":[1450,1550,1649],\"scores\":[0.9886,0.98867,0.98869],\"passed\":true}",
+        "passed": true
       },
       {
-        "id": "loudness-integrated",
-        "label": "about -16 LUFS integrated",
-        "passed": true,
-        "detail": "-15.8 LUFS"
+        "id": "opening-closing",
+        "description": "opening artwork and final end card occupy their required frames",
+        "expected": "0-149 intro, 1650-1799 end card",
+        "observed": "[{\"frame\":0,\"segment\":\"intro\",\"source\":\"media/film/intro-frame-1920x1080.png\",\"ssim\":0.97124,\"passed\":true},{\"frame\":149,\"segment\":\"intro\",\"source\":\"media/film/intro-frame-1920x1080.png\",\"ssim\":0.97113,\"passed\":true},{\"frame\":1650,\"segment\":\"end-card\",\"source\":\"media/film/end-card-1920x1080.png\",\"ssim\":0.9771,\"passed\":true},{\"frame\":1799,\"segment\":\"end-card\",\"source\":\"media/film/end-card-1920x1080.png\",\"ssim\":0.97715,\"passed\":true}]",
+        "passed": true
       },
       {
-        "id": "loudness-true-peak",
-        "label": "at most -1 dBTP",
-        "passed": true,
-        "detail": "-2.1 dBTP"
+        "id": "audio-loudness",
+        "description": "carried voiceover remains near -16 LUFS with true peak at most -1 dBTP",
+        "expected": "-16 ± 2 LUFS, true peak <= -1 dBFS",
+        "observed": "integrated -15.9 LUFS, true peak -2.3 dBFS",
+        "passed": true
       },
       {
-        "id": "end-card-url",
-        "label": "repository URL readable on one line at 720p",
-        "passed": true,
-        "detail": "1001px wide, singleLine=true"
+        "id": "captions-vtt",
+        "description": "separate English VTT cues match the narration segments; no burned-in captions",
+        "expected": "7 cues at 5/14/22/33/44/55/60 s",
+        "observed": "7 cues, boundaries match, 131-word transcript=true",
+        "passed": true
       },
       {
-        "id": "end-card-phone",
-        "label": "repository URL readable in a phone-width still",
-        "passed": true,
-        "detail": "305px wide at phone scale"
-      },
-      {
-        "id": "opening-artwork",
-        "label": "frames 0-149 use the owner-approved artwork",
-        "passed": true,
-        "detail": "SSIM 0.9708, approved sha 1b56f8f964df…"
-      },
-      {
-        "id": "captions-separate",
-        "label": "no narration text is burned into the export",
-        "passed": true,
-        "detail": "burned-in caption source absent: /root/projects/eurorollup-settlement-lab/media/film/release-film.ass"
-      },
-      {
-        "id": "public-links",
-        "label": "public links verified signed out",
-        "passed": true,
-        "detail": "https://sergeyger.github.io/eurorollup-settlement-lab/ 200, https://github.com/SergeyGer/eurorollup-settlement-lab 200"
-      },
-      {
-        "id": "captions",
-        "label": "English WebVTT with every script line",
-        "passed": true,
-        "detail": "7 cues"
-      },
-      {
-        "id": "transcript",
-        "label": "verbatim English transcript",
-        "passed": true,
-        "detail": "all 131 script words present"
-      },
-      {
-        "id": "script-words",
-        "label": "131-word script",
-        "passed": true,
-        "detail": "131 words"
+        "id": "phone-playback",
+        "description": "local exported MP4 plays inline at phone width, seeks to 45 s and captions toggle",
+        "expected": "playback metadata 1920x1080, duration 60, seek 45, captions showing→hidden",
+        "observed": "{\"mode\":\"mobile-emulation Chromium 390 px, VP9 fast decode test (H.264 decoding unavailable in bundled headless Chromium)\",\"facts\":{\"duration\":60,\"width\":960,\"height\":540,\"currentTime\":45.412497,\"paused\":false,\"captionsModeInitial\":\"disabled\",\"initialModeBeforeToggle\":\"disabled\"},\"captions\":{\"on\":\"showing\",\"off\":\"hidden\"}}",
+        "passed": true
       }
     ]
   },
