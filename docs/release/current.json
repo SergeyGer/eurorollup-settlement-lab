@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "tag": "v1.2.0",
+  "version": "1.2.0",
+  "releaseUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0",
+  "latestReleaseUrl": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/latest",
+  "publicReplayUrl": "https://sergeyger.github.io/eurorollup-settlement-lab/",
+  "entryPoints": {
+    "film": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=film",
+    "portfolio": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=portfolio&fixture=G01#replay/g01/0",
+    "policy": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=policy&fixture=P01",
+    "receipt": "https://sergeyger.github.io/eurorollup-settlement-lab/?view=receipt&order=G01-SPOT-01"
+  },
+  "media": {
+    "sourceTag": "v1.1.0",
+    "mp4": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film.mp4",
+    "vtt": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film.vtt",
+    "transcript": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/release-film-transcript.md",
+    "metadata": "https://github.com/SergeyGer/eurorollup-settlement-lab/releases/download/v1.2.0/film-metadata.json",
+    "poster": "https://raw.githubusercontent.com/SergeyGer/eurorollup-settlement-lab/main/media/social-preview/approved-1280x640.png"
+  },
+  "wiki": {
+    "repository": "https://github.com/SergeyGer/eurorollup-settlement-lab/wiki",
+    "pages": ["Home", "Status", "Release-Film", "Public-Replay", "Release-Verification", "Roadmap"],
+    "releaseFilm": "https://github.com/SergeyGer/eurorollup-settlement-lab/wiki/Release-Film"
+  },
+  "archive": {
+    "mediaTags": ["v1.1.0", "v1.0.0"]
+  }
+}

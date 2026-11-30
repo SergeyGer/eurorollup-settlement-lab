@@ -5,7 +5,7 @@ order to euro clearing to onchain evidence, with an AI Policy Lab that turns a p
 dealing-rule question into a confirmed, replayable comparison.
 
 [Watch the 60-second film](https://sergeyger.github.io/eurorollup-settlement-lab/?view=film) ·
-[Try the G01 portfolio](https://sergeyger.github.io/eurorollup-settlement-lab/?view=portfolio&fixture=G01) ·
+[Try the G01 portfolio](https://sergeyger.github.io/eurorollup-settlement-lab/?view=portfolio&fixture=G01#replay/g01/0) ·
 [Run the P01 cutoff experiment](https://sergeyger.github.io/eurorollup-settlement-lab/?view=policy&fixture=P01) ·
 [Verify a receipt](https://sergeyger.github.io/eurorollup-settlement-lab/?view=receipt&order=G01-SPOT-01) ·
 [Wiki](https://github.com/SergeyGer/eurorollup-settlement-lab/wiki)
@@ -62,7 +62,7 @@ matrix with `pnpm release:verify`; verify the public surfaces with `pnpm check:s
 
 ## Status, licence and security
 
-Latest tagged release: [`v1.2.0`](https://github.com/SergeyGer/eurorollup-settlement-lab/releases/latest);
+Latest tagged release: [`v1.2.0`](https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.0);
 published versions and evidence are in [Releases](https://github.com/SergeyGer/eurorollup-settlement-lab/releases).
 Licence: [Apache-2.0](LICENSE) and [NOTICE](NOTICE). Local credentials are never committed;
 report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
