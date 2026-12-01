@@ -1,6 +1,6 @@
 # Post-1.0 audit development plan
 
-The release audit brief expands work after `v1.0.0` into two milestones. The execution
+The release audit brief expands work after `v1.0.0` into milestone programmes; M7, M8 and M9 are published and M10 is prepared but withheld. The execution
 plan is tracked in GitHub Issues; the milestone and dependency map is in the roadmap
 tracker issue.
 
@@ -28,21 +28,43 @@ tracker issue.
 
 ## Status
 
-- S11: three candidate social preview revisions are awaiting the project owner's explicit
-  approval in #46; integration into README, Wiki and film is blocked until then.
-- S12: UX-01/02/03 implemented and covered by `pnpm ui:checks` (18/18 checks); the
-  five-participant usability pilot is recorded as blocked/deferred by the project owner's
-  decision, with the published script plus automated legibility/accessibility checks as
-  the accepted milestone fallback.
-- S13: publication commands/aliases, LF line-ending policy, REL-01 release attestation
-  and the signed-out link check are implemented and verified; README first-screen and the
-  Wiki map remain open pending the owner-approved Social Preview.
-- S14: film re-cut with the owner-approved artwork, separate WebVTT captions and the
-  accessible player is implemented and verified; `v1.1.0` is published. The GitHub
-  repository Social Preview upload remains the only manual step (issue #46).
-- S15: contract-backed settlement slice implemented (tokens, restricted share, escrow,
-  atomic DvP, G01 on the controlled L2 with canonical balance witness); release evidence
-  in progress. S16–S22 remain.
+- **M7 (`v1.1.0`)** — complete and published: artwork, investor-journey UX, Wiki/README
+  navigation, portability/attestation and the re-cut film.
+- **M8 (`v1.2.0`)** — complete and published: settlement pack, onchain eligibility, sponsored
+  orders, consensus blob lane, ledger reconciliation, operations evidence and the 19-gate
+  independent acceptance record.
+- **M9 (`v1.2.1`)** — complete and published: public presentation remediation (README/Wiki
+  navigation, direct public views, inline evidence, version consistency and the re-cut film with
+  decoded media acceptance). The physical-device playback is the owner-accepted
+  mobile-emulation alternative with the limitation recorded.
+- **M10 (`v1.3.0`, withheld)** — S28 TRACE-01, S29 T1–T6 and S30 BENCH-01 are complete and
+  merged; S31 AI-01 has the frozen final set 3.0.0, product adapter and blind label review
+  complete, but its genuine product-model acceptance run was **not performed — no suitable
+  GPU host** is available and paid rental is not approved. S32 handover is prepared (26/26
+  maintainer checks; Native Windows qualified by a real `windows-latest` run) and `v1.3.0`
+  is withheld. No CPU rerun, mock substitution or threshold change is used. The 40/40 figure
+  in AI-01 is label agreement in the blind review performed by an AI subagent (not an
+  independent human reviewer).
+
+## M9 · Public presentation remediation (`v1.2.1`)
+
+| Step | Issue | Scope |
+| --- | --- | --- |
+| S23 | [#86](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/86) | README diet and Wiki delegation (PUB-01) |
+| S24 | [#87](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/87) | Direct addressable public views and first-click destinations (PUB-02) |
+| S25 | [#88](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/88) | Version consistency and stale-link guard (PUB-03) |
+| S26 | [#89](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/89) | Inline Policy Lab comparison evidence (UI-01) |
+| S27 | [#90](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/90) | Film recut and media acceptance (FILM-01) |
+
+## M10 · Trace, benchmark and evaluation remediation (`v1.3.0`, withheld)
+
+| Step | Issue | Scope | Status |
+| --- | --- | --- | --- |
+| S28 | [#91](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/91) | TRACE-01 sponsored order to L1 blob | complete |
+| S29 | [#92](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/92) | T1–T6 acceptance, recovery and cost reporting | complete |
+| S30 | [#93](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/93) | BENCH-01 contract-backed per-order benchmark | complete |
+| S31 | [#94](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/94) | AI-01 frozen held-out evaluation | acceptance run not performed — no suitable host |
+| S32 | [#95](https://github.com/SergeyGer/eurorollup-settlement-lab/issues/95) | Handover, portability and `v1.3.0` | prepared; release withheld |
 
 ## Gates and external inputs
 

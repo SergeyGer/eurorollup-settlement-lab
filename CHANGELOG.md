@@ -225,6 +225,38 @@ records current calendar dates.
 - 181 tests; CI rebuilds the policy matrix, verifies committed proofs and
   artifact hashes, and verifies the account-abstraction receipts offline.
 
+## [1.2.1] — Public presentation remediation
+
+### Added
+
+- Shortened README with Wiki delegation and direct first-click destinations; a YouTube link for
+  the current film.
+- Direct addressable public views for the film player, G01 portfolio, P01 experiment, example
+  receipt and sponsored order trace; reload/Back-safe.
+- Version consistency and stale-link guard for the current release/media declaration.
+- Inline Policy Lab comparison evidence with deterministic comparison id, source, F-1530
+  quantities, digests, VERIFIED result and JSON download.
+- Re-cut 60-second film from the tested UI, 1800 frames / 60 s / 1920x1080 H.264/AAC, decoded
+  media acceptance 11/11, separate WebVTT captions off by default.
+- Deterministic source package, release matrix, public/playback/link checks, package record,
+  independent acceptance record, release attestation and checksums.
+
+### Notes
+
+- Physical phone playback/listening was not measured; the owner accepted the recorded
+  mobile-emulation alternative and the limitation is shown on the release page.
+- A05 keeps its recorded historical limitation; NET-01 separately demonstrates blob DA,
+  consensus-backed finality and the deriving verifier.
+
+## [1.3.0] — Engineering remediation (withheld, not published)
+
+TRACE-01, T1–T6 and BENCH-01 are complete and merged; S32 handover is prepared with 26/26
+maintainer checks and a real native-Windows run. `v1.3.0` is **not tagged or published**:
+AI-01's genuine product-model acceptance run was not performed because no suitable GPU host is
+available and paid rental is not approved. No CPU rerun, mock substitution or threshold change
+is used. `v1.2.1` remains the public release. The 40/40 figure in AI-01 is label agreement in
+the blind review performed by an AI subagent (not an independent human reviewer).
+
 ## [1.2.0] — Settlement and protocol infrastructure
 
 ### Added

@@ -7,7 +7,7 @@
     "fixtureVersion": "3.0.0",
     "frozen": "evidence/s31/frozen.json",
     "datasetSha256": "e60ce050e0c4344d57653f363ecf3353cd9606fed38ea3ba04fab710b00d6aa6",
-    "note": "Final acceptance set 3.0.0 is frozen after independent blind label review. The 1.1.0 and 2.0.0 pilots are retained as regression data."
+    "note": "Final acceptance set 3.0.0 is frozen after blind label review performed by an AI subagent (not an independent human reviewer). The 1.1.0 and 2.0.0 pilots are retained as regression data."
   },
   "productSettings": {
     "promptVersion": "p01-live-v10",
@@ -2027,7 +2027,8 @@
       "labelsAgree": true,
       "categoryAgreement": true,
       "disagreements": []
-    }
+    },
+    "clarification": "The 40/40 figure is label agreement in the blind review performed by an AI subagent (fresh context, no labels), not an independent human review."
   },
   "remainingAcceptance": {
     "required": "short GPU run with the product model qwen3:4b, product prompt p01-live-v10, temperature 0, seed 42, 15 s per attempt, max 2 attempts, on frozen set 3.0.0",
@@ -2036,5 +2037,8 @@
     "whyBlocked": "No GPU host or approved free GPU runner is available. The CPU-only Ollama runner cannot complete the product model within the 15 s deadline; an operator-deadline CPU run would not be the required product acceptance.",
     "deferredUntil": "a suitable free/authorized GPU runner becomes available; v1.3.0 remains withheld and v1.2.1 remains the public version"
   },
-  "ownerDecision": "The owner has no GPU-host access and does not approve paid rental. A suitable free GPU runner is not available in this session (no GPU device, no registered self-hosted runner, no remote GPU credentials). The CPU-only host cannot satisfy the product 15 s/two-attempt configuration, and no CPU rerun or threshold change is requested."
+  "ownerDecision": "The owner has no GPU-host access and does not approve paid rental. A suitable free GPU runner is not available in this session (no GPU device, no registered self-hosted runner, no remote GPU credentials). The CPU-only host cannot satisfy the product 15 s/two-attempt configuration, and no CPU rerun or threshold change is requested.",
+  "notes": [
+    "The 40/40 figure is label agreement in the blind review performed by an AI subagent (fresh context, no labels), not an independent human review."
+  ]
 }

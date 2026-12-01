@@ -19,17 +19,21 @@ project-site base path and deploys `apps/web/dist` on every push to `main`.
 ## Release film
 
 The required 60-second English-narrated film is available in the replay **Release film**
-view and attached to the GitHub Release as `eurollup-release-film-1.1.0.mp4`. Captions (`media/film/release-film.vtt`, a separate track that starts off),
+view and attached to the GitHub Release as `release-film.mp4` (current v1.2.1 re-cut). Captions (`media/film/release-film.vtt`, a separate track that starts off),
 the verbatim transcript (`media/film/release-film-transcript.md`) and the frame/audio
 check record (`media/film/film-metadata.json`) are published with checksums.
 
 ![Owner-approved social preview](../../media/social-preview/approved-1280x640.png)
 
-The film records both journeys from the release build: the G01 portfolio spot fill and
-fund lifecycle, then the Policy Lab P01 comparison with a genuine live-model proposal.
-The opening 150 frames show the social preview, the closing 150 frames show the
-repository card with the canonical URL, and the middle 1500 frames show the journeys.
-See [`../verification/s10-release-film.md`](../verification/s10-release-film.md).
+The film is re-cut for `v1.2.1` from the tested UI: it holds the G01 allocated state through
+frame 659, makes the F-1530 quantities legible through the 44–55 s hold and shows the inline
+comparison evidence summary before 55 s. See
+[`../verification/s27-film-media-acceptance.md`](../verification/s27-film-media-acceptance.md).
+
+`v1.3.0` is withheld: the engineering remediation and Native Windows portability are
+complete, but AI-01's genuine product-model acceptance run was not performed because no
+suitable GPU host is available. `v1.2.1` remains the public release; see
+[`../verification/s32-handover.md`](../verification/s32-handover.md).
 
 ## Release attestation
 

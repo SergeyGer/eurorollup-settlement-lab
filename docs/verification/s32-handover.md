@@ -32,7 +32,7 @@ Run on the candidate revision in local synthetic-fixture / controlled-lane evide
 `releaseDecision: withheld` — `v1.3.0` is not tagged or published. The only remaining blocker is:
 
 **AI-01 acceptance run was not performed: no suitable GPU host.** The final frozen set 3.0.0,
-independent blind label review (40/40 agreement), product adapter guardrails in the visitor
+blind label review performed by an AI subagent (40/40 label agreement; not an independent human reviewer), product adapter guardrails in the visitor
 path and failure behaviour are complete. The owner has no GPU-host access, paid rental is not
 approved, and no suitable free/authorized GPU runner is available in this session. The product
 model qwen3:4b cannot meet the 15 s product deadline on this CPU-only host, and no CPU rerun or

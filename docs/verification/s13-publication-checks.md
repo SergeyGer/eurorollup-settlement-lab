@@ -41,8 +41,11 @@ pnpm check:links                                 # relative links + signed-out p
 | Simulated Windows checkout (`core.autocrlf=true`, `core.eol=crlf`) | `evidence/g01/golden-run.json` stays LF, 25,886 bytes, SHA-256 identical |
 | Repository renormalisation | no tracked content changed |
 
-Native Windows was not available on this host; the simulation and attribute policy are
-recorded instead of claiming a native run. Byte verification remains strict.
+Native Windows was not available on this host at S13; the simulation and attribute policy were
+recorded instead of claiming a native run. The portability follow-up was later closed by a real
+GitHub Actions `windows-latest` run (recorded in `evidence/s32/windows-portability.json`), so
+the S13 simulation remains the historical byte-policy check and is superseded by S32 for native
+execution. Byte verification remains strict.
 
 ## REL-01 · release attestation
 
