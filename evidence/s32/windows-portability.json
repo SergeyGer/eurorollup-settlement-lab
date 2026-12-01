@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S32-natural-Windows-portability",
+  "runId": 46473695901,
+  "url": "https://github.com/SergeyGer/eurorollup-settlement-lab/actions/runs/46473695901",
+  "headSha": "f8c7d7af36baab0642ce39d7e1fa26b0c9ac7370",
+  "conclusion": "success",
+  "runner": "GitHub Actions windows-latest (native Windows), Node 22, pnpm 9.15.4, Foundry stable",
+  "commands": [
+    "Set up job",
+    "Check out the candidate revision",
+    "Set up Node.js",
+    "Set up pnpm",
+    "Install JavaScript dependencies",
+    "Install Foundry (for the contract tests)",
+    "Type checking",
+    "Application tests",
+    "Web build",
+    "G01 and P01 deterministic replays",
+    "Policy verification",
+    "Contract tests",
+    "OpenAPI document check",
+    "README guard",
+    "Committed FILM-01 evidence verifier",
+    "Committed TRACE-01 evidence verifier",
+    "Committed platform-acceptance verifier",
+    "Benchmark rebuild from raw runs",
+    "Committed benchmark verifier",
+    "Line endings and simulated Windows checkout",
+    "Record the native Windows run summary",
+    "Upload the native Windows summary",
+    "Post Install Foundry (for the contract tests)",
+    "Post Set up pnpm",
+    "Post Set up Node.js",
+    "Post Check out the candidate revision",
+    "Complete job"
+  ],
+  "artifact": "windows-portability-summary",
+  "summary": [
+    "Native Windows evidence checkout passed on f8c7d7af36baab0642ce39d7e1fa26b0c9ac7370",
+    "v22.23.5",
+    "9.15.4",
+    " M evidence/rel/line-endings.json",
+    "?? windows-portability-summary.txt"
+  ],
+  "notes": [
+    "A real native Windows checkout executed the evidence commands; no Wine or path simulation is used for this record.",
+    "The Linux line-endings/autocrlf simulation remains recorded separately in evidence/rel/line-endings.json.",
+    "The Windows run reported a modified generated evidence/rel/line-endings.json in the working tree summary; the command itself passed and hashed text stayed LF. The generated file was not committed from the Windows run."
+  ],
+  "passed": true,
+  "recordedAt": "2026-11-30T17:36:10.751920Z"
+}

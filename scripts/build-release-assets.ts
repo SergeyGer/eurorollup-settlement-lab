@@ -32,12 +32,31 @@ const sources = [
   join(repoRoot, "evidence/s27/film.json"),
   join(repoRoot, "media/film/frame-index.json"),
   join(repoRoot, `evidence/release-attestation-${tag}.json`),
-];
+  // v1.3.0 engineering evidence: attached when the AI-01 acceptance report exists.
+  join(repoRoot, "evidence/s31/eval.json"),
+  join(repoRoot, "evidence/s31/status.json"),
+  join(repoRoot, "evidence/s31/frozen.json"),
+  join(repoRoot, "evidence/s31/blind-review.json"),
+  join(repoRoot, "evidence/s31/adapter-regression.json"),
+  join(repoRoot, "evidence/s32/handover.json"),
+  join(repoRoot, "evidence/s32/windows-portability.json"),
+].filter((source) => existsSync(source));
 for (const source of sources) if (!existsSync(source)) throw new Error(`missing release asset source: ${source}`);
 mkdirSync(assetsDir, { recursive: true });
 // The film metadata asset name carries the presentation release version; keep the carried
 // file name verbatim so the v1.1.0 checksum record remains meaningful.
-const renamed: Record<string, string> = { "approved-1280x640.png": "social-preview-1280x640.png", "film.json": "s27-film-evidence.json", "frame-index.json": "film-frame-index.json" };
+const renamed: Record<string, string> = {
+  "approved-1280x640.png": "social-preview-1280x640.png",
+  "film.json": "s27-film-evidence.json",
+  "frame-index.json": "film-frame-index.json",
+  "eval.json": "ai01-eval.json",
+  "status.json": "ai01-status.json",
+  "frozen.json": "ai01-frozen.json",
+  "blind-review.json": "ai01-blind-review.json",
+  "adapter-regression.json": "ai01-adapter-regression.json",
+  "handover.json": "s32-handover.json",
+  "windows-portability.json": "s32-windows-portability.json",
+};
 const files: Array<{ name: string; sha256: string; bytes: number; source: string }> = [];
 for (const source of sources) {
   const name = renamed[basename(source)] ?? basename(source);

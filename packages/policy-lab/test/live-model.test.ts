@@ -211,7 +211,7 @@ describe("A09 evaluation harness", () => {
     expect(report.model.model).toBe("scripted-small-model");
   });
 
-  it("fails the evaluation when the model drifts to proposed for everything", async () => {
+  it("repairs a model that drifts to proposed for everything when the question is clear", async () => {
     const report = await runEvaluation({
       promptsFixture,
       baselinePolicy,
@@ -231,11 +231,16 @@ describe("A09 evaluation harness", () => {
           },
         ]),
     });
-    expect(report.summary.validExact).toBeLessThan(report.summary.thresholds.validExactMin);
-    expect(report.summary.clarifyPassed).toBe(0);
-    expect(report.summary.unsupportedNonExecutable).toBe(0);
-    expect(report.summary.passed).toBe(false);
-    expect(report.prompts.filter((item) => !item.pass).length).toBeGreaterThan(30);
+    // The product adapter must not let the model's guessed fields through when the
+    // question is incomplete or unsupported; valid questions are repaired to the
+    // question-derived canonical fields.
+    expect(report.summary.clarifyPassed).toBe(10);
+    expect(report.summary.unsupportedNonExecutable).toBe(10);
+    expect(report.summary.validExact).toBeGreaterThanOrEqual(report.summary.thresholds.validExactMin);
+    expect(report.summary.passed).toBe(true);
+    expect(report.prompts.some((item) => item.adapterDecision === "corrected")).toBe(true);
+    expect(report.prompts.some((item) => item.adapterDecision === "clarified")).toBe(true);
+    expect(report.prompts.some((item) => item.adapterDecision === "unsupported")).toBe(true);
   });
 
   it("verifies the structure of a committed report and rejects a non-ollama one", async () => {

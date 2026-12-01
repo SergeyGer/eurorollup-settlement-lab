@@ -85,6 +85,13 @@ export interface LiveDraftRequest {
   };
 }
 
+export interface AttemptDetail {
+  readonly attempt: number;
+  readonly elapsedMs: number;
+  readonly rawOutput: string | null;
+  readonly error: string | null;
+}
+
 export interface LiveDraftSuccess {
   readonly kind: "draft";
   readonly proposal: Proposal;
@@ -92,6 +99,11 @@ export interface LiveDraftSuccess {
   readonly elapsedMs: number;
   readonly rawOutput: string;
   readonly model: ModelMetadata;
+  /** Raw model text and timing for every attempt (including retries). */
+  readonly attemptDetails?: readonly AttemptDetail[];
+  /** Question-level guardrail applied by the product adapter. */
+  readonly adapterDecision?: string;
+  readonly adapterReason?: string;
 }
 
 export interface LiveDraftFailure {
@@ -103,6 +115,7 @@ export interface LiveDraftFailure {
   readonly model: ModelMetadata;
   readonly rawOutput?: string;
   readonly validationErrors?: readonly string[];
+  readonly attemptDetails?: readonly AttemptDetail[];
 }
 
 export type LiveDraftOutcome = LiveDraftSuccess | LiveDraftFailure;
