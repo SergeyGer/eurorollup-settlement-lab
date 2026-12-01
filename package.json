@@ -94,6 +94,7 @@
     "s30:rebuild": "tsx scripts/s30-rebuild.ts",
     "s30:run": "tsx scripts/s30-benchmark.ts",
     "s30:verify": "tsx scripts/verify-s30-benchmark.ts",
+    "s31:adapter-replay": "tsx scripts/s31-adapter-replay.ts",
     "s31:eval": "tsx scripts/s31-ai-eval.ts",
     "s31:verify": "tsx scripts/verify-s31-ai-eval.ts",
     "s32:handover": "tsx scripts/s32-handover.ts",

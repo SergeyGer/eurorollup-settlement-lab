@@ -63,6 +63,13 @@ export interface EvalPromptResult {
   readonly failure: { readonly code: LiveDraftErrorCode; readonly message: string } | null;
   readonly attempts: number;
   readonly elapsedMs: number;
+  /** Raw model text for the final successful attempt, retained for adapter review. */
+  readonly rawModelOutput?: string | null;
+  /** Adapter decision derived from the question and the raw proposal. */
+  readonly adapterDecision?: string | null;
+  readonly adapterReason?: string | null;
+  /** Per-attempt latency including any timeout deadlines. */
+  readonly attemptDetails?: readonly { readonly attempt: number; readonly elapsedMs: number; readonly rawOutput: string | null; readonly error: string | null }[];
   readonly pass: boolean;
   readonly failureReason: string | null;
 }
@@ -275,6 +282,10 @@ export async function runEvaluation(params: RunEvaluationParams): Promise<EvalRe
         failure: { code: outcome.code, message: outcome.message },
         attempts: outcome.attempts,
         elapsedMs: outcome.elapsedMs,
+        rawModelOutput: outcome.rawOutput ?? null,
+        adapterDecision: null,
+        adapterReason: null,
+        attemptDetails: outcome.attemptDetails ?? [],
         pass: false,
         failureReason: outcome.message,
       });
@@ -291,6 +302,10 @@ export async function runEvaluation(params: RunEvaluationParams): Promise<EvalRe
       failure: null,
       attempts: outcome.attempts,
       elapsedMs: outcome.elapsedMs,
+      rawModelOutput: outcome.rawOutput,
+      adapterDecision: outcome.adapterDecision ?? null,
+      adapterReason: outcome.adapterReason ?? null,
+      attemptDetails: outcome.attemptDetails ?? [],
       pass: classification.pass,
       failureReason: classification.failureReason,
     });

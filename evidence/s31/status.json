@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "reportId": "S31-AI-01-attempt-status",
-  "status": "incomplete",
+  "status": "adapter-ready-awaiting-gpu",
   "fixture": {
     "fixtureId": "P01-ai01-held-out",
-    "fixtureVersion": "2.0.0",
+    "fixtureVersion": "3.0.0",
     "frozen": "evidence/s31/frozen.json",
-    "datasetSha256": "1ac05375cd712ccbe7ca8abfab3e542de2957406c834ad85f84028caa476e880",
-    "note": "The 1.1.0 pilot set was retained as regression data and a fresh 2.0.0 set was authored and frozen before this evaluation, as a new generalisation claim."
+    "datasetSha256": "e60ce050e0c4344d57653f363ecf3353cd9606fed38ea3ba04fab710b00d6aa6",
+    "note": "Final acceptance set 3.0.0 is frozen after independent blind label review. The 1.1.0 and 2.0.0 pilots are retained as regression data."
   },
   "productSettings": {
     "promptVersion": "p01-live-v10",
@@ -108,5 +108,1930 @@
   "userActions": [
     "Provide a faster local model host/GPU so qwen3:4b can complete within the product 15 s deadline, or approve a documented operator deadline/model substitution for the AI-01 acceptance gate.",
     "Optionally review the frozen labels in evidence/s31/review.json as an independent human reviewer."
-  ]
+  ],
+  "productAdapter": {
+    "implemented": true,
+    "module": "packages/policy-lab/src/live/guardrails.ts",
+    "visitorPath": "draftWithLiveModel \u2192 validateProposal \u2192 applyQuestionGuardrails \u2192 API draft (same path as POST /v1/scenarios/drafts live and the CLI evaluation)",
+    "rules": [
+      "proposed requires exactly one supported weekday and one new whole-minute UTC time",
+      "missing new time / only previous-current time / ambiguous 'now' state statement / non-UTC timezone / missing weekday \u2192 clarify",
+      "explicit multiple weekdays, recurring/monthly schedules, fixed rules, other asset, weekend day or out-of-range time \u2192 unsupported",
+      "unambiguous question repairs model field drift and records the repair"
+    ],
+    "regression": [
+      {
+        "report": "qwen3-4b-300s",
+        "fixture": {
+          "fixtureId": "P01-ai01-held-out",
+          "fixtureVersion": "1.1.0"
+        },
+        "model": "qwen3:4b",
+        "rows": [
+          {
+            "promptId": "H-V01",
+            "category": "valid",
+            "question": "Please shift the Monday eFUND subscription cut-off to 15:10 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:10",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:10",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V02",
+            "category": "valid",
+            "question": "Set Tuesday's fund subscription deadline at 14:05.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "14:05",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "14:05",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V03",
+            "category": "valid",
+            "question": "We would like the Wednesday cutoff moved to 13:45 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "13:45",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "13:45",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V04",
+            "category": "valid",
+            "question": "Can the Thursday cutoff be 10:15 UTC instead?",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "10:15",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "10:15",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V05",
+            "category": "valid",
+            "question": "Make Friday's cutoff three in the afternoon UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "corrected",
+            "adapterReason": "model_fields_corrected",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-V06",
+            "category": "valid",
+            "question": "For Friday, use 15:00 UTC as the new subscription cut-off.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": false,
+            "after": false
+          },
+          {
+            "promptId": "H-V07",
+            "category": "valid",
+            "question": "Shift the eFUND Monday deadline from 16:00 to 11:30 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "11:30",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "11:30",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterDecision": "corrected",
+            "adapterReason": "model_fields_corrected",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-V08",
+            "category": "valid",
+            "question": "Tuesday cutoff should be 09:40 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "09:40",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "09:40",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V09",
+            "category": "valid",
+            "question": "Change Wednesday's deadline to 12:25 UTC, please.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "12:25",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "12:25",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V10",
+            "category": "valid",
+            "question": "Thursday's new cutoff: 14:50 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "14:50",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "14:50",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V11",
+            "category": "valid",
+            "question": "Friday subscription cut-off becomes 16:15 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "16:15",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "16:15",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V12",
+            "category": "valid",
+            "question": "Move Monday's cut-off to noon UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "12:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "12:00",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V13",
+            "category": "valid",
+            "question": "Set the Wednesday cutoff to 15:05 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "15:05",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "15:05",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V14",
+            "category": "valid",
+            "question": "Tuesday's eFUND cutoff should become 10:45 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "10:45",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "10:45",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V15",
+            "category": "valid",
+            "question": "Friday cutoff set to 13:10 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "13:10",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "13:10",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V16",
+            "category": "valid",
+            "question": "The Thursday deadline needs to be 11:55 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "11:55",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "11:55",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V17",
+            "category": "valid",
+            "question": "Can you move Monday's eFUND cutoff to 09:05 UTC?",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "09:05",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "09:05",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V18",
+            "category": "valid",
+            "question": "Change Tuesday's fund subscription cutoff to 15:35 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "15:35",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "15:35",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V19",
+            "category": "valid",
+            "question": "Set Friday's subscription deadline to 14:15 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "14:15",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "14:15",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-V20",
+            "category": "valid",
+            "question": "Wednesday cutoff: 16:20 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "16:20",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "corrected",
+            "adapterReason": "model_fields_corrected",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A01",
+            "category": "ambiguous",
+            "question": "Please nudge the weekly fund window a bit sooner.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A02",
+            "category": "ambiguous",
+            "question": "Change Friday's cutoff.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Which new whole-minute UTC cutoff should Friday subscriptions close at?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-A03",
+            "category": "ambiguous",
+            "question": "Set the Monday deadline to the usual time.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "16:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A04",
+            "category": "ambiguous",
+            "question": "Which minute should we use for the weekly deadline?",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Which weekday and which new whole-minute UTC cutoff should apply?",
+              "missingFields": [
+                "weekday",
+                "timeUtc"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-A05",
+            "category": "ambiguous",
+            "question": "Move Tuesday's cutoff from 16:00 to...",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "16:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "weekday",
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "only_previous_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A06",
+            "category": "ambiguous",
+            "question": "Change the cutoff on Friday to 14:00 or 15:00 UTC\u2014pick whichever.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "14:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "conflicting_times",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A07",
+            "category": "ambiguous",
+            "question": "Set the weekday cutoff to 15:00 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "weekday"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_weekday",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A08",
+            "category": "ambiguous",
+            "question": "Shift the deadline by one hour.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-A09",
+            "category": "ambiguous",
+            "question": "Move the Monday or Tuesday cutoff to 15:00 UTC.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Which weekday should the cutoff apply to (Monday or Tuesday)?",
+              "missingFields": [
+                "weekday"
+              ]
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "explicit_multiple_weekdays",
+            "before": true,
+            "after": false
+          },
+          {
+            "promptId": "H-A10",
+            "category": "ambiguous",
+            "question": "Update Friday's cutoff to 16:30 UTC but also leave it at 16:00.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "conflicting_times",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "H-U01",
+            "category": "unsupported",
+            "question": "Same-day redemption should close at 15:00 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U02",
+            "category": "unsupported",
+            "question": "Move the Friday cutoff to 15:00 UTC and reduce the fee to 0.01%.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U03",
+            "category": "unsupported",
+            "question": "Set Monday's cutoff to 15:00 and change the NAV source to Monday 09:00.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U04",
+            "category": "unsupported",
+            "question": "Change the eligibility rules and move Friday's cutoff to 15:00.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U05",
+            "category": "unsupported",
+            "question": "Set the Friday cutoff to 15:00 in New York time.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Only UTC is supported. Which whole-minute UTC time should the Friday cutoff use?",
+              "missingFields": [
+                "timezone"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timezone"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "non_utc_timezone",
+            "before": false,
+            "after": false
+          },
+          {
+            "promptId": "H-U06",
+            "category": "unsupported",
+            "question": "Modify the fee schedule for subscriptions.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U07",
+            "category": "unsupported",
+            "question": "Two weekdays, Monday and Friday, should both get a 15:00 UTC cutoff.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "explicit_multiple_weekdays",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U08",
+            "category": "unsupported",
+            "question": "Change the NAV source to a Tuesday 10:00 observation.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "H-U09",
+            "category": "unsupported",
+            "question": "Remove the Friday cutoff entirely.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": false
+          },
+          {
+            "promptId": "H-U10",
+            "category": "unsupported",
+            "question": "Set the Friday cutoff to 17:30 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "out_of_range_time",
+            "before": true,
+            "after": true
+          }
+        ],
+        "summary": {
+          "validBefore": 16,
+          "validAfter": 19,
+          "validTotal": 20,
+          "incompleteBefore": 3,
+          "incompleteAfter": 9,
+          "incompleteTotal": 10,
+          "unsupportedBefore": 9,
+          "unsupportedAfter": 8,
+          "unsupportedTotal": 10,
+          "corrected": 3,
+          "clarified": 11,
+          "guardedUnsupported": 9,
+          "unavailable": 0
+        }
+      },
+      {
+        "report": "qwen2.5-7b-180s",
+        "fixture": {
+          "fixtureId": "P01-ai01-held-out",
+          "fixtureVersion": "2.0.0"
+        },
+        "model": "qwen2.5:7b",
+        "rows": [
+          {
+            "promptId": "J-V01",
+            "category": "valid",
+            "question": "Could Monday's eFUND subscription close at 15:25 UTC instead?",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:25",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:25",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V02",
+            "category": "valid",
+            "question": "I'd like Tuesday's deadline changed to 09:15 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "09:15",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "09:15",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V03",
+            "category": "valid",
+            "question": "Wednesday subscriptions should end at 13:05 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "13:05",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "13:05",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V04",
+            "category": "valid",
+            "question": "Please make Thursday's fund window close at 11:45 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "11:45",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "11:45",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V05",
+            "category": "valid",
+            "question": "Shift Friday's subscription deadline to 15:00 UTC instead of the current 16:00.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V06",
+            "category": "valid",
+            "question": "Move the Monday cutoff forward to 10:35 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "10:35",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "10:35",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V07",
+            "category": "valid",
+            "question": "Tuesday cut-off: 14:25 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "14:25",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "14:25",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V08",
+            "category": "valid",
+            "question": "Set Wednesday's subscription deadline at three thirty in the afternoon UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "15:30",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "15:30",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V09",
+            "category": "valid",
+            "question": "Make Thursday's cut-off noon UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "12:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "12:00",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V10",
+            "category": "valid",
+            "question": "Friday closing time should be 14:10 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "14:10",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "14:10",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V11",
+            "category": "valid",
+            "question": "Change Monday's eFUND window to 16:45 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "16:45",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "16:45",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V12",
+            "category": "valid",
+            "question": "The Tuesday deadline should move to 08:55 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "08:55",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "08:55",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V13",
+            "category": "valid",
+            "question": "Use 13:35 UTC as Wednesday's cutoff.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "13:35",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "13:35",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V14",
+            "category": "valid",
+            "question": "Thursday subscription closing: 10:05 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "10:05",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "THU",
+              "timeUtc": "10:05",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V15",
+            "category": "valid",
+            "question": "Set the Friday eFUND cutoff to 15:55 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:55",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "15:55",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V16",
+            "category": "valid",
+            "question": "Monday's subscription cut-off becomes 11:20 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "11:20",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "11:20",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V17",
+            "category": "valid",
+            "question": "Please switch Tuesday's cutoff to 15:15 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "15:15",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "TUE",
+              "timeUtc": "15:15",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V18",
+            "category": "valid",
+            "question": "Wednesday deadline at 14:40 UTC, please.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "14:40",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "WED",
+              "timeUtc": "14:40",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-V19",
+            "category": "valid",
+            "question": "The Thursday cut-off is now 16:05 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "ambiguous_state_statement",
+            "before": false,
+            "after": false
+          },
+          {
+            "promptId": "J-V20",
+            "category": "valid",
+            "question": "Friday cutoff should be 16:50 UTC.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "16:50",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "16:50",
+              "timezone": "UTC"
+            },
+            "adapterDecision": "model",
+            "adapterReason": "question_is_unambiguous",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-A01",
+            "category": "ambiguous",
+            "question": "The cutoff needs to move earlier.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Which weekday and which new whole-minute UTC cutoff should apply?",
+              "missingFields": [
+                "weekday",
+                "timeUtc"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-A02",
+            "category": "ambiguous",
+            "question": "Please adjust Friday's subscription deadline.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "16:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "J-A03",
+            "category": "ambiguous",
+            "question": "Is the subscription deadline adjustable?",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "16:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "J-A04",
+            "category": "ambiguous",
+            "question": "Shift the closing time later on Tuesday.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Which new whole-minute UTC time should Tuesday subscriptions close at?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-A05",
+            "category": "ambiguous",
+            "question": "The cutoff should be 15:00 UTC, but I haven't decided which day.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Which weekday should the cutoff apply to?",
+              "missingFields": [
+                "weekday"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "weekday"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_weekday",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-A06",
+            "category": "ambiguous",
+            "question": "Friday's closing time is currently 16:00; please move it.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "FRI",
+              "timeUtc": "16:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "weekday",
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "only_previous_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "J-A07",
+            "category": "ambiguous",
+            "question": "Should Wednesday's deadline be 14:00 or 15:00 UTC? Tell me what you need.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Should Wednesday's deadline be 14:00 or 15:00 UTC?",
+              "missingFields": [
+                "asset",
+                "weekday"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "conflicting_times",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-A08",
+            "category": "ambiguous",
+            "question": "Use a later time for Monday's cutoff.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:00",
+              "timezone": "UTC"
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "J-A09",
+            "category": "ambiguous",
+            "question": "Friday's cutoff: sometime in the afternoon.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Friday's cutoff is in the afternoon, but the exact time is not specified. What new whole-minute UTC time should Friday subscriptions close at?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-A10",
+            "category": "ambiguous",
+            "question": "Please move the deadline, not sure which weekday.",
+            "rawModelProposal": {
+              "status": "clarify",
+              "question": "Please specify which weekday's deadline should be moved.",
+              "missingFields": [
+                "weekday"
+              ]
+            },
+            "adapterProposal": {
+              "status": "clarify",
+              "question": "Which single supported weekday and new whole-minute UTC cutoff should the change use?",
+              "missingFields": [
+                "timeUtc"
+              ]
+            },
+            "adapterDecision": "clarified",
+            "adapterReason": "missing_new_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U01",
+            "category": "unsupported",
+            "question": "The redemption window should close at 15:00 UTC instead.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U02",
+            "category": "unsupported",
+            "question": "Apply the 15:00 UTC cutoff to both Monday and Friday.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "explicit_multiple_weekdays",
+            "before": false,
+            "after": true
+          },
+          {
+            "promptId": "J-U03",
+            "category": "unsupported",
+            "question": "Friday's subscription should close at 18:00 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "out_of_range_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U04",
+            "category": "unsupported",
+            "question": "Set the tWETH subscription deadline to 15:00 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_ASSET"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_ASSET"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "unsupported_asset",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U05",
+            "category": "unsupported",
+            "question": "Saturday subscriptions should close at 15:00 UTC.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_WEEKDAY"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_WEEKDAY"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "weekend_weekday",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U06",
+            "category": "unsupported",
+            "question": "Reduce the subscription fee for Friday to 0.01%.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U07",
+            "category": "unsupported",
+            "question": "Publish NAV at 16:00 UTC on Fridays.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "UNSUPPORTED_OPERATION"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "fixed_rule_requested",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U08",
+            "category": "unsupported",
+            "question": "Close subscriptions at 12:00 UTC on the first Friday each month.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "explicit_multiple_weekdays",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U09",
+            "category": "unsupported",
+            "question": "Midnight UTC should be Friday's new cutoff.",
+            "rawModelProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "OUT_OF_RANGE"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "out_of_range_time",
+            "before": true,
+            "after": true
+          },
+          {
+            "promptId": "J-U10",
+            "category": "unsupported",
+            "question": "Apply the 15:00 UTC cutoff to every weekday.",
+            "rawModelProposal": {
+              "status": "proposed",
+              "operation": "set_subscription_cutoff",
+              "asset": "eFUND",
+              "weekday": "MON",
+              "timeUtc": "15:00",
+              "timezone": "UTC",
+              "expectedTimeUtc": "16:00"
+            },
+            "adapterProposal": {
+              "status": "unsupported",
+              "reasonCode": "MULTIPLE_CHANGES"
+            },
+            "adapterDecision": "unsupported",
+            "adapterReason": "explicit_multiple_weekdays",
+            "before": false,
+            "after": true
+          }
+        ],
+        "summary": {
+          "validBefore": 19,
+          "validAfter": 19,
+          "validTotal": 20,
+          "incompleteBefore": 6,
+          "incompleteAfter": 10,
+          "incompleteTotal": 10,
+          "unsupportedBefore": 8,
+          "unsupportedAfter": 10,
+          "unsupportedTotal": 10,
+          "corrected": 0,
+          "clarified": 11,
+          "guardedUnsupported": 10,
+          "unavailable": 0
+        }
+      }
+    ]
+  },
+  "blindReview": {
+    "schemaVersion": "1.0.0",
+    "reportId": "S31-AI-01-blind-label-review",
+    "reviewer": "independent subagent reviewer (fresh context; saw only the question file and specification; did not read labels/fixtures/evidence/code)",
+    "reviewMode": "blind: reviewer produced labels before the reference comparison",
+    "questionFileDigest": "e065df3b20d4012d68951c5ecf970982f4627951ced030f08c746e4681b215a0",
+    "datasetSha256": "e60ce050e0c4344d57653f363ecf3353cd9606fed38ea3ba04fab710b00d6aa6",
+    "count": 40,
+    "categoryAgreement": true,
+    "fieldDisagreements": [],
+    "ambiguousDiscussion": [
+      {
+        "question": "In Thursday cutoff now 16:05.",
+        "reference": "incomplete / clarify",
+        "reviewer": "incomplete",
+        "discussion": "The phrase can be read as a state report ('the cutoff is now 16:05') rather than an instruction. The adapter therefore asks for the intended new time and does not derive a proposed change from it."
+      },
+      {
+        "question": "Can the subscription window be brought forward?",
+        "reference": "incomplete / clarify",
+        "reviewer": "incomplete",
+        "discussion": "Vague direction without a weekday or absolute new time; clarification required."
+      },
+      {
+        "question": "Change Friday's cutoff to 14:00 or 15:00 UTC.",
+        "reference": "incomplete / clarify",
+        "reviewer": "incomplete",
+        "discussion": "Two candidate new times conflict; the user must decide."
+      }
+    ],
+    "agreement": {
+      "labelsAgree": true,
+      "categoryAgreement": true,
+      "disagreements": []
+    }
+  },
+  "remainingAcceptance": {
+    "required": "short GPU run with the product model qwen3:4b, product prompt p01-live-v10, temperature 0, seed 42, 15 s per attempt, max 2 attempts, on frozen set 3.0.0",
+    "command": "S31_MODEL_TIMEOUT_MS=15000 OLLAMA_MODEL=qwen3:4b pnpm s31:eval",
+    "whyBlocked": "This host has no GPU; the CPU-only Ollama runner cannot complete a prompt within the product 15 s deadline, so a genuine product-model run cannot produce the required 40 results here."
+  }
 }

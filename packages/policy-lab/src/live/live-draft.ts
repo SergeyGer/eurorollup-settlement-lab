@@ -7,6 +7,7 @@
  * A failed free-text request is never silently replaced by the recorded preset.
  */
 import { PolicyLabError } from "../errors.js";
+import { applyQuestionGuardrails } from "./guardrails.js";
 import { PROPOSAL_DECODING_SCHEMA, validateProposal } from "../proposal-schema.js";
 import type { Proposal } from "../types.js";
 import { buildInitialMessages, buildRetryMessages } from "./prompt.js";
@@ -89,6 +90,7 @@ export async function draftWithLiveModel(
   let rawOutput: string | undefined;
   let validationErrors: readonly string[] = [];
   let lastErrorCode: "MODEL_TIMEOUT" | "MODEL_OUTPUT_INVALID" = "MODEL_OUTPUT_INVALID";
+  const attemptDetails: Array<{ attempt: number; elapsedMs: number; rawOutput: string | null; error: string | null }> = [];
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     attempts = attempt;
@@ -111,21 +113,31 @@ export async function draftWithLiveModel(
       rawOutput = completion.text;
       const parsed = parseProposalText(completion.text);
       if (parsed.ok && parsed.proposal !== undefined) {
+        // The model parsed the language; the product adapter decides whether the
+        // question itself supports a proposed draft, clarification or unsupported
+        // disposition. The raw model text and every attempt timing are retained.
+        const guardrail = applyQuestionGuardrails(params.request.question, parsed.proposal);
+        attemptDetails.push({ attempt, elapsedMs: completion.elapsedMs, rawOutput: completion.text, error: null });
         const success: LiveDraftSuccess = {
           kind: "draft",
-          proposal: parsed.proposal,
+          proposal: guardrail.proposal,
           attempts,
           elapsedMs,
           rawOutput: completion.text,
           model,
+          attemptDetails,
+          adapterDecision: guardrail.decision,
+          adapterReason: guardrail.reason,
         };
         return success;
       }
+      attemptDetails.push({ attempt, elapsedMs: completion.elapsedMs, rawOutput: completion.text, error: parsed.errors.join("; ") });
       validationErrors = parsed.errors;
       lastErrorCode = "MODEL_OUTPUT_INVALID";
     } catch (error) {
       if (error instanceof ModelTimeoutError) {
         elapsedMs += timeoutMs;
+        attemptDetails.push({ attempt, elapsedMs: timeoutMs, rawOutput: null, error: "The model did not answer within the configured deadline" });
         validationErrors = ["The model did not answer within the configured deadline"];
         lastErrorCode = "MODEL_TIMEOUT";
         continue;
@@ -138,6 +150,7 @@ export async function draftWithLiveModel(
           attempts,
           elapsedMs,
           model,
+          attemptDetails,
         };
         return failure;
       }
@@ -166,6 +179,7 @@ export async function draftWithLiveModel(
     model,
     ...(rawOutput === undefined ? {} : { rawOutput }),
     ...(validationErrors.length === 0 ? {} : { validationErrors }),
+    attemptDetails,
   };
   return failure;
 }

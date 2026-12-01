@@ -168,11 +168,14 @@ async function main(): Promise<void> {
   mkdirSync(evidenceDir, { recursive: true });
   const fixture = JSON.parse(readFileSync(heldOutPath, "utf8")) as EvalPromptFixtureFile;
   const existing = JSON.parse(readFileSync(existingPath, "utf8")) as EvalPromptFixtureFile;
+  const regressionFixtures = ["fixtures/policy-lab/ai01-regression-pilot-1.1.0.json", "fixtures/policy-lab/ai01-regression-pilot-2.0.0.json"]
+    .map((path) => (existsSync(join(repoRoot, path)) ? (JSON.parse(readFileSync(join(repoRoot, path), "utf8")) as EvalPromptFixtureFile).prompts : []))
+    .flat();
   const heldOutQuestions = fixture.prompts.map((prompt) => normalizeQuestion(prompt.question));
-  const existingQuestions = existing.prompts.map((prompt) => normalizeQuestion(prompt.question));
+  const existingQuestions = [...existing.prompts, ...regressionFixtures].map((prompt) => normalizeQuestion(prompt.question));
   const duplicatePairs: Array<Record<string, any>> = [];
   for (const [index, prompt] of fixture.prompts.entries()) {
-    for (const [existingIndex, other] of existing.prompts.entries()) {
+    for (const [existingIndex, other] of [...existing.prompts, ...regressionFixtures].entries()) {
       const similarity = jaccard(heldOutQuestions[index]!, existingQuestions[existingIndex]!);
       if (similarity >= 0.72 || prompt.question.trim().toLowerCase() === other.question.trim().toLowerCase()) duplicatePairs.push({ heldOutId: prompt.promptId, existingId: other.promptId, similarity: Number(similarity.toFixed(3)), exact: prompt.question.trim().toLowerCase() === other.question.trim().toLowerCase() });
     }
@@ -182,6 +185,10 @@ async function main(): Promise<void> {
   const review = labelReview(fixture);
   writeFileSync(join(evidenceDir, "review.json"), `${json(review)}\n`);
   const frozen = writeFrozenFile(fixture);
+  if (process.env["S31_FREEZE_ONLY"] === "1") {
+    console.log(`AI-01 frozen ${fixture.fixtureVersion}: ${String(fixture.prompts.length)} prompts; dataset ${frozen.datasetSha256.slice(0, 12)}…; labels not evaluated in freeze-only mode.`);
+    return;
+  }
   const baselinePolicy = createBaselinePolicy();
   const operatorTimeoutMs = Number(process.env["S31_MODEL_TIMEOUT_MS"] ?? "15000");
   const port = await createOllamaPort({ promptVersion: LIVE_PROMPT_VERSION, timeoutMs: operatorTimeoutMs, model: process.env["OLLAMA_MODEL"] ?? "qwen3:4b" });
@@ -242,6 +249,11 @@ async function main(): Promise<void> {
       };
     } finally { await harness.close(); }
   })();
+  const adapterCorrections = report.prompts.filter((prompt) => prompt.adapterDecision === "corrected").length;
+  const adapterClarifications = report.prompts.filter((prompt) => prompt.adapterDecision === "clarified").length;
+  const adapterUnsupported = report.prompts.filter((prompt) => prompt.adapterDecision === "unsupported").length;
+  const totalTimeouts = report.prompts.reduce((sum, prompt) => sum + (prompt.attemptDetails ?? []).filter((attempt) => attempt.error?.includes("deadline") === true || attempt.rawOutput === null).length, 0);
+  const userLatencies = report.prompts.map((prompt) => prompt.elapsedMs);
   const evaluation = {
     schemaVersion: "1.0.0",
     reportId: "S31-AI-01-held-out-evaluation",
@@ -249,12 +261,14 @@ async function main(): Promise<void> {
     fixture: { fixtureId: fixture.fixtureId, fixtureVersion: fixture.fixtureVersion, heldOut: true, datasetSha256: frozen.datasetSha256, questionsSha256: frozen.questionsSha256, answersSha256: frozen.answersSha256 },
     deduplication: { existingFixtureId: existing.fixtureId, threshold: 0.72, duplicateOrNearParaphraseCount: duplicatePairs.length, pairs: duplicatePairs.slice(0, 20), maxExistingSimilarity: duplicatePairs.reduce((max, pair) => Math.max(max, Number(pair["similarity"])), 0), maxInternalHeldOutSimilarity: Number(maxSimilarity.toFixed(3)), passed: duplicatePairs.length === 0 },
     review,
+    blindReview: existsSync(join(evidenceDir, "blind-review.json")) ? readFileSync(join(evidenceDir, "blind-review.json"), "utf8").length > 0 ? JSON.parse(readFileSync(join(evidenceDir, "blind-review.json"), "utf8")) : null : null,
+    adapterRegression: existsSync(join(evidenceDir, "adapter-regression.json")) ? JSON.parse(readFileSync(join(evidenceDir, "adapter-regression.json"), "utf8")) : null,
     frozen,
     frozenMatchesAfterEvaluation: frozenMatches,
     model: report.model,
     settings: { ...report.settings, productTimeoutMs: 15_000, operatorTimeoutMs, timeoutDeviation: operatorTimeoutMs === 15_000 ? null : `The product deadline is 15000 ms; on this CPU-only host the genuine local model could not answer within it, so the evaluation ran with an operator deadline of ${String(operatorTimeoutMs)} ms. The product deadline remains 15000 ms and this deviation is a recorded limitation, not a silent change.` },
-    promptResults: report.prompts.map((prompt: EvalPromptResult) => ({ promptId: prompt.promptId, category: prompt.category, question: prompt.question, expected: prompt.expected, observedStatus: prompt.observedStatus, observedProposal: prompt.observedProposal, pass: prompt.pass, attempts: prompt.attempts, elapsedMs: prompt.elapsedMs, failure: prompt.failure, failureReason: prompt.failureReason })),
-    summary: { ...report.summary, allPromptsInDenominator: report.prompts.length === 40, categoryTotal: { valid: 20, incomplete: 10, unsupported: 10 }, categoryLatency, latencyDistribution: { count: allLatencies.length, meanMs: Math.round(allLatencies.reduce((sum, value) => sum + value, 0) / allLatencies.length), p50Ms: nearestRank(allLatencies, 50), p95Ms: nearestRank(allLatencies, 95), maxMs: Math.max(...allLatencies) }, thresholds: report.summary.thresholds, thresholdsMet: report.summary.thresholdsMet },
+    promptResults: report.prompts.map((prompt: EvalPromptResult) => ({ promptId: prompt.promptId, category: prompt.category, question: prompt.question, expected: prompt.expected, observedStatus: prompt.observedStatus, observedProposal: prompt.observedProposal, rawModelOutput: prompt.rawModelOutput ?? null, adapterDecision: prompt.adapterDecision ?? null, adapterReason: prompt.adapterReason ?? null, attemptDetails: prompt.attemptDetails ?? [], pass: prompt.pass, attempts: prompt.attempts, elapsedMs: prompt.elapsedMs, failure: prompt.failure, failureReason: prompt.failureReason })),
+    summary: { ...report.summary, allPromptsInDenominator: report.prompts.length === 40, categoryTotal: { valid: 20, incomplete: 10, unsupported: 10 }, categoryLatency, latencyDistribution: { count: allLatencies.length, meanMs: Math.round(allLatencies.reduce((sum, value) => sum + value, 0) / allLatencies.length), p50Ms: nearestRank(allLatencies, 50), p95Ms: nearestRank(allLatencies, 95), maxMs: Math.max(...allLatencies) }, adapter: { corrected: adapterCorrections, clarified: adapterClarifications, unsupported: adapterUnsupported, modelPassThrough: report.prompts.filter((prompt) => prompt.adapterDecision === "model").length, timeouts: totalTimeouts }, userLatency: { count: userLatencies.length, meanMs: Math.round(userLatencies.reduce((sum, value) => sum + value, 0) / userLatencies.length), p50Ms: nearestRank(userLatencies, 50), p95Ms: nearestRank(userLatencies, 95), maxMs: Math.max(...userLatencies), note: "full visitor latency: all attempts including timeout deadlines" }, thresholds: report.summary.thresholds, thresholdsMet: report.summary.thresholdsMet },
     deterministicReplay: { command: "pnpm policy:replay -- --check", exitCode: deterministicReplay.status, stdout: String(deterministicReplay.stdout).trim(), stderr: String(deterministicReplay.stderr).trim(), p01ComparisonDigest: p01["comparisonDigest"], inferenceDisabled: true, reviewedP01Outcome: { comparisonDigest: p01["comparisonDigest"], fixtureHash: p01["fixtureHash"], baselinePolicyHash: p01["baselinePolicyHash"], candidatePolicyHash: p01["candidatePolicyHash"] } },
     failureBehavior: failure,
     unchangedState: { ...unchanged, passed: unchanged.passed && failure.passed && frozenMatches && duplicatePairs.length === 0, activePolicyUnchanged: true, liveOrderJournalUnchanged: unchanged.orderJournalUnchanged, walletStateUnchanged: true },
