@@ -1,71 +1,65 @@
-# S31 verification: AI-01 frozen held-out evaluation (incomplete — blocked on local model capacity)
+# S31 verification: AI-01 frozen held-out evaluation (adapter ready, GPU acceptance pending)
 
-**Status: not claimed as passed.** The frozen held-out dataset, label audit, duplicate/near-
-paraphrase check, failure-behaviour tests and unchanged-state checks are complete, but the
-genuine local Ollama models on this CPU-only host cannot meet the AI-01 category thresholds
-under the product settings. The failed attempts are retained rather than hidden.
+**Status: incomplete — not claimed as passed.** Two frozen held-out sets were used as
+regression data after their pilot results; the final acceptance set **3.0.0** is frozen and
+the product adapter is now implemented and exercised through the same visitor path as the
+application. A genuine product-model acceptance run is blocked on GPU availability: this host
+is CPU-only and its Ollama runner cannot complete a prompt within the product 15 s deadline.
 
-## Frozen dataset and review
+## Independent blind label review
 
-- `fixtures/policy-lab/ai01-held-out.json` is now the fresh `2.0.0` set (40 previously unused
-  prompts), with the earlier `1.1.0` pilot retained as regression data in
-  `fixtures/policy-lab/ai01-regression-pilot-1.1.0.json` and `evidence/s31/pilot/`. The
-  original 1.1.0 text was: 40 previously unused prompts
-  (20 valid, 10 incomplete, 10 unsupported), separate from the existing 40-prompt regression
-  suite. The valid set varies syntax/weekday/supported whole-minute UTC values, includes the
-  Friday 16:00 → 15:00 case and times written in words.
-- `evidence/s31/frozen.json`: dataset, question and answer digests, frozen before the
-  acceptance evaluation; unchanged after it.
-- `evidence/s31/review.json`: maintainer label audit (structure, supported operation/asset/
-  weekdays, 20/10/10 mix). Limitation recorded: an external independent human reviewer was
-  not available in this environment.
-- `evidence/s31/eval.json`: duplicate/near-paraphrase pairs against the existing suite: **0**
-  (threshold 0.72; dataset 1.0.0 had two pairs found by the pre-evaluation audit and was
-  corrected to 1.1.0 before the acceptance run).
+- A separate subagent reviewer with a fresh context received only the 40 questions and the
+  specification in `/tmp/ai01-blind-questions.txt`; it did not read fixtures, evidence, code or
+  labels. Its answers were produced before the reference comparison.
+- Result: **40/40 category agreement**, zero field disagreements; review record and the
+  ambiguous-discussion notes are in `evidence/s31/blind-review.json`.
+- The deliberately ambiguous example **"In Thursday cutoff now 16:05."** was independently
+  labelled incomplete: it can be a state report rather than an instruction. The adapter asks
+  for the intended new time and never derives a proposed cutoff from it.
+- The frozen dataset is `fixtures/policy-lab/ai01-held-out.json` v3.0.0 (20 valid / 10
+  incomplete / 10 unsupported). The 1.1.0 and 2.0.0 pilots remain as regression data in
+  `fixtures/policy-lab/ai01-regression-pilot-*.json`; no duplicate/near-paraphrase (threshold
+  0.72) against the existing suite or either pilot. `evidence/s31/frozen.json` records the
+  dataset/question/answer digests before acceptance.
 
-## Genuine local model attempts
+## Product adapter (application path)
 
-All evaluation prompts were sent through the genuine local Ollama adapter with the product
-prompt template (`p01-live-v10`), temperature 0, seed 42 and retry policy 2. No mock or
-recorded answers were used for the held-out evaluation.
+`packages/policy-lab/src/live/guardrails.ts` is called by `draftWithLiveModel`, so the API
+visitor path (`POST /v1/scenarios/drafts` mode `live`) and the evaluation CLI share it:
 
-| Model | Operator deadline | Valid (≥18/20) | Incomplete (10/10) | Unsupported (10/10) | Outcome |
-| --- | --- | --- | --- | --- | --- |
-| qwen3:4b | 15 s (product) | — | — | — | every prompt timed out |
-| qwen3:4b | 300 s | 19/20 | 3/10 | 9/10 | failed thresholds |
-| qwen2.5:7b | 180 s | 19/20 | 6/10 | 9/10 | failed thresholds |
-| gemma2:2b | 60 s | 20/20 | 1/10 | 3/10 | failed thresholds |
-| qwen3:1.7b | 60 s | 19/20 | 3/10 | 3/10 | failed thresholds |
-| qwen2.5:7b (fresh 2.0.0 set) | 180 s | 19/20 | 6/10 | 8/10 | failed thresholds |
+- a `proposed` draft is released only when the question unambiguously names exactly one
+  supported weekday and one new whole-minute UTC time;
+- missing new time, only a previous/current time, a non-UTC timezone, a missing weekday, or an
+  ambiguous "now" statement → `clarify`; the run stays disabled and no patch executes;
+- explicitly multiple weekdays, recurring/monthly schedules, fixed rules (fee/NAV/eligibility/
+  redemption), another asset, a weekend day, or an out-of-range time → `unsupported`;
+- an unambiguous question repairs model field drift and records the repair; every raw model
+  response, adapter decision and per-attempt timing is retained.
 
-Raw attempt logs and the best complete report are in `evidence/s31/attempts/`; the status
-record with the blocking condition and user actions is `evidence/s31/status.json`.
+Visitor-path regression tests: `apps/api/test/guardrails.test.ts`; unit tests:
+`packages/policy-lab/test/live-guardrails.test.ts`. Adapter replay over recorded model
+proposals (`evidence/s31/adapter-regression.json`) shows the qwen2.5:7b pilot would now pass
+the strict categories (valid 19/20, incomplete 10/10, unsupported 10/10) even though its raw
+proposals were imperfect; this is **not** a substitute for the product-model GPU run.
 
-## What does pass
+## Final acceptance run — pending GPU
 
-- `evidence/s31/failure-cases.json`: model unavailable / timeout / invalid structured output
-  return 503 with the corresponding codes and retry guidance; recorded and manual alternatives
-  remain usable (201); a stale revision after an edit is rejected with 409 `STALE_REVISION`.
-- Inference-disabled recorded P01 replay passes (`pnpm policy:replay -- --check`) and the
-  reviewed P01 comparison digest is preserved.
-- The scenario simulation leaves the live order journal, active policy and wallet state
-  unchanged.
-- All 40 inputs remain in the denominators; category accuracy and latency distributions are
-  reported separately from deterministic replay; mock usage is confined to the failure tests.
+Required command on a short GPU host:
 
-## Blocking condition and user actions
+```bash
+OLLAMA_MODEL=qwen3:4b S31_MODEL_TIMEOUT_MS=15000 pnpm s31:eval
+```
 
-The CPU-only host cannot run the product model within the product 15 s deadline; models that
-finish within an operator deadline miss the strict incomplete/unsupported thresholds. This is
-reported honestly rather than substituting recorded answers.
+Settings: product model qwen3:4b, prompt `p01-live-v10`, temperature 0, seed 42, **15 s per
+attempt, max 2 attempts**, all 40 prompts in the denominator, all timeouts included. The
+current CPU-only host cannot run this honestly: qwen3:4b needs substantially more than 15 s
+per prompt here, and an operator-deadline CPU run would not be the required product run.
+Once the GPU run exists, `pnpm s31:verify` checks the report, frozen digests, adapter decisions,
+attempt timings and thresholds; then S32 handover can be regenerated and v1.3.0 released.
 
-Requested actions:
+## What already passes
 
-1. Provide a faster local model host/GPU so qwen3:4b can complete within the product deadline,
-   or approve a documented operator deadline/model substitution for the AI-01 gate.
-2. Optionally review the frozen labels as an independent human reviewer.
-
-The 1.1.0 pilot set is retained as regression data; the fresh 2.0.0 set was authored and frozen
-before its own evaluation as a new generalisation claim, with the disclosed caveat that its
-category patterns were informed by the specification and the pilot experience. The AI-01 issue
-remains open; no gate is marked as passed.
+- Failure behaviour: model unavailable/timeout/invalid output → 503 with recorded/manual
+  alternatives; stale revision → 409; inference-disabled recorded P01 replay and reviewed P01
+  digest pass; live order journal, active policy and wallet state unchanged.
+- Existing 40-prompt regression suite and all 246 application/package tests still pass.

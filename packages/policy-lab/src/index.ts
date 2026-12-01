@@ -15,6 +15,7 @@ export * from "./evidence.js";
 export * from "./live/types.js";
 export * from "./live/prompt.js";
 export * from "./live/live-draft.js";
+export * from "./live/guardrails.js";
 export * from "./live/ollama-port.js";
 export * from "./live/scripted-port.js";
 export * from "./eval.js";
