@@ -95,7 +95,7 @@ function main(): void {
     gate("deferred-user-study", "Owner-approved deferral of the five-person usability pilot and its separate disposition", "Pilot deferral stays visible; automated accessibility checklist is the current fallback.", "The five-participant pilot remains deferred by the owner's recorded decision; the published script and the accessibility checklist are the fallback. Its status is separate from the shipping gates.", ["docs/verification/s12-usability-pilot.md", "docs/verification/s12-accessibility-checklist.md"], "qualified"),
   ];
   const blockers = [
-    "AI-01 policy evaluation is incomplete: the strict held-out thresholds are not met by any genuine local model that completes on this CPU-only host; the product model does not meet its 15 s deadline. User choice required: faster host/GPU, or explicit approval of a documented operator-deadline/model substitution, or gate revision.",
+    "AI-01 policy evaluation acceptance was not performed: no suitable GPU host or authorized free GPU runner is available (owner has no GPU access and does not approve paid rental). The final set, blind review and adapter are ready; the product 15 s/two-attempt run remains deferred until such a host exists. v1.3.0 is withheld and v1.2.1 remains public.",
     ...(windowsPortability !== null && windowsPortability["passed"] === true ? [] : ["Native Windows portability was not executable on this host; only the LF/autocrlf simulation is recorded. A real Windows checkout run is required to close that follow-up."]),
   ];
   const handover = {
@@ -109,10 +109,10 @@ function main(): void {
     environment,
     maintainerChecklist: { commands: checklist, failed: failedChecks.map((entry) => entry.id), passed: failedChecks.length === 0 },
     gates,
-    releaseDecision: { releaseVersion: "v1.3.0", published: false, decision: "withheld", reason: "one shipping gate (AI-01 policy evaluation) is incomplete and the native-Windows portability exercise is pending; the handover release is not published until both are resolved or explicitly dispositioned", deferredUserStudyVisible: true },
+    releaseDecision: { releaseVersion: "v1.3.0", published: false, decision: "withheld", reason: "one shipping gate (AI-01 policy evaluation) has not performed its genuine product-model acceptance run because no suitable GPU host is available; native-Windows portability is qualified. The release is withheld and v1.2.1 remains public until AI-01 is accepted or explicitly dispositioned", deferredUserStudyVisible: true },
     blockers,
     requiredUserActions: [
-      "Choose AI-01 path: faster local model host/GPU so qwen3:4b fits the product 15 s deadline, or explicitly approve a documented operator-deadline/model substitution, or revise the AI-01 gate.",
+      "If a suitable free/authorized GPU runner becomes available, run pnpm s31:acceptance on frozen set 3.0.0 with qwen3:4b at the product 15 s/two-attempt settings and return evidence/s31/eval.json; otherwise AI-01 remains deferred and v1.3.0 withheld.",
       ...(windowsPortability !== null && windowsPortability["passed"] === true ? [] : ["Run the evidence checkout on a native Windows host and return the command/exit-code record, or approve recording native Windows as an open follow-up with the existing LF/autocrlf simulation as the fallback."]),
       "Optionally provide an independent human review of the frozen AI-01 labels and of the handover gate table.",
     ],

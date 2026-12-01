@@ -1,10 +1,13 @@
 # S31 verification: AI-01 frozen held-out evaluation (adapter ready, GPU acceptance pending)
 
-**Status: incomplete — not claimed as passed.** Two frozen held-out sets were used as
-regression data after their pilot results; the final acceptance set **3.0.0** is frozen and
-the product adapter is now implemented and exercised through the same visitor path as the
-application. A genuine product-model acceptance run is blocked on GPU availability: this host
-is CPU-only and its Ollama runner cannot complete a prompt within the product 15 s deadline.
+**Status: acceptance run not performed — no suitable host.** Two frozen held-out sets were
+used as regression data after their pilot results; the final acceptance set **3.0.0** is frozen
+and the product adapter is implemented and exercised through the same visitor path as the
+application. The owner has confirmed that no GPU host is available and paid rental is not
+approved; a suitable free/authorized GPU runner is not available in this session. The CPU-only
+host cannot satisfy the product 15 s/two-attempt configuration, so no CPU rerun or threshold
+change is made. The acceptance run is deferred until a suitable host exists; v1.3.0 remains
+withheld and v1.2.1 remains the public version.
 
 ## Independent blind label review
 
@@ -42,9 +45,9 @@ proposals (`evidence/s31/adapter-regression.json`) shows the qwen2.5:7b pilot wo
 the strict categories (valid 19/20, incomplete 10/10, unsupported 10/10) even though its raw
 proposals were imperfect; this is **not** a substitute for the product-model GPU run.
 
-## Final acceptance run — pending GPU
+## Final acceptance run — deferred (no suitable host)
 
-Required command on a short GPU host:
+Required command on a short GPU host (not run here):
 
 ```bash
 OLLAMA_MODEL=qwen3:4b S31_MODEL_TIMEOUT_MS=15000 pnpm s31:acceptance
