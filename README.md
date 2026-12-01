@@ -4,7 +4,7 @@ An open-source euro settlement sandbox for crypto trades and tokenized fund orde
 order to euro clearing to onchain evidence, with an AI Policy Lab that turns a plain-English
 dealing-rule question into a confirmed, replayable comparison.
 
-[Watch the 60-second film](https://sergeyger.github.io/eurorollup-settlement-lab/?view=film) ·
+[Watch the 60-second film](https://sergeyger.github.io/eurorollup-settlement-lab/?view=film) · [Watch the 60-second film on YouTube](https://youtu.be/-QCni3zSvMs) ·
 [Try the G01 portfolio](https://sergeyger.github.io/eurorollup-settlement-lab/?view=portfolio&fixture=G01#replay/g01/0) ·
 [Run the P01 cutoff experiment](https://sergeyger.github.io/eurorollup-settlement-lab/?view=policy&fixture=P01) ·
 [Verify a receipt](https://sergeyger.github.io/eurorollup-settlement-lab/?view=receipt&order=G01-SPOT-01) ·
@@ -65,5 +65,10 @@ matrix with `pnpm release:verify`; verify the public surfaces with `pnpm check:s
 
 Latest tagged release: [`v1.2.1`](https://github.com/SergeyGer/eurorollup-settlement-lab/releases/tag/v1.2.1);
 published versions and evidence are in [Releases](https://github.com/SergeyGer/eurorollup-settlement-lab/releases).
+`v1.3.0` is **withheld**: the engineering remediation and Native Windows portability are
+complete, but AI-01's genuine product-model acceptance run was not performed because no
+suitable GPU host is available; no thresholds were changed. The 40/40 figure in the AI-01
+record is label agreement in a blind review performed by an AI subagent (not an independent
+human reviewer).
 Licence: [Apache-2.0](LICENSE) and [NOTICE](NOTICE). Local credentials are never committed;
 report vulnerabilities according to [`SECURITY.md`](SECURITY.md).

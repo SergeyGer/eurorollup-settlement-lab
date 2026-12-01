@@ -37,6 +37,17 @@ fixture dates and version numbers are content, not publication dates.
 | [`verification/s20-canonical-reconciliation.md`](verification/s20-canonical-reconciliation.md) | S20 LED-01: exact-hash anchors, noncanonical rejection, reorg recovery and conservation. |
 | [`verification/s21-ops-evidence.md`](verification/s21-ops-evidence.md) | S21 OPS-01/02: batch-setting benchmark, money reconciliation, failover/pause-restore drills and authority rehearsal. |
 | [`verification/s22-independent-acceptance.md`](verification/s22-independent-acceptance.md) | S22: independent acceptance gates, attribution and final walkthrough for v1.2.0. |
+| [`verification/s23-readme-diet.md`](verification/s23-readme-diet.md) | S23 PUB-01: shortened README, Wiki delegation and direct first-click destinations. |
+| [`verification/s24-public-navigation.md`](verification/s24-public-navigation.md) | S24 PUB-02: direct addressable views, reload/Back safety and clean-session screenshots. |
+| [`verification/s25-version-consistency.md`](verification/s25-version-consistency.md) | S25 PUB-03: current-release/media consistency and stale-link guard. |
+| [`verification/s26-inline-evidence-summary.md`](verification/s26-inline-evidence-summary.md) | S26 UI-01: inline Policy Lab comparison evidence, keyboard/focus and 390 px checks. |
+| [`verification/s27-film-media-acceptance.md`](verification/s27-film-media-acceptance.md) | S27 FILM-01: remediation film timeline/holds, decoded media checks and the owner-accepted physical-device alternative. |
+| [`verification/s28-order-trace.md`](verification/s28-order-trace.md) | S28 TRACE-01: sponsored order → EntryPoint → L2 block → L1 blob/beacon/finality with independent deriving node and read-only public trace. |
+| [`verification/s29-platform-acceptance.md`](verification/s29-platform-acceptance.md) | S29 T1–T6: golden order, continuous trace, recovery, canonical anchors, negative controls and cost reporting. |
+| [`verification/s30-benchmark.md`](verification/s30-benchmark.md) | S30 BENCH-01: contract-backed per-order latency, six raw runs, reproducible rebuild and corrected channel-duration selection. |
+| [`verification/s31-ai-evaluation.md`](verification/s31-ai-evaluation.md) | S31 AI-01: frozen final set, product adapter, failure behaviour and blind label review; **acceptance run not performed — no suitable GPU host** (not claimed as passed). |
+| [`verification/s32-handover.md`](verification/s32-handover.md) | S32 handover: gate table, maintainer checklist, Native Windows run and the **withheld** v1.3.0 release decision. |
+
 | [`evidence/README.md`](evidence/README.md) | Evidence pack structure, hashing rules and verifier usage. |
 | [`glossary.md`](glossary.md) | Shared vocabulary for the domain, the Policy Lab and the rollup. |
 | [`operations/`](operations/) | Runbooks, drills and incident records. |

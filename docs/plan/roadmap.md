@@ -9,6 +9,17 @@ The plan follows the specification build plan (`docs/reference/specification.md`
 section 16, sixteen part-time weeks for one experienced maintainer) without
 recording current calendar dates. Weeks are planning windows, not deadlines.
 
+## Current state
+
+**Public version: `v1.2.1`.** The post-1.0 audit programme completed M7 (`v1.1.0`) and
+M8 (`v1.2.0`), and the v1.2.0 remediation programme completed M9 (`v1.2.1`).
+**`v1.3.0` is withheld**: M10 engineering work is complete, but AI-01's genuine
+product-model acceptance run was not performed because no suitable GPU host is available and
+paid rental is not approved. No CPU rerun, mock substitution or threshold change is used.
+AI-01's 40/40 figure is label agreement in the blind review performed by an AI subagent
+(not an independent human reviewer). See `docs/verification/s32-handover.md` and the Wiki
+[[Handover]] page.
+
 ## Status
 
 | Step | Status |
@@ -25,7 +36,10 @@ recording current calendar dates. Weeks are planning windows, not deadlines.
 | S09 | Public release | Released as `v0.9.0` |
 | S10 | Release film | Released as `v1.0.0` |
 
-All original development steps are released at `v1.0.0`. The post-1.0 audit programme is tracked in [`post-1.0-audit-plan.md`](post-1.0-audit-plan.md) (M7 presentation update `v1.1.0`, M8 settlement and protocol infrastructure `v1.2.0`).
+All original development steps are released at `v1.0.0`. The post-1.0 audit programme is
+tracked in [`post-1.0-audit-plan.md`](post-1.0-audit-plan.md): M7 presentation update
+`v1.1.0`, M8 settlement and protocol infrastructure `v1.2.0`, M9 public presentation
+remediation `v1.2.1`, and M10 trace/benchmark/evaluation remediation `v1.3.0` (withheld).
 
 ## Steps
 
@@ -60,6 +74,10 @@ The umbrella tracking issue is [#12](https://github.com/SergeyGer/eurorollup-set
 | `v0.7.0` | Economics, operations and provider evaluation |
 | `v0.8.0` | Acceptance gates A01-A09 and offline verifier |
 | `v1.0.0` | Public release with replay, evidence packs, film and captions |
+| `v1.1.0` | Presentation update: owner-approved artwork, re-cut film and accessible player |
+| `v1.2.0` | Settlement and protocol infrastructure: settlement pack, eligibility, sponsorship, consensus blob lane, reconciliation and 19-gate acceptance |
+| `v1.2.1` | Public presentation remediation: README/Wiki navigation, direct views, inline evidence, re-cut film and media acceptance — current public release |
+| `v1.3.0` | Withheld — AI-01 acceptance run not performed (no suitable host); no tag/release/version bump |
 
 ## Acceptance gates
 

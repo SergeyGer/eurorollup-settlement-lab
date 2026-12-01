@@ -11,9 +11,10 @@ withheld and v1.2.1 remains the public version.
 
 ## Independent blind label review
 
-- A separate subagent reviewer with a fresh context received only the 40 questions and the
-  specification in `/tmp/ai01-blind-questions.txt`; it did not read fixtures, evidence, code or
-  labels. Its answers were produced before the reference comparison.
+- A separate AI subagent reviewer with a fresh context received only the 40 questions and the
+  specification; it did not read fixtures, evidence, code or labels. Its answers were produced
+  before the reference comparison. This is an AI-subagent review, **not an independent human
+  reviewer**.
 - Result: **40/40 category agreement**, zero field disagreements; review record and the
   ambiguous-discussion notes are in `evidence/s31/blind-review.json`.
 - The deliberately ambiguous example **"In Thursday cutoff now 16:05."** was independently
