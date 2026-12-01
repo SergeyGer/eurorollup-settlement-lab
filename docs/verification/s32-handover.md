@@ -31,11 +31,12 @@ Run on the candidate revision in local synthetic-fixture / controlled-lane evide
 
 `releaseDecision: withheld` — `v1.3.0` is not tagged or published. The only remaining blocker is:
 
-**AI-01** strict held-out thresholds are not met by any genuine local model that completes on
-this CPU-only host; the product model qwen3:4b does not meet the 15 s deadline. Required
-decision: faster host/GPU, or explicit approval of a documented operator deadline/model
-substitution, or a revision of the gate. Native Windows portability is now qualified by the
-real `windows-latest` run; the deferred five-person usability pilot remains visible and
-separate from the shipping gates.
+**AI-01** is ready for the genuine acceptance run: frozen set 3.0.0, independent blind label
+review (40/40 agreement), product adapter guardrails in the visitor path and failure behaviour
+are complete. The remaining step is the short GPU run of the product model qwen3:4b with the
+product 15 s deadline and two attempts (`pnpm s31:acceptance` on a self-hosted GPU runner).
+This CPU-only host cannot run that product configuration. Native Windows portability is
+qualified by the real `windows-latest` run; the deferred five-person usability pilot remains
+visible and separate from the shipping gates.
 
 The deferred five-person usability pilot remains visible and separate from the shipping gates.

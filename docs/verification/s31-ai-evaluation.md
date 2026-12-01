@@ -47,15 +47,21 @@ proposals were imperfect; this is **not** a substitute for the product-model GPU
 Required command on a short GPU host:
 
 ```bash
-OLLAMA_MODEL=qwen3:4b S31_MODEL_TIMEOUT_MS=15000 pnpm s31:eval
+OLLAMA_MODEL=qwen3:4b S31_MODEL_TIMEOUT_MS=15000 pnpm s31:acceptance
 ```
+
+`pnpm s31:acceptance` runs the frozen evaluation, verifies the report, and regenerates the S32
+handover. A manual `ai01-gpu-acceptance` GitHub Actions workflow is provided for a self-hosted
+GPU runner with Ollama; it uploads `evidence/s31/eval.json` and the regenerated handover without
+publishing a release.
 
 Settings: product model qwen3:4b, prompt `p01-live-v10`, temperature 0, seed 42, **15 s per
 attempt, max 2 attempts**, all 40 prompts in the denominator, all timeouts included. The
 current CPU-only host cannot run this honestly: qwen3:4b needs substantially more than 15 s
 per prompt here, and an operator-deadline CPU run would not be the required product run.
-Once the GPU run exists, `pnpm s31:verify` checks the report, frozen digests, adapter decisions,
-attempt timings and thresholds; then S32 handover can be regenerated and v1.3.0 released.
+Once the GPU run exists, `pnpm s31:verify` checks the report, frozen digests, blind review,
+adapter decisions, raw responses, attempt timings, full user latency and thresholds; then S32
+handover can be regenerated and v1.3.0 released.
 
 ## What already passes
 
