@@ -1,0 +1,56 @@
+name: ai01-gpu-acceptance
+
+# Manual acceptance run on a self-hosted GPU runner. The runner must have Ollama running
+# locally with qwen3:4b pulled. The workflow keeps the product settings: p01-live-v10 prompt,
+# temperature 0, seed 42, 15 s per attempt, maximum two attempts, all 40 prompts and all
+# timeouts in the report. It never publishes a release; it uploads the evidence for review.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ai01-acceptance:
+    name: AI-01 genuine product-model GPU acceptance
+    runs-on: [self-hosted, gpu]
+    timeout-minutes: 30
+    steps:
+      - name: Check out the candidate revision
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the local model runtime
+        run: |
+          curl -fsS http://127.0.0.1:11434/api/tags
+          ollama list
+
+      - name: Run frozen AI-01 acceptance (product settings, 15 s, 2 attempts)
+        env:
+          OLLAMA_MODEL: qwen3:4b
+          S31_MODEL_TIMEOUT_MS: "15000"
+        run: pnpm s31:acceptance
+
+      - name: Upload the acceptance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai01-gpu-acceptance
+          path: |
+            evidence/s31/eval.json
+            evidence/s31/frozen.json
+            evidence/s31/blind-review.json
+            evidence/s31/adapter-regression.json
+            evidence/s32/handover.json
+          if-no-files-found: error

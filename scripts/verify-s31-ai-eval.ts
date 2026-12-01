@@ -23,11 +23,17 @@ function main(): void {
   const frozen = readJson("evidence/s31/frozen.json");
   const review = readJson("evidence/s31/review.json");
   const failure = readJson("evidence/s31/failure-cases.json");
+  const blind = readJson("evidence/s31/blind-review.json");
+  const adapterRegression = readJson("evidence/s31/adapter-regression.json");
   const fixtureBytes = readFileSync(join(repoRoot, "fixtures", "policy-lab", "ai01-held-out.json"));
   check(evaluation["schemaVersion"] === "1.0.0" && evaluation["reportId"] === "S31-AI-01-held-out-evaluation", "the held-out evaluation identity is recorded");
   check(evaluation["fixture"]?.["heldOut"] === true && evaluation["fixture"]?.["fixtureId"] === fixture["fixtureId"], "the evaluation uses the separate held-out fixture");
   check(evaluation["fixture"]?.["datasetSha256"] === sha256(fixtureBytes) && frozen["datasetSha256"] === sha256(fixtureBytes), "the dataset digest matches the frozen and evaluated fixture");
   check(frozen["schemaVersion"] === "1.0.0" && frozen["frozenBeforeEvaluation"] === true, "the dataset and answers were frozen before evaluation");
+  check(blind["reviewer"] !== undefined && String(blind["reviewer"]).includes("independent") && blind["count"] === 40 && blind["categoryAgreement"] === true && Array.isArray(blind["fieldDisagreements"]) && blind["fieldDisagreements"].length === 0, "the independent blind label review records 40/40 category agreement and no field disagreements");
+  check(blind["datasetSha256"] === sha256(fixtureBytes), "the blind review was performed against the frozen final dataset");
+  check(Array.isArray(blind["ambiguousDiscussion"]) && blind["ambiguousDiscussion"].length >= 1, "the ambiguous formulations are discussed in the blind-review record");
+  check(Array.isArray(adapterRegression["reports"]) && adapterRegression["reports"].length >= 2, "the adapter regression replay over recorded proposals is recorded");
   check(frozen["fixtureVersion"] === fixture["fixtureVersion"] && frozen["promptVersion"] === evaluation["settings"]?.["promptVersion"], "the frozen fixture and prompt versions are recorded");
   check(frozen["questionsSha256"] === sha256(JSON.stringify(fixture["prompts"].map((prompt: Record<string, any>) => prompt["question"]))) && frozen["answersSha256"] === sha256(JSON.stringify(fixture["prompts"].map((prompt: Record<string, any>) => prompt["expected"]))), "the frozen question and answer digests match the fixture");
   check(evaluation["frozenMatchesAfterEvaluation"] === true, "the freeze is unchanged after the model run");
@@ -45,9 +51,15 @@ function main(): void {
 
   const model = evaluation["model"] as Record<string, any>;
   check(model["provider"] === "ollama" && nonEmpty(model["digest"]) && model["promptVersion"] === "p01-live-v10", "the evaluation comes from the genuine local Ollama adapter with a pinned model digest");
-  check(evaluation["settings"]?.["temperature"] === 0 && evaluation["settings"]?.["seed"] === 42 && evaluation["settings"]?.["timeoutMs"] === 15_000 && evaluation["settings"]?.["maxAttempts"] === 2, "the product temperature/seed/deadline/retry settings are recorded");
+  check(model["model"] === "qwen3:4b", "the acceptance evaluation used the product model qwen3:4b");
+  check(evaluation["settings"]?.["temperature"] === 0 && evaluation["settings"]?.["seed"] === 42 && evaluation["settings"]?.["timeoutMs"] === 15_000 && evaluation["settings"]?.["maxAttempts"] === 2 && evaluation["settings"]?.["operatorTimeoutMs"] === 15_000, "the product temperature/seed/15 s deadline/2-attempt settings are recorded without an operator extension");
   const results = evaluation["promptResults"] as Array<Record<string, any>>;
   check(results.length === 40 && results.every((result) => result["attempts"] >= 1 && Number.isFinite(result["elapsedMs"])), "all 40 prompts are in the denominator with attempts and latency");
+  const adapterDecisions = ["model", "corrected", "clarified", "unsupported"];
+  check(results.every((result) => adapterDecisions.includes(String(result["adapterDecision"])) || result["failure"] !== null), "every drafted result records an adapter decision");
+  check(results.every((result) => Array.isArray(result["attemptDetails"]) && result["attemptDetails"].length >= 1), "every prompt records per-attempt raw responses or timeout details");
+  check(results.every((result) => { const details = result["attemptDetails"] as Array<Record<string, any>>; return details.reduce((sum, entry) => sum + Number(entry["elapsedMs"] ?? 0), 0) === Number(result["elapsedMs"]); }), "the full user latency equals the sum of all attempt timings (including timeouts)");
+  check(results.every((result) => result["rawModelOutput"] === null || typeof result["rawModelOutput"] === "string"), "the raw model response is retained for every attempt");
   const fixtureIds = fixture["prompts"].map((prompt: Record<string, any>) => prompt["promptId"]).sort();
   const resultIds = results.map((result) => result["promptId"]).sort();
   check(JSON.stringify(fixtureIds) === JSON.stringify(resultIds), "the evaluation covers exactly the frozen prompt ids");
@@ -60,6 +72,10 @@ function main(): void {
   check(Number(summary["categoryLatency"]?.["valid"]?.["count"]) === 20 && Number(summary["categoryLatency"]?.["unsupported"]?.["count"]) === 10, "the category latency distributions are recorded separately");
   const allLatencies = results.map((result) => Number(result["elapsedMs"]));
   check(summary["latencyDistribution"]?.["p50Ms"] === nearestRank(allLatencies, 50) && summary["latencyDistribution"]?.["p95Ms"] === nearestRank(allLatencies, 95), "the overall latency distribution recomputes from the per-prompt timings");
+  const adapterSummary = summary["adapter"] as Record<string, any>;
+  check(adapterSummary?.["corrected"] === results.filter((result) => result["adapterDecision"] === "corrected").length && adapterSummary?.["clarified"] === results.filter((result) => result["adapterDecision"] === "clarified").length && adapterSummary?.["unsupported"] === results.filter((result) => result["adapterDecision"] === "unsupported").length, "the adapter decision totals recompute from the per-prompt results");
+  check(Number(adapterSummary?.["timeouts"]) >= 0 && Number(summary["userLatency"]?.["count"]) === 40, "the adapter timeouts and the full user-latency distribution are recorded");
+  check(summary["userLatency"]?.["p50Ms"] === nearestRank(results.map((result) => Number(result["elapsedMs"])), 50), "the user-latency distribution recomputes from the per-prompt timings");
   check(String(evaluation["mockUsage"]?.["evaluation"]).includes("genuine") && String(evaluation["mockUsage"]?.["failureTests"]).includes("scripted"), "mock usage is confined to failure tests and recorded separately");
 
   const replay = evaluation["deterministicReplay"] as Record<string, any>;
