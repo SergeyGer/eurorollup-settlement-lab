@@ -95,7 +95,7 @@ function main(): void {
     gate("deferred-user-study", "Owner-approved deferral of the five-person usability pilot and its separate disposition", "Pilot deferral stays visible; automated accessibility checklist is the current fallback.", "The five-participant pilot remains deferred by the owner's recorded decision; the published script and the accessibility checklist are the fallback. Its status is separate from the shipping gates.", ["docs/verification/s12-usability-pilot.md", "docs/verification/s12-accessibility-checklist.md"], "qualified"),
   ];
   const blockers = [
-    "AI-01 policy evaluation is incomplete: the strict held-out thresholds are not met by any genuine local model that completes on this CPU-only host; the product model does not meet its 15 s deadline. User choice required: faster host/GPU, or explicit approval of a documented operator-deadline/model substitution, or gate revision.",
+    "AI-01 policy evaluation is incomplete: the final set, blind review and adapter are ready, but the genuine product-model qwen3:4b acceptance run (product 15 s deadline, two attempts) requires a short GPU host; this CPU-only host cannot run the product configuration. Required: provide the GPU runner or run the acceptance command and return evidence/s31/eval.json.",
     ...(windowsPortability !== null && windowsPortability["passed"] === true ? [] : ["Native Windows portability was not executable on this host; only the LF/autocrlf simulation is recorded. A real Windows checkout run is required to close that follow-up."]),
   ];
   const handover = {
@@ -112,7 +112,7 @@ function main(): void {
     releaseDecision: { releaseVersion: "v1.3.0", published: false, decision: "withheld", reason: "one shipping gate (AI-01 policy evaluation) is incomplete and the native-Windows portability exercise is pending; the handover release is not published until both are resolved or explicitly dispositioned", deferredUserStudyVisible: true },
     blockers,
     requiredUserActions: [
-      "Choose AI-01 path: faster local model host/GPU so qwen3:4b fits the product 15 s deadline, or explicitly approve a documented operator-deadline/model substitution, or revise the AI-01 gate.",
+      "Run the genuine product model qwen3:4b on frozen set 3.0.0 with the product 15 s/two-attempt settings on a short GPU host (pnpm s31:acceptance, or the ai01-gpu-acceptance workflow) and return evidence/s31/eval.json, or provide GPU runner access.",
       ...(windowsPortability !== null && windowsPortability["passed"] === true ? [] : ["Run the evidence checkout on a native Windows host and return the command/exit-code record, or approve recording native Windows as an open follow-up with the existing LF/autocrlf simulation as the fallback."]),
       "Optionally provide an independent human review of the frozen AI-01 labels and of the handover gate table.",
     ],
