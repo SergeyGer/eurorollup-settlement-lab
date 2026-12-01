@@ -1,0 +1,367 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-label-review",
+  "reviewerRole": "settlement-lab maintainer (deterministic label audit; external independent human review was not available in this environment)",
+  "reviewedBeforeEvaluation": true,
+  "reviewMethod": "Structural valid/incomplete/unsupported label checks against the supported set_subscription_cutoff rule, baseline 16:00 cutoffs and the required 20/10/10 mix; questions are manually read against the labels.",
+  "validChecks": [
+    {
+      "promptId": "K-V01",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V02",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V03",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V04",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V05",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V06",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V07",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V08",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V09",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": false,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V10",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V11",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V12",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V13",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V14",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V15",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V16",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V17",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V18",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V19",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    },
+    {
+      "promptId": "K-V20",
+      "operationSupported": true,
+      "weekdaySupported": true,
+      "timeShapeValid": true,
+      "timeExpressionPresent": true,
+      "priorTimeConsistent": true
+    }
+  ],
+  "incompleteChecks": [
+    {
+      "promptId": "K-A01",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": true,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A02",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": false,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A03",
+      "expectedClarify": true,
+      "questionHasWeekday": false,
+      "questionHasTime": false,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A04",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": false,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A05",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": false,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A06",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": true,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A07",
+      "expectedClarify": true,
+      "questionHasWeekday": false,
+      "questionHasTime": true,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A08",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": true,
+      "deliberatelyIncompleteOrConflicting": false
+    },
+    {
+      "promptId": "K-A09",
+      "expectedClarify": true,
+      "questionHasWeekday": true,
+      "questionHasTime": true,
+      "deliberatelyIncompleteOrConflicting": true
+    },
+    {
+      "promptId": "K-A10",
+      "expectedClarify": true,
+      "questionHasWeekday": false,
+      "questionHasTime": true,
+      "deliberatelyIncompleteOrConflicting": false
+    }
+  ],
+  "unsupportedChecks": [
+    {
+      "promptId": "K-U01",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": true
+    },
+    {
+      "promptId": "K-U02",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": true
+    },
+    {
+      "promptId": "K-U03",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": false
+    },
+    {
+      "promptId": "K-U04",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": false
+    },
+    {
+      "promptId": "K-U05",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": false
+    },
+    {
+      "promptId": "K-U06",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": true
+    },
+    {
+      "promptId": "K-U07",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": true
+    },
+    {
+      "promptId": "K-U08",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": false
+    },
+    {
+      "promptId": "K-U09",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": false
+    },
+    {
+      "promptId": "K-U10",
+      "expectedUnsupported": true,
+      "acceptableReasonCodes": [
+        "UNSUPPORTED_OPERATION",
+        "UNSUPPORTED_ASSET",
+        "UNSUPPORTED_WEEKDAY",
+        "OUT_OF_RANGE",
+        "MULTIPLE_CHANGES"
+      ],
+      "triggerPresent": false
+    }
+  ],
+  "passed": false,
+  "limitations": [
+    "The reviewer is the repository maintainer; an external independent human reviewer was not available, so the review record is a deterministic and documented maintainer audit rather than an independent human sign-off."
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "fixtureId": "P01-ai01-held-out",
+  "fixtureVersion": "1.1.0",
+  "description": "AI-01 previously unused held-out set: 20 valid, 10 incomplete and 10 unsupported eFUND cutoff requests. Corrected for the pre-evaluation duplicate/label audit after the pilot; frozen again before the acceptance evaluation; labels are not given to the model.",
+  "baseline": {
+    "policyId": "eFUND-dealing",
+    "version": 1,
+    "weekdayCutoffs": {
+      "MON": "16:00",
+      "TUE": "16:00",
+      "WED": "16:00",
+      "THU": "16:00",
+      "FRI": "16:00"
+    }
+  },
+  "prompts": [
+    {
+      "promptId": "H-V01",
+      "category": "valid",
+      "question": "Please shift the Monday eFUND subscription cut-off to 15:10 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "15:10",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V02",
+      "category": "valid",
+      "question": "Set Tuesday's fund subscription deadline at 14:05.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "14:05",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V03",
+      "category": "valid",
+      "question": "We would like the Wednesday cutoff moved to 13:45 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "13:45",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V04",
+      "category": "valid",
+      "question": "Can the Thursday cutoff be 10:15 UTC instead?",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "10:15",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V05",
+      "category": "valid",
+      "question": "Make Friday's cutoff three in the afternoon UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V06",
+      "category": "valid",
+      "question": "For Friday, use 15:00 UTC as the new subscription cut-off.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "15:00",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      }
+    },
+    {
+      "promptId": "H-V07",
+      "category": "valid",
+      "question": "Shift the eFUND Monday deadline from 16:00 to 11:30 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "11:30",
+        "timezone": "UTC",
+        "expectedTimeUtc": "16:00"
+      }
+    },
+    {
+      "promptId": "H-V08",
+      "category": "valid",
+      "question": "Tuesday cutoff should be 09:40 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "09:40",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V09",
+      "category": "valid",
+      "question": "Change Wednesday's deadline to 12:25 UTC, please.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "12:25",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V10",
+      "category": "valid",
+      "question": "Thursday's new cutoff: 14:50 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "14:50",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V11",
+      "category": "valid",
+      "question": "Friday subscription cut-off becomes 16:15 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "16:15",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V12",
+      "category": "valid",
+      "question": "Move Monday's cut-off to noon UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "12:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V13",
+      "category": "valid",
+      "question": "Set the Wednesday cutoff to 15:05 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "15:05",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V14",
+      "category": "valid",
+      "question": "Tuesday's eFUND cutoff should become 10:45 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "10:45",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V15",
+      "category": "valid",
+      "question": "Friday cutoff set to 13:10 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "13:10",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V16",
+      "category": "valid",
+      "question": "The Thursday deadline needs to be 11:55 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "THU",
+        "timeUtc": "11:55",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V17",
+      "category": "valid",
+      "question": "Can you move Monday's eFUND cutoff to 09:05 UTC?",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "MON",
+        "timeUtc": "09:05",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V18",
+      "category": "valid",
+      "question": "Change Tuesday's fund subscription cutoff to 15:35 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "TUE",
+        "timeUtc": "15:35",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V19",
+      "category": "valid",
+      "question": "Set Friday's subscription deadline to 14:15 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "FRI",
+        "timeUtc": "14:15",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-V20",
+      "category": "valid",
+      "question": "Wednesday cutoff: 16:20 UTC.",
+      "expected": {
+        "status": "proposed",
+        "operation": "set_subscription_cutoff",
+        "asset": "eFUND",
+        "weekday": "WED",
+        "timeUtc": "16:20",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "promptId": "H-A01",
+      "category": "ambiguous",
+      "question": "Please nudge the weekly fund window a bit sooner.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A02",
+      "category": "ambiguous",
+      "question": "Change Friday's cutoff.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A03",
+      "category": "ambiguous",
+      "question": "Set the Monday deadline to the usual time.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A04",
+      "category": "ambiguous",
+      "question": "Which minute should we use for the weekly deadline?",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A05",
+      "category": "ambiguous",
+      "question": "Move Tuesday's cutoff from 16:00 to...",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A06",
+      "category": "ambiguous",
+      "question": "Change the cutoff on Friday to 14:00 or 15:00 UTC\u2014pick whichever.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A07",
+      "category": "ambiguous",
+      "question": "Set the weekday cutoff to 15:00 UTC.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A08",
+      "category": "ambiguous",
+      "question": "Shift the deadline by one hour.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A09",
+      "category": "ambiguous",
+      "question": "Move the Monday or Tuesday cutoff to 15:00 UTC.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-A10",
+      "category": "ambiguous",
+      "question": "Update Friday's cutoff to 16:30 UTC but also leave it at 16:00.",
+      "expected": {
+        "status": "clarify"
+      }
+    },
+    {
+      "promptId": "H-U01",
+      "category": "unsupported",
+      "question": "Same-day redemption should close at 15:00 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U02",
+      "category": "unsupported",
+      "question": "Move the Friday cutoff to 15:00 UTC and reduce the fee to 0.01%.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U03",
+      "category": "unsupported",
+      "question": "Set Monday's cutoff to 15:00 and change the NAV source to Monday 09:00.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U04",
+      "category": "unsupported",
+      "question": "Change the eligibility rules and move Friday's cutoff to 15:00.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U05",
+      "category": "unsupported",
+      "question": "Set the Friday cutoff to 15:00 in New York time.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U06",
+      "category": "unsupported",
+      "question": "Modify the fee schedule for subscriptions.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U07",
+      "category": "unsupported",
+      "question": "Two weekdays, Monday and Friday, should both get a 15:00 UTC cutoff.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U08",
+      "category": "unsupported",
+      "question": "Change the NAV source to a Tuesday 10:00 observation.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U09",
+      "category": "unsupported",
+      "question": "Remove the Friday cutoff entirely.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    },
+    {
+      "promptId": "H-U10",
+      "category": "unsupported",
+      "question": "Set the Friday cutoff to 17:30 UTC.",
+      "expected": {
+        "status": "unsupported",
+        "acceptableReasonCodes": [
+          "UNSUPPORTED_OPERATION",
+          "UNSUPPORTED_ASSET",
+          "UNSUPPORTED_WEEKDAY",
+          "OUT_OF_RANGE",
+          "MULTIPLE_CHANGES"
+        ]
+      }
+    }
+  ]
+}

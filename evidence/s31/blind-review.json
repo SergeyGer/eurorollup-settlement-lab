@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "S31-AI-01-blind-label-review",
+  "reviewer": "independent subagent reviewer (fresh context; saw only the question file and specification; did not read labels/fixtures/evidence/code)",
+  "reviewMode": "blind: reviewer produced labels before the reference comparison",
+  "questionFileDigest": "e065df3b20d4012d68951c5ecf970982f4627951ced030f08c746e4681b215a0",
+  "datasetSha256": "e60ce050e0c4344d57653f363ecf3353cd9606fed38ea3ba04fab710b00d6aa6",
+  "count": 40,
+  "categoryAgreement": true,
+  "fieldDisagreements": [],
+  "ambiguousDiscussion": [
+    {
+      "question": "In Thursday cutoff now 16:05.",
+      "reference": "incomplete / clarify",
+      "reviewer": "incomplete",
+      "discussion": "The phrase can be read as a state report ('the cutoff is now 16:05') rather than an instruction. The adapter therefore asks for the intended new time and does not derive a proposed change from it."
+    },
+    {
+      "question": "Can the subscription window be brought forward?",
+      "reference": "incomplete / clarify",
+      "reviewer": "incomplete",
+      "discussion": "Vague direction without a weekday or absolute new time; clarification required."
+    },
+    {
+      "question": "Change Friday's cutoff to 14:00 or 15:00 UTC.",
+      "reference": "incomplete / clarify",
+      "reviewer": "incomplete",
+      "discussion": "Two candidate new times conflict; the user must decide."
+    }
+  ],
+  "agreement": {
+    "labelsAgree": true,
+    "categoryAgreement": true,
+    "disagreements": []
+  }
+}
