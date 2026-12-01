@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "reportId": "S31-AI-01-attempt-status",
-  "status": "adapter-ready-awaiting-gpu",
+  "status": "acceptance-run-not-performed-no-suitable-host",
   "fixture": {
     "fixtureId": "P01-ai01-held-out",
     "fixtureVersion": "3.0.0",
@@ -2031,7 +2031,10 @@
   },
   "remainingAcceptance": {
     "required": "short GPU run with the product model qwen3:4b, product prompt p01-live-v10, temperature 0, seed 42, 15 s per attempt, max 2 attempts, on frozen set 3.0.0",
-    "command": "S31_MODEL_TIMEOUT_MS=15000 OLLAMA_MODEL=qwen3:4b pnpm s31:eval",
-    "whyBlocked": "This host has no GPU; the CPU-only Ollama runner cannot complete a prompt within the product 15 s deadline, so a genuine product-model run cannot produce the required 40 results here."
-  }
+    "command": "OLLAMA_MODEL=qwen3:4b S31_MODEL_TIMEOUT_MS=15000 pnpm s31:acceptance",
+    "status": "not performed \u2014 no suitable host",
+    "whyBlocked": "No GPU host or approved free GPU runner is available. The CPU-only Ollama runner cannot complete the product model within the 15 s deadline; an operator-deadline CPU run would not be the required product acceptance.",
+    "deferredUntil": "a suitable free/authorized GPU runner becomes available; v1.3.0 remains withheld and v1.2.1 remains the public version"
+  },
+  "ownerDecision": "The owner has no GPU-host access and does not approve paid rental. A suitable free GPU runner is not available in this session (no GPU device, no registered self-hosted runner, no remote GPU credentials). The CPU-only host cannot satisfy the product 15 s/two-attempt configuration, and no CPU rerun or threshold change is requested."
 }
